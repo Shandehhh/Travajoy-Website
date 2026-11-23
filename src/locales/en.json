@@ -1,0 +1,736 @@
+{
+  "brand": {
+    "name": "TRAVAJOY",
+    "tagline": "Trips made for you, not for everyone.",
+    "subTagline": "Tailor-made trips & small-group open departures from Indonesia"
+  },
+  "nav": {
+    "destinations": "Destinations",
+    "trips": "Trips",
+    "openTrips": "Open Trips",
+    "howWeWork": "How We Work",
+    "stories": "Stories",
+    "tripIdeas": "Trip Ideas",
+    "about": "About",
+    "planTrip": "Plan my trip",
+    "contact": "Contact",
+    "faq": "FAQ",
+    "journal": "Journal",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
+  },
+  "common": {
+    "fromPrice": "From",
+    "perPerson": "per person",
+    "twinShareNote": "Based on twin-share occupancy; rates shift with season and availability.",
+    "days": "days",
+    "nights": "nights",
+    "seeDetails": "See details",
+    "askThisTrip": "Ask about this trip",
+    "chatWithUs": "Chat with us",
+    "planMyTrip": "Plan my trip",
+    "viewAllTrips": "View all trips",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Send request",
+    "loading": "Loading",
+    "resetFilters": "Clear all filters",
+    "breadcrumbHome": "Home",
+    "priceItineraryDisclaimer": "Prices and itineraries can be adjusted for season, availability, and budget.",
+    "included": "What's included",
+    "excluded": "Not included",
+    "goodToKnow": "Good to know",
+    "relatedTrips": "Other trips that might fit",
+    "expandAll": "Expand all days",
+    "collapseAll": "Collapse all days",
+    "day": "Day",
+    "people": "guests"
+  },
+  "home": {
+    "heroKicker": "Personal travel planning for FIT & small groups",
+    "heroTitle": "Tell us how many days and how much you want to spend. We'll build the trip around that.",
+    "heroSubtitle": "Routes built one at a time for solo travelers, couples, families, and small groups across six regions we know well.",
+    "heroCtaPrimary": "Plan my trip",
+    "heroCtaSecondary": "Browse trips",
+    "quickSearchTitle": "Start with a rough shape",
+    "quickSearchDestination": "Destination",
+    "quickSearchAllDest": "All destinations",
+    "quickSearchDuration": "Duration",
+    "quickSearchAllDuration": "5 - 10+ days",
+    "quickSearchBudget": "Estimated budget / person",
+    "quickSearchAllBudget": "Any budget range",
+    "quickSearchTravelers": "Travelers",
+    "quickSearchButton": "Find trips",
+    "whyTitle": "Why travel with Travajoy",
+    "whySubtitle": "We keep our operations small so every itinerary is checked by someone who actually knows the train lines and driving times.",
+    "whyPoints": [
+      {
+        "num": "01",
+        "title": "One consultant from start to finish",
+        "desc": "One person plans your whole trip, from the first message to the flight home. You're not passed around a call center."
+      },
+      {
+        "num": "02",
+        "title": "Real pacing, not copy-paste brochures",
+        "desc": "We calculate transfer times, station walking distance, and realistic morning departures so your days aren't lost on highways."
+      },
+      {
+        "num": "03",
+        "title": "Honest about weather and trade-offs",
+        "desc": "Hokkaido in January is gorgeous, and bitterly cold. Milford Sound rains often. We tell you what to pack and expect upfront."
+      },
+      {
+        "num": "04",
+        "title": "Three clear ways to go",
+        "desc": "Build a private tailor-made route, adapt a 5 to 10 day standard itinerary, or join one of our monthly small-group open departures."
+      }
+    ],
+    "waysTitle": "Three ways to travel with us",
+    "ways": [
+      {
+        "label": "Tailor-Made",
+        "title": "Built from scratch",
+        "desc": "Shaped around your budget, number of days, pace, and who is traveling. Your dates, your own company.",
+        "cta": "Plan a custom trip"
+      },
+      {
+        "label": "Standard Trips",
+        "title": "Ready 5 - 10 day routes",
+        "desc": "Practical first-timer and repeat-visitor itineraries for each country. Still flexible if you want to swap hotels or add days.",
+        "cta": "See standard trips"
+      },
+      {
+        "label": "Thematic Trips",
+        "title": "Built around one interest",
+        "desc": "South Island campervans, Harley-Davidson touring, neighborhood food routes, or coordinated medical check-ups in Tokyo and Seoul.",
+        "cta": "See thematic trips"
+      }
+    ],
+    "destinationsTitle": "Six regions we focus on",
+    "destinationsSubtitle": "We stick to these six places so our hotel picks, rail passes, and seasonal advice stay accurate.",
+    "thematicTitle": "Featured thematic trips",
+    "thematicSubtitle": "For travelers who want one strong focus at the center of the itinerary.",
+    "openTripSectionTitle": "Where we're going next",
+    "openTripSectionSubtitle": "Every month we leave for a different country with a small group (min [8], max [16] people) and a Travajoy tour leader. Pick a date, bring your passport, we handle the rest.",
+    "openTripDiffNote": "Open trip = shared departure on a fixed date, lower price per person. Tailor-made = just you and your people, your dates.",
+    "openTripSeeAll": "See full 2027 schedule",
+    "popularStandardTitle": "Popular standard itineraries",
+    "popularStandardSubtitle": "Five to ten days with enough breathing room between stops.",
+    "howTitle": "From first message to boarding gate",
+    "howSubtitle": "Every trip follows 9 clear steps from your first message, live Zoom walkthrough, and H-30 payment to live WhatsApp support while you travel.",
+    "howCta": "See the full 9-step flow & payment date calculator",
+    "howSteps": [
+      {
+        "step": "01 - 02",
+        "title": "Share your brief, then we reach out",
+        "desc": "Send your dates, headcount, budget, and interests. A Travajoy consultant reaches out within [1 working day] to understand what you actually want."
+      },
+      {
+        "step": "03 - 05",
+        "title": "Build proposal, walk through on Zoom, adjust",
+        "desc": "We prepare a full itinerary and quote ([x working days]), review it together live on Zoom, and adjust until the pace and price feel right."
+      },
+      {
+        "step": "06 - 07",
+        "title": "Approval, [x%] DP, and final payment 30+ days out",
+        "desc": "Pay your down payment by credit card link or bank transfer to lock bookings. Final balance is due at least 30 days before departure."
+      },
+      {
+        "step": "08 - 09",
+        "title": "Final Zoom briefing & team on standby",
+        "desc": "Before you fly we check visas, documents, and flight details together, then stay reachable on WhatsApp throughout your trip."
+      }
+    ],
+    "testimonialsTitle": "Stories from travelers who went with us",
+    "testimonialsNote": "Currently displaying clearly marked placeholder entries until verified guest stories with written consent are added.",
+    "testimonialsCta": "Read how other guests traveled with us",
+    "testimonials": [
+      {
+        "quote": "We were nervous about driving a campervan in the South Island with two young kids. The daily driving stretches were kept sensible, so nobody burned out.",
+        "author": "[Guest name, Jakarta]",
+        "trip": "Campervan Adventure NZ 9D8N"
+      },
+      {
+        "quote": "I took my parents to Tokyo for a Ningen Dock check-up. Having the hospital schedule, medical interpreter, and step-free hotel arranged together took away the guesswork.",
+        "author": "[Guest name, Surabaya]",
+        "trip": "Japan Medical Check-Up 6D5N"
+      },
+      {
+        "quote": "We joined the October Korea open trip. With only 12 people, it never felt like a big tour bus and we still had free evenings to eat on our own.",
+        "author": "[Guest name, Bandung]",
+        "trip": "Open Trip Korea Classic 8D7N"
+      }
+    ],
+    "closingTitle": "Have a rough idea where you'd like to go?",
+    "closingBody": "You don't need every detail figured out yet. Send your leave dates and a ballpark budget, and we'll map out options.",
+    "closingCta": "Plan my trip",
+    "closingSecondary": "Message us on WhatsApp"
+  },
+  "tripsPage": {
+    "title": "All trips",
+    "subtitle": "Filter by destination, trip style, duration, or budget range. Every itinerary can still be adjusted.",
+    "filterDestination": "Destination",
+    "filterType": "Trip style",
+    "filterDuration": "Duration",
+    "filterBudget": "Budget level",
+    "all": "All",
+    "standard": "Standard Trips",
+    "thematic": "Thematic Trips",
+    "dur5to6": "5 - 6 days",
+    "dur7to8": "7 - 8 days",
+    "dur9plus": "9 - 10+ days",
+    "budgetComfort": "Comfort (IDR 20 - 35M)",
+    "budgetPremium": "Premium (IDR 36 - 55M)",
+    "budgetLuxury": "Luxury (IDR 55M+)",
+    "sortLabel": "Sort by",
+    "sortRecommended": "Recommended",
+    "sortPriceLow": "Lowest starting price",
+    "sortDurationShort": "Shortest duration",
+    "resultsCount": "trips found",
+    "emptyMessage": "Nothing matches those filters yet. Try fewer filters, or tell us what you have in mind and we'll build it.",
+    "emptyCta": "Plan a custom trip",
+    "openFilterSheet": "Filter & Sort",
+    "applyFilters": "Apply",
+    "nextDepartureBadge": "Next departure:"
+  },
+  "packageDetail": {
+    "atAGlance": "At a glance",
+    "duration": "Duration",
+    "bestTime": "Best months",
+    "activityLevel": "Activity level",
+    "accommodation": "Accommodation",
+    "startingPrice": "From",
+    "requirements": "Requirements",
+    "itineraryTitle": "Day-by-day itinerary",
+    "medicalTitle": "Important medical coordination notice",
+    "medicalPackagesTitle": "Screening tiers at partner facilities",
+    "medicalFaqTitle": "Frequently asked questions about Ningen Dock & check-ups",
+    "openTripBoxTitle": "Available as a small-group Open Trip",
+    "openTripBoxBtn": "See departure date & join",
+    "stickyCta": "Ask about this trip",
+    "activityLabels": {
+      "relaxed": "Relaxed (plenty of unscheduled time)",
+      "moderate": "Moderate (5-8 km easy walking per day)",
+      "active": "Active (light hikes or longer driving days)"
+    }
+  },
+  "openTrips": {
+    "title": "2027 Open Trip Schedule",
+    "intro": "Every month we leave for a different country with a small group and a Travajoy tour leader. Pick a date, bring your passport, we handle the rest.",
+    "scheduleNote": "Exact dates and final pricing are confirmed on each trip's page. Schedule can shift with airline availability and seasonal weather.",
+    "diffBannerTitle": "Open trip vs. tailor-made",
+    "diffBannerBody": "Open trip = shared departure on a fixed date (min [8], max [16] guests), lower price per person. Tailor-made = just you and your people, your dates.",
+    "viewList": "List view",
+    "viewCalendar": "12-Month Calendar",
+    "filterCountry": "Country",
+    "filterMonth": "Month",
+    "filterStatus": "Status",
+    "allMonths": "All months",
+    "allStatuses": "All statuses",
+    "statusLabels": {
+      "open": "Open",
+      "few_seats": "Few seats left",
+      "confirmed": "Confirmed to depart",
+      "full": "Full (Waitlist)",
+      "coming_soon": "Coming soon"
+    },
+    "seatsLeftText": "Only {count} seats left",
+    "seatsBookedOf": "{booked} of {max} seats booked",
+    "minToGo": "Minimum {min} guests to depart",
+    "departureCities": "Departing from",
+    "tourLeader": "Tour Leader",
+    "twinShareLabel": "twin-share",
+    "joinThisTrip": "Join this trip",
+    "joinWaitlist": "Join waitlist",
+    "addToCalendar": "Add to calendar (.ics)",
+    "shareTrip": "Share",
+    "copiedLink": "Link copied",
+    "notifyTitle": "Don't see the month or country you want?",
+    "notifySubtitle": "Leave your WhatsApp number or email. We'll tell you as soon as the next departure for your chosen country opens.",
+    "notifyCountryLabel": "Preferred country",
+    "notifyContactLabel": "WhatsApp number or email",
+    "notifyButton": "Tell me when it opens",
+    "notifySuccess": "Saved. We'll reach out once new dates for {country} open.",
+    "pastTripsToggle": "View past departures",
+    "emptyFilter": "No open trips match those filters right now. Try another month or country, or ask us for a private trip on your dates.",
+    "detail": {
+      "departureInfoTitle": "Departure info",
+      "dates": "Departure & return dates",
+      "cities": "Departure city options",
+      "meetingPoint": "Meeting point",
+      "groupSize": "Group size",
+      "priceTwin": "Price per person (twin-share)",
+      "singleSupplement": "Single supplement",
+      "earlyBird": "Early-bird price",
+      "earlyBirdUntil": "valid until",
+      "flights": "International flights",
+      "flightsYes": "Included (economy return from main departure city)",
+      "flightsNo": "Not included (we can help book separately)",
+      "paymentTitle": "Payment schedule & minimum quota policy",
+      "deposit": "Deposit",
+      "finalPayment": "Final payment deadline",
+      "visaDeadline": "Document & visa deadline",
+      "daysBefore": "D-{days} before departure",
+      "minQuotaPolicy": "If we don't reach {min} guests by D-{days} days, we'll move the trip to a new date or refund your payment in full. We'll tell you early, not at the last minute.",
+      "leaderTitle": "Your tour leader",
+      "driverReqTitle": "Driver license & age requirements",
+      "stickyJoin": "Join this trip"
+    },
+    "join": {
+      "title": "Join Open Trip",
+      "subtitle": "Fill in these quick details to hold your seat request. No online payment is charged on this page.",
+      "sec1Title": "1. Seats & room preference",
+      "adults": "Adults",
+      "children": "Children (under 12)",
+      "childAges": "Children's ages (comma-separated, e.g. 7, 10)",
+      "roomPref": "Room preference",
+      "roomTwin": "Twin-share (2 beds, shared)",
+      "roomSingle": "Single room (own room, single supplement applies)",
+      "roomTriple": "Triple / family room (subject to hotel availability)",
+      "sec2Title": "2. Lead guest details",
+      "passportName": "Full name as on passport",
+      "whatsapp": "Active WhatsApp number",
+      "email": "Email address",
+      "depCity": "Departure city",
+      "sec3Title": "3. Notes (optional)",
+      "notes": "Dietary needs, halal preferences, mobility notes, or special occasions",
+      "sec4Title": "4. Review before sending",
+      "reviewNotice": "Our consultant will verify live seat availability and reply on WhatsApp.",
+      "submitBtn": "Submit seat request",
+      "autosaved": "Your draft answers are saved automatically on this device.",
+      "successTitle": "Got it, thank you. Seat request received.",
+      "successBody": "A Travajoy consultant will reply on WhatsApp within [1 working day] to confirm your seats and share deposit details.",
+      "nextStepsTitle": "What happens next",
+      "nextSteps": [
+        {
+          "time": "Within 1 working day",
+          "desc": "Your consultant confirms remaining group seats and checks room pairing with you on WhatsApp."
+        },
+        {
+          "time": "Within 48 hours of confirmation",
+          "desc": "You receive the deposit transfer instructions and official payment timeline."
+        },
+        {
+          "time": "45 days before departure",
+          "desc": "Passport, visa document checklist, and the group departure briefing are shared."
+        }
+      ],
+      "continueWa": "Continue on WhatsApp"
+    }
+  },
+  "customForm": {
+    "title": "Plan your tailor-made trip",
+    "subtitle": "One question group at a time. Your answers save automatically in your browser so you won't lose progress.",
+    "stepOf": "Step {current} of {total}",
+    "step1Title": "Where would you like to go?",
+    "step1Hint": "You can select more than one destination.",
+    "step2Title": "When and for how long?",
+    "monthLabel": "Preferred month or rough travel dates",
+    "durationLabel": "Trip length (days)",
+    "step3Title": "Who is going and what's the budget?",
+    "adultsLabel": "Adults",
+    "childrenLabel": "Children",
+    "childAgesLabel": "Children's ages (optional, e.g. 6 and 9)",
+    "budgetLabel": "Estimated budget per person (in IDR, excluding personal shopping)",
+    "step4Title": "Travel pace, hotels, and interests",
+    "paceLabel": "Daily pace",
+    "paces": [
+      { "id": "relaxed", "label": "Relaxed", "desc": "1-2 neighborhoods a day, late starts, room for coffee stops." },
+      { "id": "balanced", "label": "Balanced", "desc": "See the main sights without rushing from dawn to dusk." },
+      { "id": "packed", "label": "Full", "desc": "Cover as many cities and sights as the days allow." }
+    ],
+    "hotelLabel": "Hotel tier",
+    "hotels": [
+      { "id": "value", "label": "Practical 3-star", "desc": "Clean business hotels near train stations." },
+      { "id": "comfort", "label": "Comfortable 4-star", "desc": "Central locations, roomy beds, reliable breakfast." },
+      { "id": "premium", "label": "Premium / Boutique", "desc": "5-star hotels, onsen ryokans, or scenic lodges." }
+    ],
+    "interestsLabel": "Main interests (optional, pick any)",
+    "interestOptions": [
+      "Food & local markets",
+      "Nature & mountains",
+      "Shopping",
+      "Culture & history",
+      "Road trips & adventure",
+      "Wellness & hot springs",
+      "Photography",
+      "Family & kids"
+    ],
+    "step5Title": "Contact details & notes",
+    "nameLabel": "Your name",
+    "waLabel": "Active WhatsApp number",
+    "emailLabel": "Email (optional)",
+    "notesLabel": "Additional notes (optional: food allergies, wheelchair access, celebrations, halal meals)",
+    "reviewTitle": "Review your trip brief",
+    "editStep": "Edit",
+    "submitButton": "Send brief to consultant",
+    "successTitle": "Got it, thank you.",
+    "successMessage": "A Travajoy consultant will reply on WhatsApp within [1 working day].",
+    "errorMessage": "That didn't go through. Check your connection and try again. Your answers are saved.",
+    "nextSteps": [
+      {
+        "time": "Step 2 · Within [1 working day]",
+        "title": "Consultant reaches out by chat or call",
+        "desc": "We follow up to understand what you really want around flight comfort, hotel location, and daily pace."
+      },
+      {
+        "time": "Step 3 · Within [x working days]",
+        "title": "We build your full proposal",
+        "desc": "You receive a detailed itinerary, hotel recommendations, and a transparent total quote."
+      },
+      {
+        "time": "Step 4 · Live Zoom session",
+        "title": "Proposal presentation on Zoom",
+        "desc": "We sit down on Zoom and walk you through the proposal, day by day. Ask anything, change anything."
+      },
+      {
+        "time": "Step 5 · Before any deposit",
+        "title": "Adjustments until it feels right",
+        "desc": "After the meeting we revise the plan ([revision policy: as many as needed]). Deposits only happen once you approve."
+      }
+    ],
+    "waCta": "Send this summary on WhatsApp"
+  },
+  "tripIdeas": {
+    "title": "Quick Trip Idea",
+    "subtitle": "Still weighing where to go or how many days fit? Sketch a first draft here to kick off a conversation with our consultant.",
+    "disclaimer": "This is just an initial idea. Our team will prepare an accurate final proposal.",
+    "destLabel": "Destination",
+    "daysLabel": "Number of days",
+    "budgetLabel": "Estimated budget per person",
+    "companionsLabel": "Who is traveling",
+    "paceLabel": "Pace",
+    "interestsLabel": "Interests",
+    "generateBtn": "Draft a trip idea",
+    "generating": "Sketching a route draft...",
+    "talkConsultant": "Discuss this draft with a consultant",
+    "turnIntoCustom": "Use this in the tailor-made form"
+  },
+  "about": {
+    "title": "About Travajoy",
+    "lead": "We plan overseas trips for Indonesian travelers who don't want a 40-person coach tour, and don't have spare weeks to coordinate dozens of bookings alone.",
+    "storyP1": "What started as planning trips for family and close friends grew into Travajoy. We intentionally cover only six regions: New Zealand, Japan, South Korea, Europe, Australia, and the United States. Focusing on six regions means our team actually knows the train transfers, mountain passes, and seasonal shifts.",
+    "storyP2": "Every inquiry stays with one consultant from the first chat until you land back home.",
+    "transparencyTitle": "How we price & handle cancellations",
+    "transparencyItems": [
+      {
+        "title": "Clear pricing assumptions",
+        "desc": "Starting prices on this site assume twin-share rooms and standard seasons. For sakura weeks, school holidays, or year-end peak dates, we state the difference upfront in our first quote."
+      },
+      {
+        "title": "Staged payments",
+        "desc": "[Payment policy placeholder]: A deposit of [30% or fixed amount per person] is paid once you approve the itinerary to lock hotels, transfers, or open trip seats. Balance payment is due [30 to 45 days] before departure."
+      },
+      {
+        "title": "Cancellations & changes",
+        "desc": "[Cancellation policy placeholder]: Refunds follow actual airline, hotel, and vehicle supplier terms. Written terms are always shared before you make any deposit."
+      }
+    ],
+    "teamTitle": "The people planning your route",
+    "teamSubtitle": "Placeholder team profiles, ready to be replaced with your consultants' real names and portraits.",
+    "team": [
+      {
+        "name": "[Consultant Name 1]",
+        "role": "[Senior Travel Consultant - Japan & South Korea]",
+        "bio": "[Handles Shinkansen routing, ryokan stays, and hospital scheduling for Ningen Dock in Tokyo and Osaka.]"
+      },
+      {
+        "name": "[Consultant Name 2]",
+        "role": "[Road Trip & Campervan Specialist - New Zealand, Australia & USA]",
+        "bio": "[Plans self-drive pacing, holiday park bookings, and license checks for campervans and motorcycle routes.]"
+      },
+      {
+        "name": "[Consultant Name 3]",
+        "role": "[Europe Rail & Open Trip Coordinator]",
+        "bio": "[Builds cross-border rail routes in Switzerland and Italy, and leads monthly small-group departures.]"
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact us",
+    "subtitle": "The fastest way to reach a consultant is on WhatsApp. You can also send a message using the options below.",
+    "waTitle": "Consultant WhatsApp",
+    "waNumber": "[+62 xxx-xxxx-xxxx]",
+    "waHours": "Monday - Saturday, 09:00 - 18:00 WIB",
+    "emailTitle": "Email",
+    "emailValue": "[hello@travajoy.com]",
+    "addressTitle": "Office address",
+    "addressValue": "[fill in full office address]",
+    "instagramTitle": "Instagram",
+    "instagramValue": "[@travajoy]",
+    "waTopicTitle": "Choose a pre-filled WhatsApp message topic",
+    "waTopics": {
+      "tailor": "Tailor-made trip",
+      "package": "Standard or thematic package",
+      "openTrip": "2027 Open Trip",
+      "medical": "Medical Check-Up (Ningen Dock)"
+    }
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "subtitle": "Practical answers on planning, pricing, visas, and how our small-group open trips work.",
+    "categories": {
+      "general": "Tailor-Made & Booking",
+      "payment": "Payments & Credit Cards",
+      "openTrip": "Open Trip (Small Group)",
+      "medical": "Medical Check-Up (Ningen Dock)"
+    },
+    "paymentItems": [
+      {
+        "q": "Can I pay by credit card?",
+        "a": "Yes, we take credit cards (Visa, Mastercard, plus [JCB / American Express, confirm]). We'll send a secure payment link hosted by [payment provider placeholder] when you're ready after approving your proposal."
+      },
+      {
+        "q": "Is there an extra fee for credit card payments?",
+        "a": "Card fee: [surcharge x% / no surcharge, confirm], always stated clearly before you pay. Charges are billed in IDR [or other currency, confirm]; note that your cardholder's bank may apply its own foreign-currency or cross-border fees."
+      },
+      {
+        "q": "Can I pay in installments?",
+        "a": "[0% installment with partner banks, confirm availability, eligible tenors, and minimum transaction amount]."
+      },
+      {
+        "q": "Is paying by credit card safe?",
+        "a": "Yes. Card payments run directly through [payment provider placeholder] with 3-D Secure verification where supported. Your card details go straight to the payment provider; Travajoy never sees or stores your card number. [confirm]"
+      },
+      {
+        "q": "What if I need to cancel? When are DP and final payment due?",
+        "a": "Once you approve your proposal, a down payment (DP) of [x%] (or the trip's stated deposit for Open Trips) locks your bookings. Final payment is due at least 30 days before departure (or in full upon confirmation if departing within 30 days). Refunds follow our cancellation policy ([x% / schedule placeholder]) and return to your original payment method. [confirm]"
+      }
+    ],
+    "generalItems": [
+      {
+        "q": "How early should we reach out?",
+        "a": "Ideally 3 to 6 months before departure, especially for cherry blossom weeks (late March - April), autumn foliage, or December holidays. For trips 4 weeks away, message us anyway and we'll check what's still available."
+      },
+      {
+        "q": "Do we have to buy flights through Travajoy?",
+        "a": "No. You're welcome to redeem credit card miles or book flights yourself, and we can handle everything from airport arrival onward. If you want us to ticket flights too, we can include them."
+      },
+      {
+        "q": "Can standard packages be shortened, extended, or upgraded?",
+        "a": "Yes. Our 5 to 10 day standard routes are practical starting templates. You can add nights, upgrade hotel locations, or swap activities."
+      },
+      {
+        "q": "What if we need halal meals or are traveling with elderly parents?",
+        "a": "Let us know early. We select step-free hotels with elevators, keep daily walking distances reasonable, and map out halal or pork-free dining stops along the route."
+      }
+    ],
+    "openTripItems": [
+      {
+        "q": "What is an open trip versus a private tailor-made trip?",
+        "a": "An open trip is a shared small-group departure on a fixed date with a Travajoy tour leader, which keeps the cost per person lower. A tailor-made trip is private for your group only on your chosen dates."
+      },
+      {
+        "q": "How many people are in an open trip group?",
+        "a": "We cap every departure at a minimum of [8] and maximum of [16] guests. Small enough to dine comfortably at local spots without feeling like a big coach tour."
+      },
+      {
+        "q": "What happens if the minimum group size isn't reached?",
+        "a": "If we don't reach [min] guests by [D-45 days], we'll move the trip to a new date or refund your payment in full. We'll tell you early, not at the last minute."
+      },
+      {
+        "q": "Are international flights included?",
+        "a": "It varies per departure and is stated clearly on each trip card and detail page. Some departures include return economy flights from Jakarta/Bali/Surabaya, while others are land-only so you can use miles or pick your airline."
+      },
+      {
+        "q": "What is the single supplement?",
+        "a": "Open trip base rates assume two guests sharing a twin room. If you travel solo and prefer a private room, a single supplement covers the room difference. If you're open to sharing with another solo guest of the same gender (when available), no supplement applies."
+      },
+      {
+        "q": "How do deposit and final payment work?",
+        "a": "Once your consultant confirms seats, a deposit (placeholder [IDR xx million or 30%]) locks your spot. Final balance is due 30 to 45 days before departure."
+      },
+      {
+        "q": "What is the cancellation policy?",
+        "a": "[Cancellation placeholder]: If Travajoy cancels due to unmet minimum quota, you get a 100% refund. If a guest cancels voluntarily, refunds follow the days-before-departure schedule and actual supplier terms."
+      },
+      {
+        "q": "Can I extend my stay or leave early?",
+        "a": "Yes, as long as you let us know before flights are ticketed (if booked through us) or if you arrange your own flights. We can add extra hotel nights before or after the group dates."
+      },
+      {
+        "q": "Can I join an open trip alone?",
+        "a": "Yes. Many guests join our open trips solo. You can either book a private room with the single supplement or opt to pair with another solo traveler if one is available."
+      },
+      {
+        "q": "Can I bring children or older parents?",
+        "a": "It depends on the route. Standard departures like Sydney & Melbourne or Korea Classic work well for families and active seniors. For campervan or ski trips, check with our consultant first so the pace matches everyone."
+      }
+    ],
+    "medicalItems": [
+      {
+        "q": "Is Travajoy a medical provider?",
+        "a": "No. Travajoy provides travel planning and coordination (transfers, hotels, scheduling, and medical interpreters). All clinical decisions and results come directly from partner hospitals or clinics, and medical fees are paid separately to the facility."
+      },
+      {
+        "q": "How long does a Ningen Dock check-up usually take?",
+        "a": "A standard screening typically takes one morning (around 3 to 4 hours). Comprehensive panels with MRI, CT, or endoscopy can take a full day or two morning sessions depending on the clinic."
+      },
+      {
+        "q": "Do I need to fast before the tests?",
+        "a": "Yes. Blood panels, abdominal ultrasounds, and endoscopies require fasting from food after 21:00 the night before. Exact preparation instructions from the facility are sent ahead of your trip."
+      },
+      {
+        "q": "When do results arrive and in what language?",
+        "a": "Preliminary findings may be reviewed by a physician the same afternoon, while full written reports usually take 2 to 4 weeks and are translated into English or Indonesian as part of coordination."
+      },
+      {
+        "q": "What should I bring on the screening day?",
+        "a": "Your original passport, a list of current medications, notes on prior surgeries or drug allergies, and any previous health reports for doctor comparison."
+      }
+    ]
+  },
+  "footer": {
+    "aboutText": "Specialists in tailor-made FIT trips and monthly small-group open departures to New Zealand, Japan, South Korea, Europe, Australia, and the USA.",
+    "colDestinations": "Destinations",
+    "colWays": "Ways to Travel",
+    "colCompany": "Company",
+    "colContact": "Contact",
+    "tailorMade": "Plan Tailor-Made Trip",
+    "standardTrips": "Standard Trips",
+    "thematicTrips": "Thematic Trips",
+    "openTrips": "2027 Open Trips",
+    "howWeWork": "How We Work (9 Steps)",
+    "stories": "Traveler Stories",
+    "tripIdeas": "Quick Trip Ideas",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "languageLabel": "Language",
+    "copyright": "TRAVAJOY. All rights reserved."
+  },
+  "stories": {
+    "eyebrow": "Traveler Stories",
+    "title": "Stories from travelers who went with us",
+    "subtitle": "Post-trip reflections, WhatsApp notes, and video stories. Only consented traveler stories appear here.",
+    "filterAll": "All destinations",
+    "emptyTitle": "No stories yet for this selection",
+    "emptyMessage": "Our first guests' stories are on their way. Want yours to be one of them?",
+    "emptyCta": "Plan my trip",
+    "prevLabel": "Previous story",
+    "nextLabel": "Next story",
+    "videoPreviewTitle": "Video Story Preview [Placeholder]",
+    "videoPreviewNote": "Real consented guest video clips will play here once uploaded by the Travajoy team.",
+    "externalLinksTitle": "Reviews & archive links",
+    "shareFormTitle": "Recently traveled with Travajoy? Share your story",
+    "shareFormSubtitle": "Every submission enters our consultant review queue (pending review) and is never published automatically.",
+    "fieldName": "Your name & city",
+    "fieldTrip": "Trip taken or destination",
+    "fieldStory": "Your story (highlights or honest tips for future guests)",
+    "fieldPhoto": "Trip photo link or filename (optional)",
+    "fieldConsent": "I give Travajoy permission to review this story and reach out before publishing it on the site.",
+    "submitButton": "Submit story for review",
+    "pendingBadge": "Status: Pending review",
+    "pendingMessage": "Thank you. Your story has been saved with status 'pending review' and will be checked by our team before any publication."
+  },
+  "payment": {
+    "stripTitle": "Payment Methods",
+    "howYouPayTitle": "How you pay & credit cards",
+    "howYouPayIntro": "Yes, we take credit cards. We'll send a secure payment link when you're ready after approving your proposal.",
+    "acceptedCardsLabel": "Accepted cards",
+    "otherMethodsLabel": "Other methods",
+    "websiteNote": "This website does not process payments directly and never asks for or collects credit card numbers in any form."
+  },
+  "howWeWork": {
+    "eyebrow": "Tailor-Made Process",
+    "title": "From first message to boarding gate",
+    "subtitle": "From initial chat and live Zoom proposal reviews to standby support while you're abroad. You always know which step is next and who acts.",
+    "actorLabels": {
+      "you": "You",
+      "us": "Us",
+      "together": "Together"
+    },
+    "whatWeDoLabel": "What we do",
+    "whatYouDoLabel": "What you do",
+    "timingLabel": "Typical timing",
+    "steps": [
+      {
+        "num": "01",
+        "actor": "you",
+        "title": "Tell us about your trip",
+        "timing": "5-min brief",
+        "whatYouDo": "Send trip details via the form or WhatsApp: destination, dates, number of travelers, budget range, and interests.",
+        "whatWeDo": "We log your priorities and assign one consultant who specializes in your chosen destination."
+      },
+      {
+        "num": "02",
+        "actor": "us",
+        "title": "We follow up",
+        "timing": "Within [1 working day]",
+        "whatYouDo": "Take a short chat or call to clarify what matters most and what pace feels comfortable.",
+        "whatWeDo": "A Travajoy consultant reaches out within [1 working day] by chat or call to understand what you really want."
+      },
+      {
+        "num": "03",
+        "actor": "us",
+        "title": "We build your proposal",
+        "timing": "Typical time: [x working days]",
+        "whatYouDo": "No need to spend evenings checking train connections or hotel proximity while we draft.",
+        "whatWeDo": "We put together a detailed day-by-day itinerary, accommodation picks, and clear pricing."
+      },
+      {
+        "num": "04",
+        "actor": "together",
+        "title": "Proposal presentation on Zoom",
+        "timing": "30 - 45 min live session",
+        "whatYouDo": "Join the Zoom call and point out anything that looks too rushed, too slow, or off budget.",
+        "whatWeDo": "We sit down on Zoom and walk you through the proposal, day by day. Ask anything, change anything."
+      },
+      {
+        "num": "05",
+        "actor": "us",
+        "title": "Adjustments",
+        "timing": "[Revision rounds: as many as needed]",
+        "whatYouDo": "Review the updated itinerary until the route, hotels, and total cost feel spot-on.",
+        "whatWeDo": "After the meeting we revise the plan until it feels right before asking for any deposit."
+      },
+      {
+        "num": "06",
+        "actor": "you",
+        "title": "Approval and down payment (DP)",
+        "timing": "Once you're happy",
+        "whatYouDo": "Approve the final plan and pay a DP of [x%] via our secure credit card link or bank transfer.",
+        "whatWeDo": "We send your official payment link, confirm hotels and transport bookings, and share confirmation records."
+      },
+      {
+        "num": "07",
+        "actor": "you",
+        "title": "Final payment",
+        "timing": "At least 1 month (30 days) before departure",
+        "whatYouDo": "Settle the remaining balance at least 30 days before your flight date by credit card or bank transfer.",
+        "whatWeDo": "Final payment is due at least a month before you leave, so every booking is locked in with time to spare."
+      },
+      {
+        "num": "08",
+        "actor": "together",
+        "title": "Final Zoom meeting before you fly",
+        "timing": "About [7 - 14 days] before departure",
+        "whatYouDo": "Bring passports, visa updates, and any last practical packing or transit questions.",
+        "whatWeDo": "Together we cover your document checklist, visa status, packing notes, flight and hotel details, emergency contacts, and local tips."
+      },
+      {
+        "num": "09",
+        "actor": "us",
+        "title": "Travel with us on standby",
+        "timing": "Throughout your trip [support hours placeholder]",
+        "whatYouDo": "Enjoy the trip at your own pace and message us if schedules change or anything comes up.",
+        "whatWeDo": "Our team stays reachable during your trip via WhatsApp [support hours placeholder] for direct assistance."
+      }
+    ],
+    "lastMinuteAlert": "Last-minute trip? Full payment is due at confirmation. [confirm policy]",
+    "timelineTitle": "Payment & milestone timeline",
+    "timelineMilestones": [
+      "Approval",
+      "DP [x%]",
+      "Final payment (30+ days)",
+      "Final Zoom",
+      "Departure"
+    ],
+    "calculatorTitle": "Payment Date & Zoom Window Calculator",
+    "calculatorSubtitle": "Pick your planned departure date to see your final payment deadline and suggested final Zoom briefing window.",
+    "calculatorDateLabel": "Planned departure date",
+    "calculatorPaymentLabel": "Final payment deadline (Departure minus 30 days)",
+    "calculatorZoomLabel": "Suggested Final Zoom window (7 - 14 days prior)",
+    "calculatorPastMsg": "That date is in the past. Please choose a future departure date.",
+    "calculatorUrgentMsg": "Your departure is under 30 days away. Full payment is due at confirmation [confirm policy], and we will schedule your Final Zoom promptly before you fly."
+  }
+}

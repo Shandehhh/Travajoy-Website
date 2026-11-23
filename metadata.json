@@ -1,0 +1,6 @@
+{
+  "name": "TRAVAJOY",
+  "description": "Perjalanan tailor-made dan open trip grup kecil dari Indonesia ke New Zealand, Jepang, Korea Selatan, Eropa, Australia, dan Amerika Serikat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

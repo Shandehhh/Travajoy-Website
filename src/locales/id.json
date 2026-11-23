@@ -1,0 +1,736 @@
+{
+  "brand": {
+    "name": "TRAVAJOY",
+    "tagline": "Perjalanan yang dibuat untuk Anda, bukan untuk semua orang.",
+    "subTagline": "Tailor-made trip & open trip grup kecil dari Indonesia"
+  },
+  "nav": {
+    "destinations": "Destinasi",
+    "trips": "Paket Trip",
+    "openTrips": "Jadwal Open Trip",
+    "howWeWork": "Cara Kerja",
+    "stories": "Cerita Tamu",
+    "tripIdeas": "Ide Trip",
+    "about": "Tentang Kami",
+    "planTrip": "Rancang trip saya",
+    "contact": "Kontak",
+    "faq": "FAQ",
+    "journal": "Jurnal",
+    "openMenu": "Buka menu navigasi",
+    "closeMenu": "Tutup menu navigasi"
+  },
+  "common": {
+    "fromPrice": "Mulai dari",
+    "perPerson": "per orang",
+    "twinShareNote": "Asumsi kamar twin-share, harga menyesuaikan musim dan ketersediaan.",
+    "days": "hari",
+    "nights": "malam",
+    "seeDetails": "Lihat detail",
+    "askThisTrip": "Tanya paket ini",
+    "chatWithUs": "Chat dengan kami",
+    "planMyTrip": "Rancang trip saya",
+    "viewAllTrips": "Lihat semua trip",
+    "back": "Kembali",
+    "next": "Lanjut",
+    "submit": "Kirim permintaan",
+    "loading": "Sedang memuat",
+    "resetFilters": "Hapus semua filter",
+    "breadcrumbHome": "Beranda",
+    "priceItineraryDisclaimer": "Harga dan itinerary dapat disesuaikan dengan musim, ketersediaan, dan budget.",
+    "included": "Sudah termasuk",
+    "excluded": "Belum termasuk",
+    "goodToKnow": "Perlu diketahui",
+    "relatedTrips": "Trip lain yang mungkin cocok",
+    "expandAll": "Buka semua hari",
+    "collapseAll": "Tutup semua hari",
+    "day": "Hari",
+    "people": "orang"
+  },
+  "home": {
+    "heroKicker": "Konsultan perjalanan personal untuk FIT & grup kecil",
+    "heroTitle": "Kasih tahu kami berapa hari dan berapa budget Anda. Sisanya kami yang susun.",
+    "heroSubtitle": "Rute disiapkan satu per satu untuk Anda, pasangan, keluarga, atau rombongan kecil ke enam wilayah tujuan utama kami.",
+    "heroCtaPrimary": "Rancang trip saya",
+    "heroCtaSecondary": "Lihat trip",
+    "quickSearchTitle": "Cari titik awal yang pas",
+    "quickSearchDestination": "Destinasi",
+    "quickSearchAllDest": "Semua destinasi",
+    "quickSearchDuration": "Durasi",
+    "quickSearchAllDuration": "5 - 10+ hari",
+    "quickSearchBudget": "Perkiraan budget / orang",
+    "quickSearchAllBudget": "Semua rentang budget",
+    "quickSearchTravelers": "Jumlah peserta",
+    "quickSearchButton": "Cari paket",
+    "whyTitle": "Kenapa jalan bareng Travajoy",
+    "whySubtitle": "Kami memilih bekerja dalam skala kecil supaya setiap detail itinerary bisa diperiksa langsung oleh orang yang paham rutenya.",
+    "whyPoints": [
+      {
+        "num": "01",
+        "title": "Satu konsultan dari awal sampai pulang",
+        "desc": "Satu orang yang pegang seluruh rencana perjalanan Anda, dari chat pertama sampai pulang. Tidak dioper-oper."
+      },
+      {
+        "num": "02",
+        "title": "Itinerary nyata, bukan salin tempel",
+        "desc": "Kami hitung waktu pindah antar kota, jam buka toko, jarak jalan kaki dari stasiun, sampai jadwal kereta pagi supaya hari Anda tidak habis di jalan."
+      },
+      {
+        "num": "03",
+        "title": "Jujur soal musim dan kendala",
+        "desc": "Hokkaido bulan Januari cantik sekali tapi dingin. Milford Sound sering hujan. Kami beri tahu catatan praktisnya sejak awal."
+      },
+      {
+        "num": "04",
+        "title": "Tiga cara berangkat yang jelas",
+        "desc": "Pilih rute tailor-made dari nol, paket standar 5 sampai 10 hari yang fleksibel, atau open trip grup kecil bulanan."
+      }
+    ],
+    "waysTitle": "Tiga cara jalan bareng kami",
+    "ways": [
+      {
+        "label": "Tailor-Made",
+        "title": "Susun dari nol",
+        "desc": "Itinerary disusun mengikuti budget, jumlah hari, minat, dan siapa saja yang berangkat. Tanggal sepenuhnya milik Anda.",
+        "cta": "Mulai rancang trip"
+      },
+      {
+        "label": "Paket Standar",
+        "title": "Rute 5 - 10 hari siap jalan",
+        "desc": "Rute paling masuk akal per negara untuk kunjungan pertama atau kedua. Tetap bisa geser hotel atau tambah hari.",
+        "cta": "Lihat paket standar"
+      },
+      {
+        "label": "Paket Tematik",
+        "title": "Dibangun dari satu minat",
+        "desc": "Dari campervan di South Island, touring Harley-Davidson, kulineran pasar lokal, sampai koordinasi medical check-up Ningen Dock.",
+        "cta": "Lihat paket tematik"
+      }
+    ],
+    "destinationsTitle": "Enam wilayah yang kami tangani",
+    "destinationsSubtitle": "Kami sengaja fokus hanya ke enam kawasan ini supaya informasi hotel, kereta, restoran, dan musimnya selalu relevan.",
+    "thematicTitle": "Paket tematik pilihan",
+    "thematicSubtitle": "Untuk Anda yang ingin fokus pada satu minat khusus di perjalanan kali ini.",
+    "openTripSectionTitle": "Kami berangkat ke mana berikutnya",
+    "openTripSectionSubtitle": "Tiap bulan kami berangkat ke negara yang berbeda, bersama grup kecil (minimal [8], maksimal [16] orang) dan tour leader Travajoy. Pilih tanggalnya, siapkan paspor, sisanya kami urus.",
+    "openTripDiffNote": "Open trip = berangkat bareng grup kecil di tanggal tetap, biaya per orang lebih ringan. Tailor-made = khusus untuk Anda dan rombongan, tanggal bebas.",
+    "openTripSeeAll": "Lihat jadwal lengkap 2027",
+    "popularStandardTitle": "Paket standar yang paling sering dipilih",
+    "popularStandardSubtitle": "Durasi 5 sampai 10 hari dengan alur perjalanan yang tidak terburu-buru.",
+    "howTitle": "Dari chat pertama sampai pintu keberangkatan",
+    "howSubtitle": "Setiap trip berjalan lewat 9 tahap yang jelas, mulai dari obrolan awal, presentasi proposal di Zoom, pelunasan H-30, sampai pendampingan selama perjalanan.",
+    "howCta": "Lihat alur lengkap 9 tahap & kalkulator jadwal bayar",
+    "howSteps": [
+      {
+        "step": "01 - 02",
+        "title": "Kirim detail trip, lalu kami hubungi balik",
+        "desc": "Isi tanggal, jumlah orang, budget, dan minat Anda. Konsultan Travajoy menghubungi dalam [1 hari kerja] untuk membahas kebutuhan nyatanya."
+      },
+      {
+        "step": "03 - 05",
+        "title": "Susun proposal, bahas di Zoom, revisi sampai pas",
+        "desc": "Kami siapkan itinerary dan harga ([x hari kerja]), lalu presentasi langsung lewat Zoom. Setelah itu rute kami sesuaikan hingga benar-benar cocok."
+      },
+      {
+        "step": "06 - 07",
+        "title": "Persetujuan, DP [x%], dan pelunasan H-30",
+        "desc": "Bayar DP dengan kartu kredit (link aman) atau transfer bank untuk mengunci booking. Pelunasan paling lambat 30 hari sebelum berangkat."
+      },
+      {
+        "step": "08 - 09",
+        "title": "Zoom pra-keberangkatan & tim siaga selama trip",
+        "desc": "Kami gelar sesi cek dokumen, visa, dan detail penerbangan sebelum berangkat, lalu tetap siaga di WhatsApp sepanjang perjalanan."
+      }
+    ],
+    "testimonialsTitle": "Cerita tamu yang sudah berangkat",
+    "testimonialsNote": "Masih berupa contoh tata letak dengan placeholder [Nama tamu] sampai testimoni asli yang sudah mendapat izin tertulis tayang dimasukkan.",
+    "testimonialsCta": "Baca cerita tamu lain yang sudah berangkat bersama kami",
+    "testimonials": [
+      {
+        "quote": "Awalnya bingung mengatur rute campervan dengan dua anak kecil di South Island. Pembagian jarak nyetir per harinya masuk akal, anak-anak tidak kelelahan.",
+        "author": "[Nama tamu, Jakarta]",
+        "trip": "Campervan Adventure NZ 9H8M"
+      },
+      {
+        "quote": "Saya menemani orang tua untuk Ningen Dock di Tokyo. Urusan jadwal rumah sakit, interpreter, sampai hotel yang aksesnya datar disiapkan rapi.",
+        "author": "[Nama tamu, Surabaya]",
+        "trip": "Japan Medical Check-Up 6H5M"
+      },
+      {
+        "quote": "Kami ikut open trip Korea bulan Oktober. Orangnya hanya 12 orang, tidak terasa seperti rombongan bus besar dan masih ada waktu jalan sendiri sore hari.",
+        "author": "[Nama tamu, Bandung]",
+        "trip": "Open Trip Korea Classic 8H7M"
+      }
+    ],
+    "closingTitle": "Sudah punya gambaran kasar mau ke mana?",
+    "closingBody": "Tidak perlu menunggu semua rencana rapi dulu. Kirim perkiraan tanggal dan berapa hari waktu cuti Anda, nanti kami bantu hitung opsinya.",
+    "closingCta": "Rancang trip saya",
+    "closingSecondary": "Tanya lewat WhatsApp"
+  },
+  "tripsPage": {
+    "title": "Semua paket perjalanan",
+    "subtitle": "Gunakan filter di bawah untuk melihat rute standar atau tematik. Setiap paket tetap bisa disesuaikan lagi.",
+    "filterDestination": "Destinasi",
+    "filterType": "Jenis trip",
+    "filterDuration": "Durasi",
+    "filterBudget": "Level budget",
+    "all": "Semua",
+    "standard": "Paket Standar",
+    "thematic": "Paket Tematik",
+    "dur5to6": "5 - 6 hari",
+    "dur7to8": "7 - 8 hari",
+    "dur9plus": "9 - 10+ hari",
+    "budgetComfort": "Nyaman (Rp 20 - 35 jt)",
+    "budgetPremium": "Premium (Rp 36 - 55 jt)",
+    "budgetLuxury": "Eksklusif (Rp 55 jt+)",
+    "sortLabel": "Urutkan",
+    "sortRecommended": "Rekomendasi",
+    "sortPriceLow": "Harga terendah",
+    "sortDurationShort": "Durasi terpendek",
+    "resultsCount": "paket ditemukan",
+    "emptyMessage": "Belum ada yang cocok dengan filter ini. Coba kurangi filternya, atau ceritakan keinginan Anda dan kami buatkan.",
+    "emptyCta": "Rancang trip custom",
+    "openFilterSheet": "Filter & Urutkan",
+    "applyFilters": "Terapkan",
+    "nextDepartureBadge": "Keberangkatan open trip berikutnya:"
+  },
+  "packageDetail": {
+    "atAGlance": "Sekilas tentang trip ini",
+    "duration": "Durasi",
+    "bestTime": "Waktu terbaik",
+    "activityLevel": "Tingkat aktivitas",
+    "accommodation": "Akomodasi",
+    "startingPrice": "Harga mulai dari",
+    "requirements": "Persyaratan khusus",
+    "itineraryTitle": "Rencana perjalanan hari per hari",
+    "medicalTitle": "Informasi penting layanan koordinasi medis",
+    "medicalPackagesTitle": "Pilihan tingkat pemeriksaan di fasilitas mitra",
+    "medicalFaqTitle": "Pertanyaan umum seputar Ningen Dock & check-up",
+    "openTripBoxTitle": "Tersedia sebagai Open Trip grup kecil",
+    "openTripBoxBtn": "Lihat jadwal & ikut grup ini",
+    "stickyCta": "Tanya paket ini",
+    "activityLabels": {
+      "relaxed": "Santai (banyak waktu luang)",
+      "moderate": "Seimbang (jalan kaki wajar 5-8 km/hari)",
+      "active": "Aktif (trekking ringan atau berkendara jauh)"
+    }
+  },
+  "openTrips": {
+    "title": "Jadwal Open Trip 2027",
+    "intro": "Tiap bulan kami berangkat ke negara yang berbeda, bersama grup kecil dan tour leader Travajoy. Pilih tanggalnya, siapkan paspor, sisanya kami urus.",
+    "scheduleNote": "Tanggal pasti dan harga final dikonfirmasi di halaman masing-masing trip. Jadwal dapat bergeser mengikuti ketersediaan maskapai dan kondisi musim.",
+    "diffBannerTitle": "Apa bedanya dengan trip tailor-made?",
+    "diffBannerBody": "Open trip = berangkat bareng grup kecil di tanggal tetap (min [8], maks [16] orang), biaya per orang lebih ringan. Tailor-made = khusus untuk Anda dan rombongan, tanggal dan rute bebas.",
+    "viewList": "Tampilan Daftar",
+    "viewCalendar": "Kalender 12 Bulan",
+    "filterCountry": "Negara",
+    "filterMonth": "Bulan",
+    "filterStatus": "Status",
+    "allMonths": "Semua bulan",
+    "allStatuses": "Semua status",
+    "statusLabels": {
+      "open": "Dibuka",
+      "few_seats": "Kursi terbatas",
+      "confirmed": "Pasti berangkat",
+      "full": "Penuh (Waitlist)",
+      "coming_soon": "Segera dibuka"
+    },
+    "seatsLeftText": "Sisa {count} kursi",
+    "seatsBookedOf": "{booked} dari {max} kursi terisi",
+    "minToGo": "Minimal {min} peserta untuk berangkat",
+    "departureCities": "Keberangkatan dari",
+    "tourLeader": "Tour Leader",
+    "twinShareLabel": "Twin-share",
+    "joinThisTrip": "Ikut trip ini",
+    "joinWaitlist": "Daftar waitlist",
+    "addToCalendar": "Simpan ke kalender (.ics)",
+    "shareTrip": "Bagikan",
+    "copiedLink": "Tautan disalin",
+    "notifyTitle": "Belum ketemu bulan atau negara yang pas?",
+    "notifySubtitle": "Tinggalkan nomor WhatsApp atau email Anda. Kami kabari begitu jadwal keberangkatan baru ke negara pilihan Anda dibuka.",
+    "notifyCountryLabel": "Negara yang ditunggu",
+    "notifyContactLabel": "Nomor WhatsApp atau email",
+    "notifyButton": "Kabari saya kalau sudah dibuka",
+    "notifySuccess": "Tersimpan. Kami akan menghubungi Anda saat jadwal ke {country} resmi dibuka.",
+    "pastTripsToggle": "Lihat jadwal yang sudah lewat",
+    "emptyFilter": "Belum ada jadwal open trip yang sesuai filter itu. Coba pilih bulan atau negara lain, atau minta trip private untuk tanggal Anda.",
+    "detail": {
+      "departureInfoTitle": "Informasi keberangkatan",
+      "dates": "Tanggal berangkat & pulang",
+      "cities": "Kota keberangkatan",
+      "meetingPoint": "Titik kumpul",
+      "groupSize": "Kapasitas grup",
+      "priceTwin": "Harga per orang (twin-share)",
+      "singleSupplement": "Biaya kamar sendiri (single supplement)",
+      "earlyBird": "Harga early-bird",
+      "earlyBirdUntil": "berlaku hingga",
+      "flights": "Tiket pesawat internasional",
+      "flightsYes": "Sudah termasuk (kelas ekonomi dari kota keberangkatan utama)",
+      "flightsNo": "Belum termasuk (bisa dibantu pesan terpisah)",
+      "paymentTitle": "Aturan pembayaran & kuota minimal",
+      "deposit": "Uang muka (DP)",
+      "finalPayment": "Pelunasan maksimal",
+      "visaDeadline": "Batas kirim dokumen & visa",
+      "daysBefore": "H-{days} sebelum berangkat",
+      "minQuotaPolicy": "Kalau sampai H-{days} peserta belum mencapai {min} orang, kami kabari lebih awal dan jadwalnya diundur atau dana Anda dikembalikan penuh. Tidak ada pembatalan mendadak di hari terakhir.",
+      "leaderTitle": "Tour leader pendamping",
+      "driverReqTitle": "Persyaratan SIM & berkendara",
+      "stickyJoin": "Ikut trip ini"
+    },
+    "join": {
+      "title": "Pendaftaran Open Trip",
+      "subtitle": "Isi data singkat di bawah ini untuk mengamankan kursi sementara. Belum ada pembayaran di halaman ini.",
+      "sec1Title": "1. Jumlah kursi & pilihan kamar",
+      "adults": "Peserta dewasa",
+      "children": "Anak-anak (di bawah 12 tahun)",
+      "childAges": "Usia anak (pisahkan dengan koma, misal: 7, 10)",
+      "roomPref": "Pilihan kamar",
+      "roomTwin": "Twin-share (berdua, 2 tempat tidur)",
+      "roomSingle": "Single room (sendiri, kena single supplement)",
+      "roomTriple": "Triple / keluarga (sesuai ketersediaan hotel)",
+      "sec2Title": "2. Data perwakilan peserta",
+      "passportName": "Nama lengkap sesuai paspor",
+      "whatsapp": "Nomor WhatsApp aktif",
+      "email": "Alamat email",
+      "depCity": "Kota keberangkatan",
+      "sec3Title": "3. Catatan tambahan (opsional)",
+      "notes": "Alergi makanan, pantangan halal/non-halal, kondisi mobilitas, atau perayaan khusus",
+      "sec4Title": "4. Tinjau sebelum kirim",
+      "reviewNotice": "Konsultan kami akan memeriksa ketersediaan kursi real-time dan membalas melalui WhatsApp.",
+      "submitBtn": "Kirim pendaftaran kursi",
+      "autosaved": "Draf jawaban tersimpan otomatis di perangkat ini.",
+      "successTitle": "Permintaan kursi open trip sudah kami terima.",
+      "successBody": "Konsultan Travajoy akan menghubungi Anda melalui WhatsApp maksimal [1 hari kerja] untuk konfirmasi kursi dan rincian DP.",
+      "nextStepsTitle": "Apa yang terjadi selanjutnya",
+      "nextSteps": [
+        {
+          "time": "Maksimal 1 hari kerja",
+          "desc": "Konsultan memeriksa sisa kursi grup dan menghubungi Anda di WhatsApp untuk memastikan detail kamar."
+        },
+        {
+          "time": "2 x 24 jam setelah konfirmasi",
+          "desc": "Anda menerima instruksi transfer DP dan rincian jadwal pelunasan resmi."
+        },
+        {
+          "time": "H-45 sebelum berangkat",
+          "desc": "Checklist dokumen paspor, visa, dan briefing grup WhatsApp keberangkatan dibagikan."
+        }
+      ],
+      "continueWa": "Lanjut ke WhatsApp"
+    }
+  },
+  "customForm": {
+    "title": "Rancang trip tailor-made Anda",
+    "subtitle": "Jawab satu per satu. Jawaban Anda tersimpan otomatis di browser sehingga tidak hilang jika perlu berhenti sebentar.",
+    "stepOf": "Langkah {current} dari {total}",
+    "step1Title": "Mau ke negara mana saja?",
+    "step1Hint": "Boleh pilih lebih dari satu destinasi.",
+    "step2Title": "Kapan berangkat dan berapa lama?",
+    "monthLabel": "Perkiraan bulan atau tanggal berangkat",
+    "durationLabel": "Lama perjalanan (hari)",
+    "step3Title": "Siapa saja yang ikut dan perkiraan budget?",
+    "adultsLabel": "Jumlah dewasa",
+    "childrenLabel": "Jumlah anak",
+    "childAgesLabel": "Usia anak (opsional, misal: 6 dan 9 tahun)",
+    "budgetLabel": "Perkiraan budget per orang (di luar belanja pribadi)",
+    "step4Title": "Ritme perjalanan, hotel, dan minat",
+    "paceLabel": "Ritme harian",
+    "paces": [
+      { "id": "relaxed", "label": "Santai", "desc": "Maksimal 1-2 area per hari, mulai siang atau banyak waktu kopi." },
+      { "id": "balanced", "label": "Seimbang", "desc": "Agenda utama terpenuhi tanpa merasa dikejar jam." },
+      { "id": "packed", "label": "Padat", "desc": "Ingin memaksimalkan kota dan atraksi sebanyak mungkin." }
+    ],
+    "hotelLabel": "Kelas akomodasi",
+    "hotels": [
+      { "id": "value", "label": "Hemat & bersih", "desc": "Hotel bisnis bintang 3 dekat stasiun, fungsional." },
+      { "id": "comfort", "label": "Nyaman (Bintang 4)", "desc": "Lokasi strategis, kamar lega, sarapan baik." },
+      { "id": "premium", "label": "Premium / Butik", "desc": "Bintang 5, ryokan onsen, atau lodge pemandangan." }
+    ],
+    "interestsLabel": "Minat utama (opsional, pilih beberapa)",
+    "interestOptions": [
+      "Kuliner & pasar lokal",
+      "Alam & pegunungan",
+      "Belanja",
+      "Budaya & sejarah",
+      "Petualangan / road trip",
+      "Wellness & onsen",
+      "Fotografi",
+      "Ramah anak & keluarga"
+    ],
+    "step5Title": "Kontak dan catatan khusus",
+    "nameLabel": "Nama Anda",
+    "waLabel": "Nomor WhatsApp aktif",
+    "emailLabel": "Email (opsional)",
+    "notesLabel": "Catatan tambahan (opsional: alergi makanan, kursi roda/lansia, ulang tahun, halal)",
+    "reviewTitle": "Periksa ringkasan rencana Anda",
+    "editStep": "Ubah",
+    "submitButton": "Kirim rencana ke konsultan",
+    "successTitle": "Sudah kami terima, terima kasih.",
+    "successMessage": "Konsultan Travajoy akan membalas lewat WhatsApp maksimal [1 hari kerja].",
+    "errorMessage": "Belum berhasil terkirim. Cek koneksi Anda dan coba lagi. Jawaban Anda tetap tersimpan.",
+    "nextSteps": [
+      {
+        "time": "Tahap 2 · Dalam [1 hari kerja]",
+        "title": "Konsultan kami menghubungi balik lewat chat atau telepon",
+        "desc": "Kami konfirmasi preferensi nyata Anda soal ritme hari, lokasi hotel, dan jam penerbangan yang nyaman."
+      },
+      {
+        "time": "Tahap 3 · Dalam [x hari kerja]",
+        "title": "Kami susun proposal itinerary, akomodasi, dan harga",
+        "desc": "Anda menerima rencana hari per hari yang rinci beserta estimasi biaya lengkap yang transparan."
+      },
+      {
+        "time": "Tahap 4 · Sesi Zoom langsung",
+        "title": "Presentasi proposal di Zoom",
+        "desc": "Kita duduk bareng di Zoom dan membahas proposal hari demi hari. Tanya apa saja, ubah apa saja."
+      },
+      {
+        "time": "Tahap 5 · Sebelum ada DP",
+        "title": "Revisi rute hingga terasa pas",
+        "desc": "Setelah rapat Zoom, kami sesuaikan kembali detailnya ([Jumlah revisi: sesuai kebutuhan]). Pembayaran DP baru dilakukan setelah Anda setuju."
+      }
+    ],
+    "waCta": "Kirim ringkasan ini ke WhatsApp"
+  },
+  "tripIdeas": {
+    "title": "Ide Trip Cepat",
+    "subtitle": "Masih menimbang mau ke mana atau durasi berapa hari? Coba susun kerangka awal di sini untuk bahan obrolan dengan konsultan kami.",
+    "disclaimer": "Ini baru ide awal. Tim kami akan menyiapkan proposal final yang akurat.",
+    "destLabel": "Destinasi tujuan",
+    "daysLabel": "Durasi (hari)",
+    "budgetLabel": "Perkiraan budget per orang",
+    "companionsLabel": "Siapa yang berangkat",
+    "paceLabel": "Ritme perjalanan",
+    "interestsLabel": "Minat utama",
+    "generateBtn": "Buat kerangka ide trip",
+    "generating": "Sedang menyusun kerangka rute...",
+    "talkConsultant": "Diskusikan ide ini dengan konsultan",
+    "turnIntoCustom": "Lanjut isi form tailor-made dengan ide ini"
+  },
+  "about": {
+    "title": "Tentang Travajoy",
+    "lead": "Kami merancang perjalanan luar negeri untuk traveler Indonesia yang tidak ingin ikut tur rombongan 40 orang, tapi juga tidak punya waktu mengurus puluhan reservasi sendirian.",
+    "storyP1": "Berangkat dari kebiasaan menyusun rute keluarga dan teman dekat, Travajoy fokus hanya pada enam kawasan: New Zealand, Jepang, Korea Selatan, Eropa, Australia, dan Amerika Serikat. Kami memilih tidak menjual semua negara di dunia agar tim kami benar-benar mengenal stasiun transit, jalan pegunungan, dan musim di tiap lokasi.",
+    "storyP2": "Setiap permintaan ditangani langsung oleh satu konsultan dari awal diskusi sampai Anda mendarat kembali di Indonesia.",
+    "transparencyTitle": "Cara kami menyusun harga & aturan pembatalan",
+    "transparencyItems": [
+      {
+        "title": "Asumsi harga selalu ditulis jelas",
+        "desc": "Harga paket di situs ini memakai asumsi kamar twin-share dan musim standar. Jika Anda berangkat di puncak musim sakura, libur sekolah, atau akhir tahun, kami beritahu selisihnya sejak penawaran pertama."
+      },
+      {
+        "title": "Pembayaran bertahap",
+        "desc": "[Placeholder kebijakan pembayaran]: DP [30% atau nominal tetap per orang] dibayarkan saat itinerary disepakati untuk mengunci hotel, transportasi, dan kursi open trip. Pelunasan dilakukan [H-30 sampai H-45] sebelum keberangkatan."
+      },
+      {
+        "title": "Pembatalan & perubahan jadwal",
+        "desc": "[Placeholder kebijakan pembatalan]: Pengembalian dana mengikuti aturan masing-masing hotel, maskapai, atau operator sewa kendaraan. Rincian tertulis selalu dilampirkan sebelum Anda mentransfer DP."
+      }
+    ],
+    "teamTitle": "Tim di balik meja perencanaan",
+    "teamSubtitle": "Placeholder profil konsultan, siap diganti nama dan foto asli tim Travajoy.",
+    "team": [
+      {
+        "name": "[Nama Konsultan 1]",
+        "role": "[Senior Travel Consultant - Jepang & Korea Selatan]",
+        "bio": "[Menangani rute kereta Shinkansen, penginapan ryokan, serta koordinasi Ningen Dock di Tokyo dan Osaka.]"
+      },
+      {
+        "name": "[Nama Konsultan 2]",
+        "role": "[Road Trip & Campervan Specialist - New Zealand, Australia & AS]",
+        "bio": "[Menyusun rute self-drive, jadwal holiday park, serta izin berkendara untuk trip campervan dan motor touring.]"
+      },
+      {
+        "name": "[Nama Konsultan 3]",
+        "role": "[Europe Rail & Open Trip Coordinator]",
+        "bio": "[Mengatur rute kereta lintas negara di Swiss, Italia, serta memimpin keberangkatan grup kecil bulanan.]"
+      }
+    ]
+  },
+  "contact": {
+    "title": "Hubungi kami",
+    "subtitle": "Cara paling cepat berbicara dengan konsultan kami adalah lewat WhatsApp. Anda juga bisa mengirim pesan lewat form di bawah.",
+    "waTitle": "WhatsApp Konsultan",
+    "waNumber": "[+62 xxx-xxxx-xxxx]",
+    "waHours": "Senin - Sabtu, 09.00 - 18.00 WIB",
+    "emailTitle": "Email",
+    "emailValue": "[hello@travajoy.com]",
+    "addressTitle": "Alamat kantor",
+    "addressValue": "[isi alamat lengkap kantor di Jakarta / kota Anda]",
+    "instagramTitle": "Instagram",
+    "instagramValue": "[@travajoy]",
+    "waTopicTitle": "Pilih topik pesan WhatsApp siap kirim",
+    "waTopics": {
+      "tailor": "Tailor-made trip",
+      "package": "Tanya paket standar / tematik",
+      "openTrip": "Open Trip 2027",
+      "medical": "Medical Check-Up (Ningen Dock)"
+    }
+  },
+  "faq": {
+    "title": "Pertanyaan yang sering ditanyakan",
+    "subtitle": "Hal-hal teknis seputar cara pemesanan, biaya, visa, hingga aturan Open Trip.",
+    "categories": {
+      "general": "Tailor-Made & Pemesanan",
+      "payment": "Pembayaran & Kartu Kredit",
+      "openTrip": "Open Trip (Grup Kecil)",
+      "medical": "Medical Check-Up (Ningen Dock)"
+    },
+    "paymentItems": [
+      {
+        "q": "Apakah saya bisa membayar dengan kartu kredit?",
+        "a": "Bisa, kami menerima kartu kredit (Visa, Mastercard, serta [JCB / American Express, konfirmasi]). Link pembayaran yang aman dari [penyedia pembayaran placeholder] kami kirim saat Anda siap setelah menyetujui proposal."
+      },
+      {
+        "q": "Apakah ada biaya tambahan untuk transaksi kartu kredit?",
+        "a": "[Biaya tambahan x% / tanpa biaya tambahan, konfirmasi kebijakan resmi], dan angkanya selalu kami tulis jelas sebelum Anda melakukan pembayaran. Tagihan diproses dalam IDR [atau mata uang lain, konfirmasi], dan bank penerbit kartu Anda dapat menerapkan biaya valuta asing sesuai kebijakannya."
+      },
+      {
+        "q": "Apakah tersedia fasilitas cicilan?",
+        "a": "[Cicilan 0% tersedia dengan bank mitra tertentu, konfirmasi ketersediaan bank, pilihan tenor, dan minimum transaksi]."
+      },
+      {
+        "q": "Apakah pembayaran kartu kreditnya aman?",
+        "a": "Ya. Pembayaran dilakukan langsung lewat halaman [penyedia pembayaran placeholder] terenkripsi dengan verifikasi 3-D Secure bila didukung bank Anda. Data kartu Anda langsung diproses oleh penyedia pembayaran; situs dan tim Travajoy tidak pernah melihat atau menyimpan nomor kartu Anda. [konfirmasi]"
+      },
+      {
+        "q": "Bagaimana jika saya perlu membatalkan perjalanan? Kapan DP dan pelunasan jatuh tempo?",
+        "a": "Setelah menyetujui proposal, Anda membayar DP sebesar [x%] (untuk Open Trip mengikuti nominal DP per trip) guna mengunci hotel, transport, dan kursi. Pelunasan penuh jatuh tempo minimal 30 hari sebelum keberangkatan (atau saat konfirmasi jika berangkat kurang dari 30 hari). Pengembalian dana mengikuti ketentuan pembatalan paket ([placeholder persentase H-x]) dan dikembalikan ke metode pembayaran awal Anda. [konfirmasi]"
+      }
+    ],
+    "generalItems": [
+      {
+        "q": "Kapan waktu terbaik mulai menghubungi Travajoy?",
+        "a": "Idealnya 3 sampai 6 bulan sebelum berangkat, terutama jika bertepatan dengan musim sakura (akhir Maret - April), musim gugur, atau libur akhir tahun. Untuk perjalanan mendadak 1 bulan sebelumnya tetap bisa kami cek ketersediaannya."
+      },
+      {
+        "q": "Apakah harus pesan tiket pesawat lewat Travajoy?",
+        "a": "Tidak wajib. Anda bisa menggunakan miles kartu kredit atau pesan tiket sendiri, lalu kami susun land arrangement mulai dari penjemputan di bandara tujuan. Jika ingin sekalian dicarikan tiket pesawat, kami juga bisa bantu."
+      },
+      {
+        "q": "Apakah paket standar bisa diubah durasi atau hotelnya?",
+        "a": "Bisa. Paket standar 5 sampai 10 hari di situs ini adalah kerangka dasar yang paling efisien. Anda bebas menambah hari, mengganti hotel ke kategori lebih tinggi, atau mengurangi agenda tertentu."
+      },
+      {
+        "q": "Bagaimana jika saya punya kebutuhan makanan halal atau membawa orang tua?",
+        "a": "Beri tahu kami sejak awal. Kami akan memilihkan hotel dengan akses lift yang nyaman tanpa banyak tangga, jarak tempuh harian yang tidak melelahkan, serta daftar restoran halal atau ramah Muslim di rute tersebut."
+      }
+    ],
+    "openTripItems": [
+      {
+        "q": "Apa beda Open Trip dengan trip Tailor-Made (private)?",
+        "a": "Open trip adalah perjalanan grup kecil di tanggal tetap dengan rute yang sudah disepakati bersama dan didampingi tour leader Travajoy, sehingga biaya per orang lebih ringan. Tailor-made adalah trip khusus untuk Anda dan rombongan sendiri, dengan tanggal dan isi acara bebas."
+      },
+      {
+        "q": "Berapa jumlah peserta per grup Open Trip?",
+        "a": "Kami membatasi tiap keberangkatan minimal [8] orang dan maksimal [16] orang. Ukuran ini cukup kecil untuk masuk restoran lokal tanpa ribet dan tidak terasa seperti rombongan bus besar."
+      },
+      {
+        "q": "Bagaimana kalau sampai batas waktu kuota minimal tidak tercapai?",
+        "a": "Kalau sampai [H-45 hari] peserta belum cukup, kami kabari lebih awal dan jadwalnya diundur ke tanggal baru atau dana yang sudah masuk dikembalikan penuh 100%. Kami tidak membatalkan mendadak di minggu keberangkatan."
+      },
+      {
+        "q": "Apakah tiket pesawat internasional sudah termasuk?",
+        "a": "Berbeda per jadwal dan selalu tertulis jelas di kartu serta halaman detail trip. Beberapa jadwal sudah termasuk tiket ekonomi PP dari Jakarta/Bali/Surabaya, sementara jadwal lain berupa land tour agar Anda bebas memakai miles atau memilih maskapai."
+      },
+      {
+        "q": "Apa itu single supplement?",
+        "a": "Harga dasar Open Trip dihitung untuk 1 orang dalam kamar berbagi berdua (twin-share). Jika Anda berangkat sendiri dan ingin satu kamar hotel sendiri tanpa berbagi dengan peserta lain, ada tambahan biaya kamar bernama single supplement. Jika mau dipasangkan dengan sesama peserta solo sejenis (bila tersedia), single supplement tidak perlu dibayar."
+      },
+      {
+        "q": "Bagaimana skema DP dan pelunasannya?",
+        "a": "Setelah kursi dikonfirmasi konsultan, Anda membayar DP sesuai nominal yang tertera di halaman trip (placeholder Rp [xx] juta atau [30%]). Pelunasan dilakukan maksimal H-30 atau H-45 sebelum keberangkatan."
+      },
+      {
+        "q": "Bagaimana kebijakan pembatalan Open Trip?",
+        "a": "[Placeholder aturan pembatalan]: Jika pembatalan berasal dari pihak Travajoy karena kuota tidak tercapai, dana kembali penuh. Jika peserta membatalkan sendiri, pengembalian dana mengikuti jadwal hari sebelum keberangkatan serta aturan maskapai/hotel yang sudah diterbitkan."
+      },
+      {
+        "q": "Bolehkah saya perpanjang tinggal (extend) atau pulang lebih dulu?",
+        "a": "Boleh, selama diberitahukan sebelum tiket pesawat diterbitkan (jika tiket diurus kami) atau jika Anda mengurus tiket sendiri. Kami bisa membantu memesan hotel tambahan sebelum atau sesudah tanggal grup."
+      },
+      {
+        "q": "Bolehkah ikut Open Trip sendirian?",
+        "a": "Sangat boleh. Banyak peserta Open Trip kami berangkat solo. Anda bisa memilih kamar sendiri (single supplement) atau berbagi kamar dengan peserta solo lain berjenis kelamin sama apabila ada kecocokan."
+      },
+      {
+        "q": "Bolehkah membawa anak-anak atau orang tua lansia di Open Trip?",
+        "a": "Tergantung jenis rutenya. Rute standar seperti Sydney & Melbourne atau Korea Classic cocok untuk keluarga dan orang tua yang kuat berjalan santai. Untuk rute aktif seperti campervan atau ski, kami sarankan berdiskusi dengan konsultan agar ritmenya sesuai."
+      }
+    ],
+    "medicalItems": [
+      {
+        "q": "Apakah Travajoy menjual paket layanan medis rumah sakit?",
+        "a": "Tidak. Travajoy adalah penyedia jasa perjalanan dan koordinasi (transportasi, akomodasi, penjadwalan, serta interpreter medis). Semua pemeriksaan dan keputusan medis dilakukan langsung oleh fasilitas kesehatan mitra, dan biaya medis dibayar terpisah ke rumah sakit atau klinik terkait."
+      },
+      {
+        "q": "Berapa lama proses pemeriksaan Ningen Dock biasanya berlangsung?",
+        "a": "Umumnya pemeriksaan standar memakan waktu sekitar setengah hari (pagi hingga tengah hari), sementara paket komprehensif dengan MRI atau endoskopi bisa memakan waktu 1 hari penuh atau dibagi ke dua pagi tergantung fasilitas."
+      },
+      {
+        "q": "Apakah harus berpuasa sebelum tes?",
+        "a": "Ya, hampir semua pemeriksaan darah lengkap, USG perut, dan endoskopi mewajibkan puasa makan sejak malam sebelumnya (biasanya setelah pukul 21.00). Instruksi tertulis resmi dari fasilitas akan kami kirimkan sebelum Anda berangkat."
+      },
+      {
+        "q": "Kapan hasil pemeriksaan keluar dan dalam bahasa apa?",
+        "a": "Ringkasan awal tertentu kadang dibacakan dokter di hari yang sama, sedangkan laporan lengkap tertulis biasanya keluar dalam 2 hingga 4 minggu setelah pemeriksaan dan diterjemahkan ke bahasa Inggris atau Indonesia sesuai layanan koordinasi."
+      },
+      {
+        "q": "Apa yang perlu dibawa saat hari pemeriksaan?",
+        "a": "Paspor asli, daftar obat yang rutin diminum, catatan riwayat operasi atau alergi obat, serta hasil check-up terdahulu (jika ada) untuk perbandingan dokter."
+      }
+    ]
+  },
+  "footer": {
+    "aboutText": "Spesialis perjalanan tailor-made dan open trip grup kecil ke New Zealand, Jepang, Korea Selatan, Eropa, Australia, dan Amerika Serikat.",
+    "colDestinations": "Destinasi",
+    "colWays": "Cara Berangkat",
+    "colCompany": "Perusahaan",
+    "colContact": "Kontak",
+    "tailorMade": "Rancang Trip Tailor-Made",
+    "standardTrips": "Paket Standar",
+    "thematicTrips": "Paket Tematik",
+    "openTrips": "Jadwal Open Trip 2027",
+    "howWeWork": "Cara Kerja (9 Tahap)",
+    "stories": "Cerita Tamu",
+    "tripIdeas": "Ide Trip Cepat",
+    "privacy": "Kebijakan Privasi",
+    "terms": "Syarat & Ketentuan",
+    "languageLabel": "Bahasa",
+    "copyright": "TRAVAJOY. Seluruh hak cipta dilindungi."
+  },
+  "stories": {
+    "eyebrow": "Catatan Tamu",
+    "title": "Cerita tamu yang sudah berangkat bersama Travajoy",
+    "subtitle": "Catatan lapangan, pesan WhatsApp, dan cerita video dari tamu setelah pulang. Seluruh kutipan baru ditayangkan setelah mendapat izin tertulis.",
+    "filterAll": "Semua destinasi",
+    "emptyTitle": "Belum ada cerita di kategori ini",
+    "emptyMessage": "Cerita para tamu pertama kami sedang menyusul. Mau jadi salah satunya?",
+    "emptyCta": "Rancang trip saya",
+    "prevLabel": "Cerita sebelumnya",
+    "nextLabel": "Cerita berikutnya",
+    "videoPreviewTitle": "Pratinjau Cerita Video [Placeholder]",
+    "videoPreviewNote": "Pemutar video tamu asli akan dimuat di sini setelah rekaman dengan izin tertulis diunggah oleh tim Travajoy.",
+    "externalLinksTitle": "Ulasan & arsip perjalanan lainnya",
+    "shareFormTitle": "Sudah pernah berangkat bareng kami? Bagikan ceritamu",
+    "shareFormSubtitle": "Semua kiriman masuk ke daftar tinjau konsultan terlebih dahulu (pending review) dan tidak langsung tayang otomatis tanpa verifikasi.",
+    "fieldName": "Nama & kota Anda",
+    "fieldTrip": "Nama trip atau negara tujuan",
+    "fieldStory": "Cerita singkat Anda (apa yang paling berkesan atau saran untuk tamu berikutnya)",
+    "fieldPhoto": "Link atau nama foto perjalanan (opsional)",
+    "fieldConsent": "Saya mengizinkan Travajoy membaca cerita ini dan menghubungi saya sebelum menayangkannya di situs.",
+    "submitButton": "Kirim cerita untuk ditinjau",
+    "pendingBadge": "Status: Menunggu peninjauan (Pending review)",
+    "pendingMessage": "Terima kasih! Cerita Anda sudah tersimpan sementara dengan status menunggu peninjauan tim Travajoy sebelum dipublikasikan."
+  },
+  "payment": {
+    "stripTitle": "Metode Pembayaran",
+    "howYouPayTitle": "Cara pembayaran & kartu kredit",
+    "howYouPayIntro": "Bisa, kami menerima kartu kredit. Link pembayaran yang aman kami kirim saat Anda siap setelah menyetujui proposal.",
+    "acceptedCardsLabel": "Kartu yang diterima",
+    "otherMethodsLabel": "Metode lain",
+    "websiteNote": "Situs ini tidak memproses pembayaran secara langsung dan tidak pernah meminta atau menyimpan nomor kartu kredit Anda di formulir mana pun."
+  },
+  "howWeWork": {
+    "eyebrow": "Alur Tailor-Made",
+    "title": "Dari chat pertama sampai pintu keberangkatan",
+    "subtitle": "Dari obrolan awal, presentasi Zoom, hingga dukungan saat Anda di luar negeri. Anda selalu tahu tahap apa yang sedang berjalan dan siapa yang bertugas.",
+    "actorLabels": {
+      "you": "Giliran Anda",
+      "us": "Tim Kami",
+      "together": "Bareng di Zoom"
+    },
+    "whatWeDoLabel": "Yang kami kerjakan",
+    "whatYouDoLabel": "Yang Anda siapkan",
+    "timingLabel": "Perkiraan waktu",
+    "steps": [
+      {
+        "num": "01",
+        "actor": "you",
+        "title": "Ceritakan rencana perjalanan Anda",
+        "timing": "5 menit mengisi form / chat",
+        "whatYouDo": "Kirim detail tujuan, tanggal, jumlah peserta, rentang budget, dan minat lewat formulir atau WhatsApp.",
+        "whatWeDo": "Kami mencatat seluruh preferensi awal dan memastikan konsultan spesialis destinasi tersebut yang memegang permintaan Anda."
+      },
+      {
+        "num": "02",
+        "actor": "us",
+        "title": "Kami hubungi balik",
+        "timing": "Maksimal [1 hari kerja]",
+        "whatYouDo": "Ceritakan apa yang paling Anda inginkan dan hal yang ingin dihindari saat ngobrol singkat di chat atau telepon.",
+        "whatWeDo": "Konsultan Travajoy menghubungi Anda dalam [1 hari kerja] untuk memahami kebutuhan nyata rombongan Anda."
+      },
+      {
+        "num": "03",
+        "actor": "us",
+        "title": "Kami susun proposal rute",
+        "timing": "Umumnya [x hari kerja]",
+        "whatYouDo": "Tidak perlu repot riset jadwal kereta atau lokasi hotel dulu sambil menunggu draf kami selesai.",
+        "whatWeDo": "Kami menyusun itinerary rinci hari per hari lengkap dengan pilihan akomodasi, transportasi, dan estimasi harga."
+      },
+      {
+        "num": "04",
+        "actor": "together",
+        "title": "Presentasi proposal di Zoom",
+        "timing": "Sesi 30 - 45 menit",
+        "whatYouDo": "Ikuti sesi Zoom dan sampaikan bagian mana yang terasa terlalu padat, terlalu jauh, atau ingin diganti.",
+        "whatWeDo": "Kita duduk bareng di Zoom dan membahas proposal hari demi hari. Tanya apa saja, ubah apa saja."
+      },
+      {
+        "num": "05",
+        "actor": "us",
+        "title": "Penyesuaian & revisi",
+        "timing": "[Jumlah revisi: sesuai kebutuhan]",
+        "whatYouDo": "Tinjau versi revisi sampai jadwal, kelas hotel, dan total biayanya benar-benar nyaman bagi Anda.",
+        "whatWeDo": "Setelah rapat Zoom, kami merevisi proposal sampai ritmenya pas sebelum ada pembayaran apa pun."
+      },
+      {
+        "num": "06",
+        "actor": "you",
+        "title": "Persetujuan & pembayaran DP",
+        "timing": "Saat proposal disepakati",
+        "whatYouDo": "Setujui proposal final dan bayar DP sebesar [x%] via link kartu kredit yang aman atau transfer bank.",
+        "whatWeDo": "Kami kirim link pembayaran resmi, mengonfirmasi reservasi hotel/transportasi, dan mengirimkan bukti booking."
+      },
+      {
+        "num": "07",
+        "actor": "you",
+        "title": "Pelunasan (Final Payment)",
+        "timing": "Minimal 30 hari sebelum berangkat",
+        "whatYouDo": "Melunasi sisa tagihan paling lambat 30 hari sebelum tanggal keberangkatan lewat kartu kredit atau transfer bank.",
+        "whatWeDo": "Pelunasan paling lambat sebulan sebelum berangkat, supaya semua booking aman dan tidak terburu-buru."
+      },
+      {
+        "num": "08",
+        "actor": "together",
+        "title": "Zoom final sebelum terbang",
+        "timing": "Sekitar [7 - 14 hari] sebelum berangkat",
+        "whatYouDo": "Siapkan paspor, visa, dan pertanyaan teknis terakhir menjelang hari keberangkatan.",
+        "whatWeDo": "Kami cek bersama kelengkapan dokumen, status visa, saran pakaian, detail penerbangan dan hotel, kontak darurat, dan tips lokal."
+      },
+      {
+        "num": "09",
+        "actor": "us",
+        "title": "Berangkat dengan tim siaga",
+        "timing": "Selama masa perjalanan [jam layanan placeholder]",
+        "whatYouDo": "Nikmati perjalanan sesuai ritme Anda, dan hubungi kami jika ada jadwal berubah atau butuh bantuan mendadak.",
+        "whatWeDo": "Tim konsultan tetap bisa dihubungi selama Anda berada di luar negeri lewat WhatsApp untuk koordinasi langsung."
+      }
+    ],
+    "lastMinuteAlert": "Berangkat kurang dari 30 hari saat konfirmasi? Pelunasan penuh dilakukan saat konfirmasi booking. [konfirmasi kebijakan]",
+    "timelineTitle": "Garis waktu pembayaran & dokumen",
+    "timelineMilestones": [
+      "Persetujuan Proposal",
+      "DP [x%]",
+      "Pelunasan (H-30+)",
+      "Zoom Final",
+      "Berangkat"
+    ],
+    "calculatorTitle": "Kalkulator jadwal pelunasan & Zoom final",
+    "calculatorSubtitle": "Pilih rencana tanggal keberangkatan Anda untuk melihat perkiraan batas pelunasan dan jendela sesi Zoom terakhir.",
+    "calculatorDateLabel": "Perkiraan tanggal keberangkatan",
+    "calculatorPaymentLabel": "Batas akhir pelunasan (H-30)",
+    "calculatorZoomLabel": "Rekomendasi jendela Zoom final (H-14 s.d. H-7)",
+    "calculatorPastMsg": "Tanggal tersebut sudah lewat. Pilih tanggal keberangkatan di masa mendatang.",
+    "calculatorUrgentMsg": "Keberangkatan kurang dari 30 hari lagi. Pelunasan penuh dilakukan saat konfirmasi booking [konfirmasi kebijakan], dan sesi Zoom final kami jadwalkan secepatnya sebelum terbang."
+  }
+}
