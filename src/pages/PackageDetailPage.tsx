@@ -82,13 +82,13 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
   if (!pkg || !country) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-20 text-center">
-        <h1 className="text-3xl font-semibold text-[#231917]">
+        <h1 className="text-3xl font-semibold text-[#111111]">
           {lang === 'id' ? 'Paket tidak ditemukan' : 'Package not found'}
         </h1>
         <button
           type="button"
           onClick={() => navigate('paket')}
-          className="mt-6 rounded-xl bg-[#C82F1B] px-5 py-3 text-sm font-medium text-[#FFF8F0]"
+          className="mt-6 rounded-xl bg-[#CC2E18] px-5 py-3 text-sm font-medium text-[#FAFAFA]"
         >
           {dict.common.viewAllTrips}
         </button>
@@ -133,7 +133,7 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
 
         {/* Title & unboxed metadata */}
         <div className="max-w-3xl">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#C82F1B]">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#CC2E18]">
             <RouteCodePill to={destCode} />
             <span aria-hidden="true">·</span>
             <span>{country.name[lang]}</span>
@@ -147,26 +147,26 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
             )}
           </div>
           <h1
-            className="mt-2.5 font-semibold text-[#231917]"
+            className="mt-2.5 font-semibold text-[#111111]"
             style={{ fontSize: 'clamp(2.1rem, 4.2vw, 3.5rem)' }}
           >
             {pkg.title[lang]}
           </h1>
-          <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-[#6B5A55] sm:text-lg">
+          <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-[#5A5F66] sm:text-lg">
             {pkg.summary[lang]}
           </p>
         </div>
 
         {/* Upcoming Open Trip Banner if available */}
         {nextOpenTrip && (
-          <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-[#C82F1B]/20 bg-[#FCE8E0] p-5 sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-[#CC2E18]/20 bg-[#F3F4F6] p-5 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3">
-              <Calendar className="mt-0.5 h-5 w-5 shrink-0 text-[#C82F1B]" aria-hidden="true" />
+              <Calendar className="mt-0.5 h-5 w-5 shrink-0 text-[#CC2E18]" aria-hidden="true" />
               <div>
-                <p className="text-sm font-semibold text-[#C82F1B]">
+                <p className="text-sm font-semibold text-[#CC2E18]">
                   {dict.packageDetail.openTripBoxTitle}
                 </p>
-                <p className="mt-0.5 text-sm text-[#231917]">
+                <p className="mt-0.5 text-sm text-[#111111]">
                   {dict.tripsPage.nextDepartureBadge}{' '}
                   <strong className="tabular-nums">
                     {formatTripDate(nextOpenTrip.startDate, lang)}
@@ -181,7 +181,7 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                 e.preventDefault();
                 navigate(`open-trip/${nextOpenTrip.slug}`);
               }}
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-[#C82F1B] px-4 py-2 text-sm font-medium text-[#FFF8F0] hover:bg-[#7C180D]"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-[#CC2E18] px-4 py-2 text-sm font-medium text-[#FAFAFA] hover:bg-[#1B1E24]"
             >
               {dict.packageDetail.openTripBoxBtn}
             </a>
@@ -193,7 +193,7 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
           <div className="lg:col-span-7">
             <div className="lg:sticky lg:top-24">
               <div
-                className="relative overflow-hidden rounded-2xl border border-[#C82F1B]/14 shadow-md"
+                className="relative overflow-hidden rounded-2xl border border-[#CC2E18]/14 shadow-md"
                 onTouchStart={(e) => {
                   touchStartX.current = e.touches[0].clientX;
                 }}
@@ -213,7 +213,7 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2B0B08]/45 via-transparent to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121316]/45 via-transparent to-transparent"
                 />
 
                 {totalSlides > 1 && (
@@ -222,7 +222,7 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                       type="button"
                       aria-label="Previous photo"
                       onClick={() => setActiveSlide((i) => (i - 1 + totalSlides) % totalSlides)}
-                      className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#2B0B08]/70 text-[#FFF8F0] hover:bg-[#C82F1B]"
+                      className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#121316]/70 text-[#FAFAFA] hover:bg-[#CC2E18]"
                     >
                       <ChevronLeft className="h-5 w-5" />
                     </button>
@@ -230,7 +230,7 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                       type="button"
                       aria-label="Next photo"
                       onClick={() => setActiveSlide((i) => (i + 1) % totalSlides)}
-                      className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#2B0B08]/70 text-[#FFF8F0] hover:bg-[#C82F1B]"
+                      className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#121316]/70 text-[#FAFAFA] hover:bg-[#CC2E18]"
                     >
                       <ChevronRight className="h-5 w-5" />
                     </button>
@@ -242,7 +242,7 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                           aria-label={`Photo ${idx + 1}`}
                           onClick={() => setActiveSlide(idx)}
                           className={`h-2 rounded-full transition-all ${
-                            idx === activeSlide ? 'w-6 bg-[#E5B466]' : 'w-2 bg-[#FFF8F0]/60'
+                            idx === activeSlide ? 'w-6 bg-[#FF8A75]' : 'w-2 bg-[#FAFAFA]/60'
                           }`}
                         />
                       ))}
@@ -252,12 +252,12 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
               </div>
 
               {/* Highlights */}
-              <div className="mt-8 rounded-2xl border border-[#C82F1B]/12 bg-[#FFFDFB] p-6">
+              <div className="mt-8 rounded-2xl border border-[#CC2E18]/12 bg-[#FFFFFF] p-6">
                 <EyebrowLabel>Highlights</EyebrowLabel>
-                <ul className="mt-3 space-y-2.5 text-base text-[#231917]">
+                <ul className="mt-3 space-y-2.5 text-base text-[#111111]">
                   {pkg.highlights[lang].map((hl, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
-                      <Check className="mt-1 h-4 w-4 shrink-0 text-[#C82F1B]" aria-hidden="true" />
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-[#CC2E18]" aria-hidden="true" />
                       <span>{hl}</span>
                     </li>
                   ))}
@@ -268,43 +268,43 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
 
           {/* At a glance card */}
           <aside className="lg:col-span-5">
-            <div className="rounded-2xl border border-[#C82F1B]/18 bg-[#FCE8E0]/80 p-6 shadow-sm sm:p-7">
+            <div className="rounded-2xl border border-[#CC2E18]/18 bg-[#F3F4F6]/80 p-6 shadow-sm sm:p-7">
               <div className="flex items-center justify-between">
-                <h2 className="text-xl font-semibold text-[#231917]">
+                <h2 className="text-xl font-semibold text-[#111111]">
                   {dict.packageDetail.atAGlance}
                 </h2>
                 <RouteCodePill to={destCode} />
               </div>
 
-              <dl className="mt-5 divide-y divide-[#C82F1B]/12 text-sm">
+              <dl className="mt-5 divide-y divide-[#CC2E18]/12 text-sm">
                 <div className="flex justify-between gap-4 py-3">
-                  <dt className="text-[#6B5A55]">{dict.packageDetail.duration}</dt>
-                  <dd className="tabular-nums text-right font-semibold text-[#231917]">
+                  <dt className="text-[#5A5F66]">{dict.packageDetail.duration}</dt>
+                  <dd className="tabular-nums text-right font-semibold text-[#111111]">
                     {pkg.durationLabel[lang]}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4 py-3">
-                  <dt className="text-[#6B5A55]">{dict.packageDetail.bestTime}</dt>
-                  <dd className="text-right font-medium text-[#231917]">{pkg.bestTime[lang]}</dd>
+                  <dt className="text-[#5A5F66]">{dict.packageDetail.bestTime}</dt>
+                  <dd className="text-right font-medium text-[#111111]">{pkg.bestTime[lang]}</dd>
                 </div>
                 <div className="flex justify-between gap-4 py-3">
-                  <dt className="text-[#6B5A55]">{dict.packageDetail.activityLevel}</dt>
-                  <dd className="text-right font-medium text-[#231917]">
+                  <dt className="text-[#5A5F66]">{dict.packageDetail.activityLevel}</dt>
+                  <dd className="text-right font-medium text-[#111111]">
                     {dict.packageDetail.activityLabels[pkg.activityLevel]}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4 py-3">
-                  <dt className="text-[#6B5A55]">{dict.packageDetail.accommodation}</dt>
-                  <dd className="text-right font-medium text-[#231917]">
+                  <dt className="text-[#5A5F66]">{dict.packageDetail.accommodation}</dt>
+                  <dd className="text-right font-medium text-[#111111]">
                     {pkg.accommodationStyle[lang]}
                   </dd>
                 </div>
                 <div className="py-4">
-                  <dt className="text-xs text-[#6B5A55]">{dict.packageDetail.startingPrice}</dt>
-                  <dd className="tabular-nums mt-1 text-2xl font-semibold text-[#C82F1B]">
+                  <dt className="text-xs text-[#5A5F66]">{dict.packageDetail.startingPrice}</dt>
+                  <dd className="tabular-nums mt-1 text-2xl font-semibold text-[#CC2E18]">
                     {pkg.priceStart[lang]}
                   </dd>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#6B5A55]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#5A5F66]">
                     {pkg.priceNote[lang]}
                   </p>
                 </div>
@@ -315,7 +315,7 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                   href={waLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#C82F1B] px-5 py-3 text-base font-medium text-[#FFF8F0] shadow-sm transition-colors hover:bg-[#7C180D]"
+                  className="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#CC2E18] px-5 py-3 text-base font-medium text-[#FAFAFA] shadow-sm transition-colors hover:bg-[#1B1E24]"
                 >
                   {dict.common.askThisTrip}
                 </MagneticButton>
@@ -325,7 +325,7 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                     e.preventDefault();
                     navigate('rancang-trip');
                   }}
-                  className="flex min-h-[46px] w-full items-center justify-center rounded-xl border border-[#C82F1B] px-5 py-2.5 text-sm font-medium text-[#C82F1B] transition-colors hover:bg-[#C82F1B] hover:text-[#FFF8F0]"
+                  className="flex min-h-[46px] w-full items-center justify-center rounded-xl border border-[#CC2E18] px-5 py-2.5 text-sm font-medium text-[#CC2E18] transition-colors hover:bg-[#CC2E18] hover:text-[#FAFAFA]"
                 >
                   {lang === 'id' ? 'Sesuaikan paket ini' : 'Customize this trip'}
                 </a>
@@ -336,44 +336,44 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
 
         {/* Medical Disclaimer & Tiers if Medical package */}
         {pkg.isMedical && pkg.medicalMeta && (
-          <section className="mt-12 rounded-2xl border border-[#C82F1B]/25 bg-[#FFFDFB] p-6 shadow-sm sm:p-8">
+          <section className="mt-12 rounded-2xl border border-[#CC2E18]/25 bg-[#FFFFFF] p-6 shadow-sm sm:p-8">
             <div className="flex items-start gap-3">
               <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#B7791F]" aria-hidden="true" />
               <div>
-                <h2 className="text-xl font-semibold text-[#231917]">
+                <h2 className="text-xl font-semibold text-[#111111]">
                   {dict.packageDetail.medicalTitle}
                 </h2>
-                <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-[#231917]">
+                <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-[#111111]">
                   {pkg.medicalMeta.disclaimer[lang]}
                 </p>
               </div>
             </div>
 
-            <div className="mt-6 border-t border-[#C82F1B]/12 pt-6">
-              <h3 className="text-lg font-semibold text-[#231917]">
+            <div className="mt-6 border-t border-[#CC2E18]/12 pt-6">
+              <h3 className="text-lg font-semibold text-[#111111]">
                 {dict.packageDetail.medicalPackagesTitle}
               </h3>
-              <ul className="mt-3 space-y-2 text-sm text-[#6B5A55]">
+              <ul className="mt-3 space-y-2 text-sm text-[#5A5F66]">
                 {pkg.medicalMeta.packageTiers[lang].map((tier, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#C82F1B]" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#CC2E18]" />
                     <span>{tier}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="mt-6 border-t border-[#C82F1B]/12 pt-6">
-              <h3 className="text-lg font-semibold text-[#231917]">
+            <div className="mt-6 border-t border-[#CC2E18]/12 pt-6">
+              <h3 className="text-lg font-semibold text-[#111111]">
                 {dict.packageDetail.medicalFaqTitle}
               </h3>
               <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2">
                 {pkg.medicalMeta.faq.map((f, i) => (
                   <div key={i}>
-                    <h4 className="font-sans text-sm font-semibold text-[#231917]">
+                    <h4 className="font-sans text-sm font-semibold text-[#111111]">
                       {f.question[lang]}
                     </h4>
-                    <p className="mt-1 text-sm leading-relaxed text-[#6B5A55]">
+                    <p className="mt-1 text-sm leading-relaxed text-[#5A5F66]">
                       {f.answer[lang]}
                     </p>
                   </div>
@@ -388,14 +388,14 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <EyebrowLabel>{lang === 'id' ? 'Garis Rute Harian' : 'Daily Route'}</EyebrowLabel>
-              <h2 className="mt-1 text-2xl font-semibold text-[#231917] sm:text-3xl">
+              <h2 className="mt-1 text-2xl font-semibold text-[#111111] sm:text-3xl">
                 {dict.packageDetail.itineraryTitle}
               </h2>
             </div>
             <button
               type="button"
               onClick={toggleAllDays}
-              className="min-h-[40px] rounded-xl border border-[#C82F1B]/20 bg-white px-4 py-1.5 text-sm font-medium text-[#C82F1B] hover:bg-[#FCE8E0]"
+              className="min-h-[40px] rounded-xl border border-[#CC2E18]/20 bg-white px-4 py-1.5 text-sm font-medium text-[#CC2E18] hover:bg-[#F3F4F6]"
             >
               {allExpanded ? dict.common.collapseAll : dict.common.expandAll}
             </button>
@@ -404,7 +404,7 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
           <div ref={timelineRef} className="relative mt-8 space-y-3 pl-8 sm:pl-10">
             <div
               aria-hidden="true"
-              className="absolute bottom-4 left-3 top-4 w-px border-l-2 border-dashed border-[#C82F1B]/25 sm:left-4"
+              className="absolute bottom-4 left-3 top-4 w-px border-l-2 border-dashed border-[#CC2E18]/25 sm:left-4"
             />
             <motion.div
               aria-hidden="true"
@@ -412,7 +412,7 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                 scaleY: prefersReduced ? 1 : timelineLineScale,
                 transformOrigin: 'top',
               }}
-              className="absolute bottom-4 left-[11px] top-4 w-[2.5px] bg-[#C82F1B] sm:left-[15px]"
+              className="absolute bottom-4 left-[11px] top-4 w-[2.5px] bg-[#CC2E18] sm:left-[15px]"
             />
 
             {pkg.itinerary.map((item) => {
@@ -426,16 +426,16 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                   transition={{ duration: 0.35, ease: EASE_EDITORIAL }}
                   className={`relative rounded-2xl border transition-colors ${
                     isOpen
-                      ? 'border-[#C82F1B]/35 bg-[#FFFDFB] shadow-sm'
-                      : 'border-[#C82F1B]/12 bg-white/80'
+                      ? 'border-[#CC2E18]/35 bg-[#FFFFFF] shadow-sm'
+                      : 'border-[#CC2E18]/12 bg-white/80'
                   }`}
                 >
                   <span
                     aria-hidden="true"
                     className={`absolute -left-[27px] top-6 h-3.5 w-3.5 rounded-full border-2 transition-colors sm:-left-[31px] ${
                       isOpen
-                        ? 'border-[#E5B466] bg-[#C82F1B]'
-                        : 'border-[#C82F1B] bg-[#FFF8F0]'
+                        ? 'border-[#FF8A75] bg-[#CC2E18]'
+                        : 'border-[#CC2E18] bg-[#FAFAFA]'
                     }`}
                   />
                   <button
@@ -445,21 +445,21 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                     className="flex min-h-[58px] w-full items-center justify-between gap-4 px-5 py-4 text-left"
                   >
                     <div>
-                      <span className="tabular-nums text-xs font-semibold uppercase tracking-wider text-[#C82F1B]">
+                      <span className="tabular-nums text-xs font-semibold uppercase tracking-wider text-[#CC2E18]">
                         {dict.common.day} {item.day}
                       </span>
-                      <h3 className="mt-0.5 font-sans text-base font-semibold text-[#231917]">
+                      <h3 className="mt-0.5 font-sans text-base font-semibold text-[#111111]">
                         {item.title[lang]}
                       </h3>
                     </div>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#6B5A55] transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#C82F1B]' : ''
+                      className={`h-5 w-5 shrink-0 text-[#5A5F66] transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-[#CC2E18]' : ''
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="border-t border-[#C82F1B]/10 px-5 py-4 text-sm leading-relaxed text-[#6B5A55]">
+                    <div className="border-t border-[#CC2E18]/10 px-5 py-4 text-sm leading-relaxed text-[#5A5F66]">
                       {item.description[lang]}
                     </div>
                   )}
@@ -479,10 +479,10 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
         >
           <motion.div
             variants={staggerItem}
-            className="rounded-2xl border border-[#C82F1B]/14 bg-[#FFFDFB] p-6"
+            className="rounded-2xl border border-[#CC2E18]/14 bg-[#FFFFFF] p-6"
           >
-            <h2 className="text-xl font-semibold text-[#231917]">{dict.common.included}</h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#231917]">
+            <h2 className="text-xl font-semibold text-[#111111]">{dict.common.included}</h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#111111]">
               {pkg.included[lang].map((line, i) => (
                 <li key={i} className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2E7D5B]" aria-hidden="true" />
@@ -494,10 +494,10 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
 
           <motion.div
             variants={staggerItem}
-            className="rounded-2xl border border-[#C82F1B]/14 bg-[#FCE8E0]/65 p-6"
+            className="rounded-2xl border border-[#CC2E18]/14 bg-[#F3F4F6]/65 p-6"
           >
-            <h2 className="text-xl font-semibold text-[#231917]">{dict.common.excluded}</h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#6B5A55]">
+            <h2 className="text-xl font-semibold text-[#111111]">{dict.common.excluded}</h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#5A5F66]">
               {pkg.excluded[lang].map((line, i) => (
                 <li key={i} className="flex items-start gap-2.5">
                   <X className="mt-0.5 h-4 w-4 shrink-0 text-[#B7791F]" aria-hidden="true" />
@@ -505,23 +505,23 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                 </li>
               ))}
             </ul>
-            <p className="mt-4 border-t border-[#C82F1B]/15 pt-3 text-xs text-[#6B5A55]">
+            <p className="mt-4 border-t border-[#CC2E18]/15 pt-3 text-xs text-[#5A5F66]">
               {dict.common.priceItineraryDisclaimer}
             </p>
           </motion.div>
         </motion.section>
 
         {/* Good to know */}
-        <section className="mt-10 rounded-2xl border border-[#C82F1B]/14 bg-[#FFFDFB] p-6">
-          <div className="flex items-center gap-2 text-[#C82F1B]">
+        <section className="mt-10 rounded-2xl border border-[#CC2E18]/14 bg-[#FFFFFF] p-6">
+          <div className="flex items-center gap-2 text-[#CC2E18]">
             <Info className="h-5 w-5" aria-hidden="true" />
-            <h2 className="text-xl font-semibold text-[#231917]">{dict.common.goodToKnow}</h2>
+            <h2 className="text-xl font-semibold text-[#111111]">{dict.common.goodToKnow}</h2>
           </div>
-          <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#6B5A55]">
+          <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#5A5F66]">
             <li>{country.practicalTips.visa[lang]}</li>
             <li>{country.practicalTips.weather[lang]}</li>
             {pkg.requirements?.[lang].map((req, idx) => (
-              <li key={idx} className="font-semibold text-[#231917]">
+              <li key={idx} className="font-semibold text-[#111111]">
                 {req}
               </li>
             ))}
@@ -536,7 +536,7 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
 
         {/* Testimonials for this trip or country, if any */}
         {getTestimonialsForPackage(pkg.slug, pkg.country).length > 0 && (
-          <section className="mt-16 border-t border-[#C82F1B]/15 pt-14">
+          <section className="mt-16 border-t border-[#CC2E18]/15 pt-14">
             <TestimonialsShowcase
               testimonials={getTestimonialsForPackage(pkg.slug, pkg.country)}
               title={
@@ -553,7 +553,7 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
         {/* Related trips */}
         {related.length > 0 && (
           <section className="mt-16">
-            <h2 className="text-2xl font-semibold text-[#231917]">{dict.common.relatedTrips}</h2>
+            <h2 className="text-2xl font-semibold text-[#111111]">{dict.common.relatedTrips}</h2>
             <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
               {related.map((r) => (
                 <PackageCard key={r.id} pkg={r} />
@@ -564,13 +564,13 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
       </div>
 
       {/* Mobile Sticky Bottom Bar (<= 15% viewport height) */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#C82F1B]/15 bg-[#FFF8F0]/95 px-4 py-2.5 backdrop-blur-md lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#CC2E18]/15 bg-[#FAFAFA]/95 px-4 py-2.5 backdrop-blur-md lg:hidden">
         <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
           <div className="min-w-0">
-            <span className="block text-[11px] text-[#6B5A55]">
+            <span className="block text-[11px] text-[#5A5F66]">
               {dict.packageDetail.startingPrice}
             </span>
-            <span className="tabular-nums block truncate text-sm font-semibold text-[#C82F1B]">
+            <span className="tabular-nums block truncate text-sm font-semibold text-[#CC2E18]">
               {pkg.priceStart[lang]}
             </span>
           </div>
@@ -578,7 +578,7 @@ export const PackageDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
             href={waLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-[#C82F1B] px-4 py-2 text-sm font-medium text-[#FFF8F0] shadow-sm"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-[#CC2E18] px-4 py-2 text-sm font-medium text-[#FAFAFA] shadow-sm"
           >
             {dict.packageDetail.stickyCta}
           </a>

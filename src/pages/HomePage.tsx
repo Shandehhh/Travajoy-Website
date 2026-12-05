@@ -1,58 +1,41 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Compass,
   FileText,
   MessageSquare,
-  Minus,
   Plane,
-  Plus,
   Search,
 } from 'lucide-react';
-import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { AnimatePresence, motion } from 'motion/react';
 import { useApp } from '../i18n/LanguageContext';
 import { IMAGES } from '../data/images';
 import { DESTINATIONS } from '../data/destinations';
-import {
-  getFeaturedThematicPackages,
-  getPackagesByCountry,
-  getPopularStandardPackages,
-} from '../data/packages';
+import { PACKAGES } from '../data/packages';
 import { getUpcomingOpenTrips } from '../data/openTrips';
 import { getPublishedTestimonials } from '../data/testimonials';
 import { AIRPORT_CODES, GRADIENTS } from '../styles/tokens';
 import {
   EASE_EDITORIAL,
-  SPRING_INTERACTIVE,
   maskedLineReveal,
   staggerContainer,
   staggerItem,
   useMotionCapabilities,
 } from '../motion/presets';
 import { buildWhatsAppUrl, getTopicWhatsAppMessage } from '../utils/whatsapp';
-import { CountryId } from '../types/travel';
 import { ImageWithFallback } from '../components/ImageWithFallback';
 import { PackageCard } from '../components/PackageCard';
 import { OpenTripCard } from '../components/OpenTripCard';
-import { CountryLineArt } from '../components/CountryLineArt';
 import { WorldMapSection } from '../components/WorldMapSection';
 import { TestimonialsShowcase } from '../components/TestimonialsSection';
 import {
   CountUpStat,
   DestinationMarquee,
-  EditorialHeadline,
   EyebrowLabel,
   MagneticButton,
   PassportStampSVG,
   RevealBlock,
   SectionDivider,
 } from '../components/Motifs';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const ROTATING_DESTS_ID = [
   'New Zealand',
@@ -74,7 +57,7 @@ const ROTATING_DESTS_EN = [
 
 export const HomePage: React.FC = () => {
   const { lang, dict, navigate, toUrl, updateSeo } = useApp();
-  const { prefersReduced, isDesktop, saveData, tabHidden } = useMotionCapabilities();
+  const { prefersReduced, saveData, tabHidden } = useMotionCapabilities();
 
   useEffect(() => {
     updateSeo({
@@ -97,188 +80,193 @@ export const HomePage: React.FC = () => {
     });
   }, [lang, dict.brand.tagline, updateSeo]);
 
-  // Quick search state
-  const [qsDest, setQsDest] = useState<string>('all');
-  const [qsDuration, setQsDuration] = useState<string>('all');
-  const [qsBudget, setQsBudget] = useState<string>('all');
-  const [qsTravelers, setQsTravelers] = useState<number>(2);
+  // Hero docked search bar state
+  const [heroDest, setHeroDest] = useState<string>('all');
+  const [heroType, setHeroType] = useState<string>('all');
+  const [heroDuration, setHeroDuration] = useState<string>('all');
+  const [heroBudget, setHeroBudget] = useState<string>('all');
 
-  // Rotating hero destination word
+  // Stepped 3-photo region spotlight index & format tab
+  const [regionOffset, setRegionOffset] = useState<number>(0);
+  const [regionPaused, setRegionPaused] = useState<boolean>(false);
+  const [activeWayIdx, setActiveWayIdx] = useState<number>(0);
+
+  // "Pick the Place" inline catalog filter state
+  const [pickDest, setPickDest] = useState<string>('all');
+  const [pickType, setPickType] = useState<string>('all');
+  const [pickBudget, setPickBudget] = useState<string>('all');
+  const [pickDuration, setPickDuration] = useState<string>('all');
+
+  const pickSectionRef = useRef<HTMLElement | null>(null);
+
+  // Rotating hero destination word + synchronized country backdrop (automatic slideshow)
   const rotatingWords = lang === 'id' ? ROTATING_DESTS_ID : ROTATING_DESTS_EN;
+  const heroSlides = useMemo(
+    () => [
+      { id: 'new-zealand', src: IMAGES.heroMilford, alt: DESTINATIONS[0].heroAlt },
+      { id: 'japan', src: IMAGES.japan, alt: DESTINATIONS[1].heroAlt },
+      { id: 'south-korea', src: IMAGES.southKorea, alt: DESTINATIONS[2].heroAlt },
+      { id: 'europe', src: IMAGES.europe, alt: DESTINATIONS[3].heroAlt },
+      { id: 'australia', src: IMAGES.australia, alt: DESTINATIONS[4].heroAlt },
+      { id: 'usa', src: IMAGES.usa, alt: DESTINATIONS[5].heroAlt },
+    ],
+    []
+  );
   const [wordIndex, setWordIndex] = useState(0);
 
+  // Sync hero slide immediately if user chooses a country in search dropdown
+  useEffect(() => {
+    if (heroDest === 'all') return;
+    const matchIdx = heroSlides.findIndex((s) => s.id === heroDest);
+    if (matchIdx >= 0) setWordIndex(matchIdx);
+  }, [heroDest, heroSlides]);
+
+  // Automatic hero slideshow (word + background photo change together)
   useEffect(() => {
     if (prefersReduced || tabHidden) return;
     const id = window.setInterval(() => {
       setWordIndex((i) => (i + 1) % rotatingWords.length);
-    }, 2800);
+    }, 3400);
     return () => window.clearInterval(id);
   }, [prefersReduced, tabHidden, rotatingWords.length]);
 
-  // Expanding destination panels
-  const [activePanel, setActivePanel] = useState<CountryId>('japan');
+  // Automatic stepped 3-photo region showcase rotation
+  useEffect(() => {
+    if (prefersReduced || tabHidden || regionPaused) return;
+    const id = window.setInterval(() => {
+      setRegionOffset((prev) => (prev + 1) % DESTINATIONS.length);
+    }, 4200);
+    return () => window.clearInterval(id);
+  }, [prefersReduced, tabHidden, regionPaused]);
 
-  // Thematic trips (GSAP pinned horizontal scroll on desktop, swipe carousel on mobile)
-  const thematicTriggerRef = useRef<HTMLDivElement | null>(null);
-  const thematicTrackRef = useRef<HTMLDivElement | null>(null);
-  const mobileThematicRef = useRef<HTMLDivElement | null>(null);
-
-  const thematicList = getFeaturedThematicPackages();
-  const standardList = getPopularStandardPackages();
   const nextOpenTrips = getUpcomingOpenTrips(3);
 
-  useEffect(() => {
-    if (prefersReduced || !isDesktop) return;
-    const triggerEl = thematicTriggerRef.current;
-    const trackEl = thematicTrackRef.current;
-    if (!triggerEl || !trackEl) return;
+  // Live-filtered routes for "Pick Your Route" showcase (single 3-card row on Home)
+  const filteredPickPackages = useMemo(() => {
+    return PACKAGES.filter((p) => {
+      if (pickDest !== 'all' && p.country !== pickDest) return false;
+      if (pickType !== 'all' && p.type !== pickType) return false;
+      if (pickBudget !== 'all' && p.budgetTier !== pickBudget) return false;
+      if (pickDuration === '5-6' && (p.durationDays < 5 || p.durationDays > 6)) return false;
+      if (pickDuration === '7-8' && (p.durationDays < 7 || p.durationDays > 8)) return false;
+      if (pickDuration === '9+' && p.durationDays < 9) return false;
+      return true;
+    }).sort((a, b) => Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured)));
+  }, [pickDest, pickType, pickBudget, pickDuration]);
 
-    const ctx = gsap.context(() => {
-      const getScrollAmount = () => {
-        const scrollWidth = trackEl.scrollWidth;
-        const containerWidth = triggerEl.clientWidth;
-        return Math.max(0, scrollWidth - containerWidth + 48);
-      };
+  const displayedPickPackages = filteredPickPackages.slice(0, 3);
 
-      gsap.to(trackEl, {
-        x: () => -getScrollAmount(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: triggerEl,
-          start: 'top top+=72',
-          end: () => `+=${Math.max(500, getScrollAmount() * 1.15)}`,
-          pin: true,
-          scrub: 0.75,
-          invalidateOnRefresh: true,
-        },
-      });
-    }, thematicTriggerRef);
+  // 3 stepped destinations cycling through all 6 regions
+  const steppedDestinations = useMemo(() => {
+    return [0, 1, 2].map((step) => DESTINATIONS[(regionOffset + step) % DESTINATIONS.length]);
+  }, [regionOffset]);
 
-    return () => ctx.revert();
-  }, [prefersReduced, isDesktop, thematicList.length]);
-
-  // How It Works vertical scroll path line
-  const howSectionRef = useRef<HTMLDivElement | null>(null);
-  const { scrollYProgress: howProgress } = useScroll({
-    target: howSectionRef,
-    offset: ['start 75%', 'end 65%'],
-  });
-  const howLineScale = useTransform(howProgress, [0, 1], [0, 1]);
-
-  const handleQuickSearch = (e: React.FormEvent) => {
+  const handleHeroSearch = (e: React.FormEvent) => {
     e.preventDefault();
     const params = new URLSearchParams();
-    if (qsDest !== 'all') params.set('country', qsDest);
-    if (qsDuration !== 'all') params.set('duration', qsDuration);
-    if (qsBudget !== 'all') params.set('budget', qsBudget);
-    if (qsTravelers > 0) params.set('guests', String(qsTravelers));
+    if (heroDest !== 'all') params.set('country', heroDest);
+    if (heroType !== 'all') params.set('type', heroType);
+    if (heroDuration !== 'all') params.set('duration', heroDuration);
+    if (heroBudget !== 'all') params.set('budget', heroBudget);
     const q = params.toString();
     navigate(q ? `paket?${q}` : 'paket');
   };
 
-  const scrollMobileThematic = (dir: 'left' | 'right') => {
-    if (!mobileThematicRef.current) return;
-    mobileThematicRef.current.scrollBy({
-      left: dir === 'left' ? -330 : 330,
-      behavior: 'smooth',
-    });
+  const handlePickSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    pickSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const milestoneIcons = [MessageSquare, Compass, FileText, Plane];
+  const buildPickCatalogPath = () => {
+    const params = new URLSearchParams();
+    if (pickDest !== 'all') params.set('country', pickDest);
+    if (pickType !== 'all') params.set('type', pickType);
+    if (pickBudget !== 'all') params.set('budget', pickBudget);
+    if (pickDuration !== 'all') params.set('duration', pickDuration);
+    const q = params.toString();
+    return q ? `paket?${q}` : 'paket';
+  };
+
+  const milestoneIcons = [MessageSquare, ArrowRight, FileText, Plane];
+  const activeWay = dict.home.ways[activeWayIdx] || dict.home.ways[0];
+  const activeWayTarget =
+    activeWayIdx === 0
+      ? 'rancang-trip'
+      : activeWayIdx === 1
+      ? 'paket?type=standard'
+      : 'paket?type=thematic';
 
   return (
     <div>
-      {/* 1. FULL-BLEED CINEMATIC MAROON HERO */}
-      <section className="relative overflow-hidden bg-[#2B0B08]">
-        <div className="relative mx-auto min-h-[600px] max-w-[1800px] lg:min-h-[700px]">
-          <img
-            src={IMAGES.heroMilford}
-            alt={
-              lang === 'id'
-                ? 'Pemandangan pagi hari di Milford Sound New Zealand dengan kabut tipis di atas air tenang'
-                : 'Early morning mist over calm Milford Sound fjord in New Zealand'
-            }
-            loading="eager"
-            referrerPolicy="no-referrer"
-            className={`absolute inset-0 h-full w-full object-cover ${
-              prefersReduced || saveData || tabHidden
-                ? 'ken-burns-bg ken-burns-paused'
-                : 'ken-burns-bg'
-            }`}
-          />
+      {/* 1. ABOVE-THE-FOLD HERO + DOCKED 4-COLUMN SEARCH BAR */}
+      <section className="relative overflow-hidden bg-[#121316]">
+        <div className="relative mx-auto flex min-h-[540px] max-w-[1800px] flex-col justify-between lg:min-h-[600px]">
+          {/* Preloaded 6-country synchronized crossfading backdrops */}
+          <div aria-hidden="true" className="absolute inset-0">
+            {heroSlides.map((slide, idx) => {
+              const active = idx === wordIndex;
+              return (
+                <img
+                  key={slide.id}
+                  src={slide.src}
+                  alt={active ? slide.alt[lang] : ''}
+                  loading="eager"
+                  referrerPolicy="no-referrer"
+                  className={`absolute inset-0 h-full w-full object-cover ${
+                    prefersReduced
+                      ? 'transition-none'
+                      : 'transition-[opacity,transform] duration-1000 ease-out'
+                  } ${
+                    active
+                      ? `opacity-100 ${
+                          prefersReduced || saveData || tabHidden
+                            ? 'ken-burns-bg ken-burns-paused'
+                            : 'ken-burns-bg'
+                        }`
+                      : 'opacity-0 scale-105'
+                  }`}
+                />
+              );
+            })}
+          </div>
 
-          {/* Maroon-tinted contrast overlay */}
+          {/* Balanced dark contrast overlay */}
           <div
             aria-hidden="true"
             className="absolute inset-0"
             style={{ background: GRADIENTS.maroonHeroOverlay }}
           />
 
-          {/* Soft atmospheric parallax glow */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#C82F1B]/35 blur-3xl"
-          />
-
-          {/* Animated SVG Flight Path from Indonesia across upper sky */}
+          {/* Subtle SVG Flight Arc across upper right sky */}
           <svg
-            viewBox="0 0 600 180"
+            viewBox="0 0 600 160"
             fill="none"
             aria-hidden="true"
-            className="pointer-events-none absolute right-0 top-20 hidden w-[540px] opacity-80 lg:block"
+            className="pointer-events-none absolute right-0 top-16 hidden w-[440px] opacity-60 lg:block"
           >
             <motion.path
-              id="hero-flight-arc"
-              d="M30 148 Q240 24 548 56"
-              stroke="#E5B466"
-              strokeWidth="1.75"
+              d="M30 132 Q240 20 548 52"
+              stroke="#FF8A75"
+              strokeWidth="1.5"
               strokeDasharray="6 7"
               strokeLinecap="round"
               initial={prefersReduced ? false : { pathLength: 0, opacity: 0.2 }}
-              animate={{ pathLength: 1, opacity: 0.9 }}
+              animate={{ pathLength: 1, opacity: 0.85 }}
               transition={{ duration: 1.5, delay: 0.35, ease: EASE_EDITORIAL }}
             />
-            <circle cx="30" cy="148" r="4" fill="#FFF8F0" stroke="#E5B466" strokeWidth="1.5" />
-            <text
-              x="22"
-              y="167"
-              fill="#FCE8E0"
-              fontSize="10"
-              fontWeight="600"
-              letterSpacing="1.6"
-            >
-              CGK / DPS
-            </text>
-            <circle cx="548" cy="56" r="4" fill="#E5B466" />
-            {!prefersReduced && (
-              <motion.g
-                initial={{ offsetDistance: '0%', opacity: 0 }}
-                animate={{ offsetDistance: '100%', opacity: [0, 1, 1, 0.9] }}
-                transition={{ duration: 2.2, delay: 0.4, ease: EASE_EDITORIAL }}
-                style={{
-                  offsetPath: 'path("M30 148 Q240 24 548 56")',
-                  offsetRotate: 'auto',
-                }}
-              >
-                <path
-                  d="M-7 -5 L9 0 L-7 5 L-3 0 Z"
-                  fill="#FFF8F0"
-                  stroke="#E5B466"
-                  strokeWidth="1"
-                />
-              </motion.g>
-            )}
+            <circle cx="30" cy="132" r="3.5" fill="#FAFAFA" stroke="#FF8A75" strokeWidth="1.5" />
+            <circle cx="548" cy="52" r="3.5" fill="#FF8A75" />
           </svg>
 
-          <div className="relative mx-auto flex min-h-[600px] max-w-6xl flex-col justify-end px-4 pb-20 pt-28 sm:px-6 lg:min-h-[700px] lg:pb-24 lg:pt-36">
+          {/* Compact Centered Display Lockup */}
+          <div className="relative mx-auto flex flex-1 flex-col items-center justify-center px-4 pb-6 pt-20 text-center sm:px-6 lg:pb-8 lg:pt-24">
             <EyebrowLabel tone="champagne">{dict.home.heroKicker}</EyebrowLabel>
 
-            {/* Masked Line-by-line Headline Reveal with Rotating Destination */}
             <h1
-              className="mt-3 max-w-4xl font-semibold leading-[1.04] text-[#FFF8F0]"
-              style={{ fontSize: 'clamp(2.45rem, 5.6vw, 5.5rem)' }}
+              className="mt-2.5 max-w-4xl text-balance font-semibold leading-[1.04] text-[#FAFAFA]"
+              style={{ fontSize: 'clamp(2.35rem, 5.2vw, 4.75rem)' }}
             >
-              <span className="block overflow-hidden pb-1">
+              <span className="block overflow-hidden pb-0.5">
                 <motion.span
                   className="block"
                   variants={maskedLineReveal}
@@ -286,27 +274,27 @@ export const HomePage: React.FC = () => {
                   animate="visible"
                   custom={0.05}
                 >
-                  {lang === 'id' ? 'Rute personal ke' : 'Trips made for you to'}
+                  {lang === 'id' ? 'Perjalanan ke' : 'Travel crafted to'}
                 </motion.span>
               </span>
 
-              <span className="block overflow-hidden pb-2">
+              <span className="block overflow-hidden pb-1.5">
                 <motion.span
-                  className="inline-flex flex-wrap items-baseline gap-x-3"
+                  className="inline-flex justify-center"
                   variants={maskedLineReveal}
                   initial={prefersReduced ? false : 'hidden'}
                   animate="visible"
                   custom={0.18}
                 >
-                  <span className="relative inline-block min-w-[200px] sm:min-w-[280px]">
+                  <span className="relative inline-block min-w-[230px] sm:min-w-[340px]">
                     <AnimatePresence mode="wait">
                       <motion.em
                         key={rotatingWords[wordIndex]}
-                        initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                        initial={prefersReduced ? false : { opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={prefersReduced ? undefined : { opacity: 0, y: -18 }}
-                        transition={{ duration: 0.38, ease: EASE_EDITORIAL }}
-                        className="inline-block font-normal italic text-[#E5B466]"
+                        exit={prefersReduced ? undefined : { opacity: 0, y: -16 }}
+                        transition={{ duration: 0.36, ease: EASE_EDITORIAL }}
+                        className="inline-block font-normal italic text-[#FFFFFF]"
                       >
                         {rotatingWords[wordIndex]}
                       </motion.em>
@@ -317,19 +305,19 @@ export const HomePage: React.FC = () => {
             </h1>
 
             <motion.p
-              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.28, ease: EASE_EDITORIAL }}
-              className="mt-4 max-w-2xl text-base leading-relaxed text-[#FCE8E0]/92 sm:text-lg"
+              transition={{ duration: 0.45, delay: 0.24, ease: EASE_EDITORIAL }}
+              className="mt-3 max-w-lg text-sm leading-relaxed text-[#F3F4F6]/92 sm:text-base"
             >
-              {dict.home.heroTitle} {dict.home.heroSubtitle}
+              {dict.home.heroTitle}
             </motion.p>
 
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.38, ease: EASE_EDITORIAL }}
-              className="mt-8 flex flex-wrap items-center gap-4"
+              transition={{ duration: 0.45, delay: 0.3, ease: EASE_EDITORIAL }}
+              className="mt-5 flex flex-wrap items-center justify-center gap-3.5"
             >
               <MagneticButton
                 href={toUrl('rancang-trip')}
@@ -337,46 +325,418 @@ export const HomePage: React.FC = () => {
                   e.preventDefault();
                   navigate('rancang-trip');
                 }}
-                className="inline-flex min-h-[50px] items-center gap-2.5 rounded-xl border border-[#E5B466]/45 bg-[#C82F1B] px-6 py-3 text-base font-medium text-[#FFF8F0] shadow-lg transition-colors hover:bg-[#7C180D]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#FFFFFF] px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-[#111111] shadow-lg transition-colors hover:bg-[#F3F4F6]"
               >
                 <span>{dict.home.heroCtaPrimary}</span>
-                <ArrowRight className="h-4 w-4 text-[#E5B466]" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 text-[#CC2E18]" aria-hidden="true" />
               </MagneticButton>
-
               <a
                 href={toUrl('paket')}
                 onClick={(e) => {
                   e.preventDefault();
                   navigate('paket');
                 }}
-                className="inline-flex min-h-[50px] items-center rounded-xl border border-[#FFF8F0]/35 bg-[#2B0B08]/45 px-6 py-3 text-base font-medium text-[#FFF8F0] backdrop-blur-md transition-colors hover:border-[#E5B466]/60 hover:bg-[#7C180D]/60"
+                className="inline-flex min-h-[44px] items-center rounded-xl border border-[#FAFAFA]/35 bg-[#111111]/40 px-5 py-2.5 text-sm font-medium whitespace-nowrap text-[#FAFAFA] backdrop-blur-md transition-colors hover:border-[#FFFFFF] hover:bg-[#111111]/65"
               >
                 {dict.home.heroCtaSecondary}
               </a>
             </motion.div>
           </div>
+
+          {/* Bottom-Docked Architectural Glass Search Strip */}
+          <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6">
+            <form
+              onSubmit={handleHeroSearch}
+              className="grid grid-cols-1 overflow-hidden rounded-t-2xl border-x border-t border-[#FAFAFA]/18 bg-[#111111]/65 backdrop-blur-xl sm:grid-cols-2 lg:grid-cols-12"
+            >
+              <div className="border-b border-[#FAFAFA]/12 px-4 py-3 sm:border-r lg:col-span-3 lg:border-b-0 lg:px-5 lg:py-3.5">
+                <label
+                  htmlFor="hero-dest"
+                  className="block text-[11px] font-medium text-[#F3F4F6]/75"
+                >
+                  {dict.home.quickSearchDestination}
+                </label>
+                <select
+                  id="hero-dest"
+                  value={heroDest}
+                  onChange={(e) => setHeroDest(e.target.value)}
+                  className="mt-0.5 w-full bg-transparent text-sm font-semibold text-[#FAFAFA] focus:outline-none"
+                >
+                  <option value="all" className="bg-[#111111] text-[#FAFAFA]">
+                    {dict.home.quickSearchAllDest}
+                  </option>
+                  {DESTINATIONS.map((d) => (
+                    <option key={d.id} value={d.id} className="bg-[#111111] text-[#FAFAFA]">
+                      {d.name[lang]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="border-b border-[#FAFAFA]/12 px-4 py-3 lg:col-span-2 lg:border-b-0 lg:border-r lg:px-5 lg:py-3.5">
+                <label
+                  htmlFor="hero-style"
+                  className="block text-[11px] font-medium text-[#F3F4F6]/75"
+                >
+                  {lang === 'id' ? 'Gaya Trip' : 'Trip Style'}
+                </label>
+                <select
+                  id="hero-style"
+                  value={heroType}
+                  onChange={(e) => setHeroType(e.target.value)}
+                  className="mt-0.5 w-full bg-transparent text-sm font-semibold text-[#FAFAFA] focus:outline-none"
+                >
+                  <option value="all" className="bg-[#111111] text-[#FAFAFA]">
+                    {dict.tripsPage.all}
+                  </option>
+                  <option value="standard" className="bg-[#111111] text-[#FAFAFA]">
+                    {dict.tripsPage.standard}
+                  </option>
+                  <option value="thematic" className="bg-[#111111] text-[#FAFAFA]">
+                    {dict.tripsPage.thematic}
+                  </option>
+                </select>
+              </div>
+
+              <div className="border-b border-[#FAFAFA]/12 px-4 py-3 sm:border-b-0 sm:border-r lg:col-span-2 lg:px-5 lg:py-3.5">
+                <label
+                  htmlFor="hero-dur"
+                  className="block text-[11px] font-medium text-[#F3F4F6]/75"
+                >
+                  {dict.home.quickSearchDuration}
+                </label>
+                <select
+                  id="hero-dur"
+                  value={heroDuration}
+                  onChange={(e) => setHeroDuration(e.target.value)}
+                  className="mt-0.5 w-full bg-transparent text-sm font-semibold text-[#FAFAFA] focus:outline-none"
+                >
+                  <option value="all" className="bg-[#111111] text-[#FAFAFA]">
+                    {dict.home.quickSearchAllDuration}
+                  </option>
+                  <option value="5-6" className="bg-[#111111] text-[#FAFAFA]">
+                    {dict.tripsPage.dur5to6}
+                  </option>
+                  <option value="7-8" className="bg-[#111111] text-[#FAFAFA]">
+                    {dict.tripsPage.dur7to8}
+                  </option>
+                  <option value="9+" className="bg-[#111111] text-[#FAFAFA]">
+                    {dict.tripsPage.dur9plus}
+                  </option>
+                </select>
+              </div>
+
+              <div className="border-b border-[#FAFAFA]/12 px-4 py-3 sm:border-b-0 lg:col-span-3 lg:px-5 lg:py-3.5">
+                <label
+                  htmlFor="hero-budget"
+                  className="block text-[11px] font-medium text-[#F3F4F6]/75"
+                >
+                  {dict.home.quickSearchBudget}
+                </label>
+                <select
+                  id="hero-budget"
+                  value={heroBudget}
+                  onChange={(e) => setHeroBudget(e.target.value)}
+                  className="mt-0.5 w-full bg-transparent text-sm font-semibold text-[#FAFAFA] focus:outline-none"
+                >
+                  <option value="all" className="bg-[#111111] text-[#FAFAFA]">
+                    {dict.home.quickSearchAllBudget}
+                  </option>
+                  <option value="comfort" className="bg-[#111111] text-[#FAFAFA]">
+                    {dict.tripsPage.budgetComfort}
+                  </option>
+                  <option value="premium" className="bg-[#111111] text-[#FAFAFA]">
+                    {dict.tripsPage.budgetPremium}
+                  </option>
+                  <option value="luxury" className="bg-[#111111] text-[#FAFAFA]">
+                    {dict.tripsPage.budgetLuxury}
+                  </option>
+                </select>
+              </div>
+
+              <button
+                type="submit"
+                className="flex min-h-[54px] items-center justify-center gap-2 bg-[#FAFAFA] px-6 py-3.5 text-sm font-semibold whitespace-nowrap text-[#CC2E18] transition-colors hover:bg-[#FFFFFF] sm:col-span-2 lg:col-span-2"
+              >
+                <span>{lang === 'id' ? 'Jelajahi' : 'Explore'}</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </button>
+            </form>
+          </div>
         </div>
       </section>
 
-      {/* 2. FLOATING GLASS QUICK SEARCH BAR */}
-      <section className="relative z-10 mx-auto -mt-10 max-w-6xl px-4 sm:px-6">
-        <form
-          onSubmit={handleQuickSearch}
-          className="rounded-2xl border border-[#C82F1B]/15 bg-[#FFF8F0]/90 p-5 shadow-[0_20px_44px_-12px_rgba(43,11,8,0.18)] backdrop-blur-xl sm:p-6"
-        >
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#C82F1B]">
-            {dict.home.quickSearchTitle}
-          </p>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-3">
-              <label htmlFor="qs-dest" className="mb-1.5 block text-xs font-medium text-[#6B5A55]">
-                {dict.home.quickSearchDestination}
+      {/* Slim destination marquee rail */}
+      <DestinationMarquee />
+
+      {/* 2. APPROACH + AUTO 3-PHOTO REGION SLIDESHOW + KEY PROOF METRICS */}
+      <section className="bg-[#FAFAFA] py-12 lg:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+            {/* Left column: Value statement + 3 format switcher */}
+            <div className="lg:col-span-5">
+              <span className="text-xs font-semibold tracking-wide text-[#CC2E18]">
+                {lang === 'id' ? '01. Cara Kami Merancang' : '01. Our Approach'}
+              </span>
+              <h2
+                className="mt-2 text-balance font-semibold leading-tight text-[#111111]"
+                style={{ fontSize: 'clamp(1.75rem, 2.9vw, 2.45rem)' }}
+              >
+                {lang === 'id'
+                  ? 'Liburan pribadi tanpa drama susun rute.'
+                  : 'Great trips never feel like a race against the clock.'}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#5A5F66]">
+                {dict.home.whySubtitle}
+              </p>
+
+              {/* Interactive 3-format segmented selector */}
+              <div className="mt-5">
+                <div
+                  role="tablist"
+                  aria-label={dict.home.waysTitle}
+                  className="inline-flex flex-wrap gap-1 rounded-xl bg-[#F3F4F6]/90 p-1"
+                >
+                  {dict.home.ways.map((way, idx) => {
+                    const active = idx === activeWayIdx;
+                    return (
+                      <button
+                        key={way.label}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setActiveWayIdx(idx)}
+                        className={`min-h-[36px] shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+                          active
+                            ? 'bg-[#FFFFFF] text-[#CC2E18] shadow-sm'
+                            : 'text-[#5A5F66] hover:text-[#111111]'
+                        }`}
+                      >
+                        {way.title}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-3 rounded-xl border border-[#111111]/10 bg-[#FFFFFF] p-4">
+                  <p className="text-sm font-semibold text-[#111111]">{activeWay.title}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#5A5F66]">{activeWay.desc}</p>
+                  <a
+                    href={toUrl(activeWayTarget)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate(activeWayTarget);
+                    }}
+                    className="editorial-link mt-2.5 text-xs font-semibold text-[#CC2E18]"
+                  >
+                    <span>{activeWay.cta}</span>
+                    <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="mt-5">
+                <MagneticButton
+                  href={toUrl('rancang-trip')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate('rancang-trip');
+                  }}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#111111] px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-[#FAFAFA] transition-colors hover:bg-[#CC2E18]"
+                >
+                  <span>{dict.common.planMyTrip}</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </MagneticButton>
+              </div>
+            </div>
+
+            {/* Right column: Automatic Stepped 3-Photo Region Showcase cycling all 6 destinations */}
+            <div
+              className="lg:col-span-7"
+              onMouseEnter={() => setRegionPaused(true)}
+              onMouseLeave={() => setRegionPaused(false)}
+            >
+              <div className="grid grid-cols-12 items-start gap-3.5 sm:gap-4">
+                {steppedDestinations.map((dest, idx) => {
+                  const isLead = idx === 0;
+                  const isMiddle = idx === 1;
+                  const colClass = isLead
+                    ? 'col-span-12 sm:col-span-5'
+                    : isMiddle
+                    ? 'col-span-6 sm:col-span-3 sm:mt-10'
+                    : 'col-span-6 sm:col-span-4 sm:mt-4';
+                  const aspectClass = isLead
+                    ? 'aspect-[4/5]'
+                    : isMiddle
+                    ? 'aspect-[3/4]'
+                    : 'aspect-[4/4.4]';
+
+                  return (
+                    <motion.a
+                      key={dest.id}
+                      href={toUrl(`destinasi/${dest.slug}`)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigate(`destinasi/${dest.slug}`);
+                      }}
+                      initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.35, delay: idx * 0.06, ease: EASE_EDITORIAL }}
+                      data-cursor="view"
+                      className={`group block ${colClass}`}
+                    >
+                      <div className="relative overflow-hidden rounded-2xl border border-[#111111]/10 shadow-[0_12px_28px_-10px_rgba(17,18,20,0.16)]">
+                        <ImageWithFallback
+                          src={dest.heroImage}
+                          alt={dest.heroAlt[lang]}
+                          aspectClass={aspectClass}
+                          imgClassName="transition-transform duration-700 ease-out group-hover:scale-105"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111111]/75 via-transparent to-transparent"
+                        />
+                        <div className="pointer-events-none absolute inset-x-3 bottom-2.5 flex items-center justify-between gap-2 text-[#FAFAFA]">
+                          <span className="font-mono text-[10px] font-semibold tracking-widest text-[#FFFFFF]">
+                            {AIRPORT_CODES[dest.id]}
+                          </span>
+                          <span className="truncate text-xs font-semibold">
+                            {dest.name[lang]}
+                          </span>
+                        </div>
+                      </div>
+
+                      {isLead && (
+                        <div className="mt-2.5 px-0.5">
+                          <h3 className="font-editorial text-lg font-semibold text-[#111111] group-hover:text-[#CC2E18]">
+                            {dest.name[lang]}
+                          </h3>
+                          <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-[#5A5F66]">
+                            {dest.tagline[lang]}
+                          </p>
+                        </div>
+                      )}
+                    </motion.a>
+                  );
+                })}
+              </div>
+
+              {/* Automatic slideshow progress indicator */}
+              <div className="mt-5 flex items-center justify-between gap-4 border-t border-[#111111]/8 pt-3.5">
+                <span className="tabular-nums font-mono text-xs text-[#5A5F66]">
+                  {String(regionOffset + 1).padStart(2, '0')} / {String(DESTINATIONS.length).padStart(2, '0')}
+                </span>
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  {DESTINATIONS.map((d, idx) => (
+                    <span
+                      key={d.id}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                        idx === regionOffset ? 'w-6 bg-[#CC2E18]' : 'w-2 bg-[#111111]/15'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Merged Compact Proof Metrics & Principles Strip */}
+          <RevealBlock className="mt-12 border-t border-[#111111]/10 pt-10">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+              <div className="grid grid-cols-3 gap-4 lg:col-span-4">
+                <CountUpStat
+                  target={6}
+                  label={lang === 'id' ? 'Wilayah fokus' : 'Focus regions'}
+                />
+                <CountUpStat
+                  target={PACKAGES.length}
+                  label={lang === 'id' ? 'Rute siap ubah' : 'Flexible routes'}
+                />
+                <CountUpStat
+                  target={16}
+                  label={lang === 'id' ? 'Maks. peserta' : 'Max group size'}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4">
+                {dict.home.whyPoints.map((pt) => (
+                  <div key={pt.num} className="border-t border-[#CC2E18]/20 pt-3.5">
+                    <span className="font-editorial tabular-nums text-sm font-semibold italic text-[#CC2E18]">
+                      {pt.num}
+                    </span>
+                    <h3 className="mt-1 text-sm font-semibold leading-snug text-[#111111]">
+                      {pt.title}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#5A5F66]">{pt.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </RevealBlock>
+        </div>
+      </section>
+
+      {/* 3. PICK YOUR ROUTE (UNIFIED FILTER BAR + SINGLE 3-CARD ROW) */}
+      <section
+        ref={pickSectionRef}
+        className="border-y border-[#111111]/8 bg-[#F3F4F6]/50 py-12 lg:py-16"
+      >
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <span className="text-xs font-semibold tracking-wide text-[#CC2E18]">
+                {lang === 'id' ? '02. Pilihan Rute Terlaris' : '02. Most-Requested Routes'}
+              </span>
+              <h2
+                className="mt-1.5 text-balance font-semibold text-[#111111]"
+                style={{ fontSize: 'clamp(1.9rem, 3.6vw, 2.85rem)' }}
+              >
+                {lang === 'id' ? 'Rute Standar & Tematik Siap Pakai' : 'Pick Your Starting Route'}
+              </h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <a
+                href={toUrl('paket?type=thematic')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('paket?type=thematic');
+                }}
+                className="text-xs font-semibold whitespace-nowrap text-[#5A5F66] transition-colors hover:text-[#CC2E18]"
+              >
+                {lang === 'id' ? 'Lihat Paket Tematik' : 'Explore Thematic Trips'}
+              </a>
+              <a
+                href={toUrl(buildPickCatalogPath())}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate(buildPickCatalogPath());
+                }}
+                className="editorial-link text-xs font-semibold whitespace-nowrap text-[#CC2E18]"
+              >
+                <span>
+                  {lang === 'id'
+                    ? `Lihat semua ${PACKAGES.length} paket`
+                    : `Explore all ${PACKAGES.length} trips`}
+                </span>
+                <ArrowRight className="ml-1.5 h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          {/* Unified Single-Container Inline Filter Bar */}
+          <form
+            onSubmit={handlePickSubmit}
+            className="mt-6 grid grid-cols-1 items-center overflow-hidden rounded-2xl border border-[#111111]/10 bg-[#FFFFFF] p-2 shadow-[0_8px_24px_-8px_rgba(17,18,20,0.08)] sm:grid-cols-2 lg:grid-cols-12"
+          >
+            <div className="border-b border-[#111111]/8 px-3.5 py-2 sm:border-r lg:col-span-3 lg:border-b-0">
+              <label htmlFor="pick-dest" className="block text-xs font-semibold text-[#111111]">
+                {dict.tripsPage.filterDestination}
               </label>
               <select
-                id="qs-dest"
-                value={qsDest}
-                onChange={(e) => setQsDest(e.target.value)}
-                className="min-h-[48px] w-full rounded-xl border border-[#C82F1B]/15 bg-white px-3.5 text-sm text-[#231917]"
+                id="pick-dest"
+                value={pickDest}
+                onChange={(e) => setPickDest(e.target.value)}
+                className="mt-0.5 w-full bg-transparent text-xs text-[#5A5F66] focus:outline-none"
               >
                 <option value="all">{dict.home.quickSearchAllDest}</option>
                 {DESTINATIONS.map((d) => (
@@ -387,32 +747,31 @@ export const HomePage: React.FC = () => {
               </select>
             </div>
 
-            <div className="lg:col-span-3">
-              <label htmlFor="qs-dur" className="mb-1.5 block text-xs font-medium text-[#6B5A55]">
-                {dict.home.quickSearchDuration}
+            <div className="border-b border-[#111111]/8 px-3.5 py-2 lg:col-span-2 lg:border-b-0 lg:border-r">
+              <label htmlFor="pick-type" className="block text-xs font-semibold text-[#111111]">
+                {dict.tripsPage.filterType}
               </label>
               <select
-                id="qs-dur"
-                value={qsDuration}
-                onChange={(e) => setQsDuration(e.target.value)}
-                className="min-h-[48px] w-full rounded-xl border border-[#C82F1B]/15 bg-white px-3.5 text-sm text-[#231917]"
+                id="pick-type"
+                value={pickType}
+                onChange={(e) => setPickType(e.target.value)}
+                className="mt-0.5 w-full bg-transparent text-xs text-[#5A5F66] focus:outline-none"
               >
-                <option value="all">{dict.home.quickSearchAllDuration}</option>
-                <option value="5-6">{dict.tripsPage.dur5to6}</option>
-                <option value="7-8">{dict.tripsPage.dur7to8}</option>
-                <option value="9+">{dict.tripsPage.dur9plus}</option>
+                <option value="all">{dict.tripsPage.all}</option>
+                <option value="standard">{dict.tripsPage.standard}</option>
+                <option value="thematic">{dict.tripsPage.thematic}</option>
               </select>
             </div>
 
-            <div className="lg:col-span-3">
-              <label htmlFor="qs-budget" className="mb-1.5 block text-xs font-medium text-[#6B5A55]">
-                {dict.home.quickSearchBudget}
+            <div className="border-b border-[#111111]/8 px-3.5 py-2 sm:border-b-0 sm:border-r lg:col-span-3">
+              <label htmlFor="pick-budget" className="block text-xs font-semibold text-[#111111]">
+                {dict.tripsPage.filterBudget}
               </label>
               <select
-                id="qs-budget"
-                value={qsBudget}
-                onChange={(e) => setQsBudget(e.target.value)}
-                className="min-h-[48px] w-full rounded-xl border border-[#C82F1B]/15 bg-white px-3.5 text-sm text-[#231917]"
+                id="pick-budget"
+                value={pickBudget}
+                onChange={(e) => setPickBudget(e.target.value)}
+                className="mt-0.5 w-full bg-transparent text-xs text-[#5A5F66] focus:outline-none"
               >
                 <option value="all">{dict.home.quickSearchAllBudget}</option>
                 <option value="comfort">{dict.tripsPage.budgetComfort}</option>
@@ -421,356 +780,106 @@ export const HomePage: React.FC = () => {
               </select>
             </div>
 
-            <div className="flex items-end gap-3 lg:col-span-3">
-              <div className="flex-1">
-                <span className="mb-1.5 block text-xs font-medium text-[#6B5A55]">
-                  {dict.home.quickSearchTravelers}
-                </span>
-                <div className="flex min-h-[48px] items-center justify-between rounded-xl border border-[#C82F1B]/15 bg-white px-2">
-                  <button
-                    type="button"
-                    aria-label="Kurangi peserta"
-                    onClick={() => setQsTravelers((n) => Math.max(1, n - 1))}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg text-[#231917] hover:bg-[#FCE8E0]"
-                  >
-                    <Minus className="h-4 w-4" />
-                  </button>
-                  <span className="tabular-nums text-sm font-semibold text-[#231917]">
-                    {qsTravelers}
-                  </span>
-                  <button
-                    type="button"
-                    aria-label="Tambah peserta"
-                    onClick={() => setQsTravelers((n) => Math.min(16, n + 1))}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg text-[#231917] hover:bg-[#FCE8E0]"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
+            <div className="border-b border-[#111111]/8 px-3.5 py-2 sm:border-b-0 lg:col-span-2">
+              <label htmlFor="pick-dur" className="block text-xs font-semibold text-[#111111]">
+                {dict.tripsPage.filterDuration}
+              </label>
+              <select
+                id="pick-dur"
+                value={pickDuration}
+                onChange={(e) => setPickDuration(e.target.value)}
+                className="mt-0.5 w-full bg-transparent text-xs text-[#5A5F66] focus:outline-none"
+              >
+                <option value="all">{dict.home.quickSearchAllDuration}</option>
+                <option value="5-6">{dict.tripsPage.dur5to6}</option>
+                <option value="7-8">{dict.tripsPage.dur7to8}</option>
+                <option value="9+">{dict.tripsPage.dur9plus}</option>
+              </select>
+            </div>
 
+            <div className="flex items-center justify-end gap-2 p-1.5 sm:col-span-2 lg:col-span-2">
               <button
                 type="submit"
-                className="btn-shine inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C82F1B] px-5 py-3 text-sm font-medium text-[#FFF8F0] transition-colors hover:bg-[#7C180D]"
+                className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#111111] px-4 py-2 text-xs font-semibold whitespace-nowrap text-[#FAFAFA] transition-colors hover:bg-[#CC2E18]"
               >
-                <Search className="h-4 w-4" aria-hidden="true" />
-                <span>{dict.home.quickSearchButton}</span>
+                <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{lang === 'id' ? 'Tampilkan' : 'Discover'}</span>
               </button>
             </div>
-          </div>
-        </form>
-      </section>
+          </form>
 
-      {/* Marquee Ticker */}
-      <div className="mt-10">
-        <DestinationMarquee />
-      </div>
-
-      {/* 3. KENAPA TRAVAJOY + THREE WAYS + COUNT-UP STATS (Cream) */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-        <RevealBlock className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <EyebrowLabel>
-              {lang === 'id' ? 'Cara Kerja Travajoy' : 'Why Travajoy'}
-            </EyebrowLabel>
-            <h2
-              className="mt-2 font-semibold text-[#231917]"
-              style={{ fontSize: 'clamp(1.95rem, 3.6vw, 3.1rem)' }}
-            >
-              <EditorialHeadline
-                text={dict.home.whyTitle}
-                italicPart={lang === 'id' ? 'bukan paket massal' : 'not templates'}
-              />
-            </h2>
-            <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-[#6B5A55]">
-              {dict.home.whySubtitle}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-3 gap-4 lg:col-span-5">
-            <CountUpStat
-              target={6}
-              label={lang === 'id' ? 'Wilayah fokus' : 'Focus regions'}
-            />
-            <CountUpStat
-              target={55}
-              label={lang === 'id' ? 'Rute dasar' : 'Base itineraries'}
-            />
-            <CountUpStat
-              target={16}
-              label={lang === 'id' ? 'Maks. peserta open trip' : 'Max open-trip group'}
-            />
-          </div>
-        </RevealBlock>
-
-        <motion.div
-          variants={staggerContainer}
-          initial={prefersReduced ? false : 'hidden'}
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2"
-        >
-          {dict.home.whyPoints.map((pt) => (
+          {/* Single 3-Card Row */}
+          {displayedPickPackages.length > 0 ? (
             <motion.div
-              key={pt.num}
-              variants={staggerItem}
-              className="border-t border-[#C82F1B]/20 pt-5"
+              variants={staggerContainer}
+              initial={prefersReduced ? false : 'hidden'}
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.08 }}
+              className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3"
             >
-              <span className="font-editorial tabular-nums text-base font-semibold italic text-[#C82F1B]">
-                {pt.num}
-              </span>
-              <h3 className="mt-2 text-xl font-semibold text-[#231917]">{pt.title}</h3>
-              <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-[#6B5A55]">
-                {pt.desc}
-              </p>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Three ways to travel */}
-        <RevealBlock className="mt-16 rounded-2xl border border-[#C82F1B]/12 bg-[#FCE8E0]/80 p-6 sm:p-10">
-          <EyebrowLabel>{lang === 'id' ? 'Tiga Format Perjalanan' : 'Three Formats'}</EyebrowLabel>
-          <h2
-            className="mt-2 font-semibold text-[#231917]"
-            style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.3rem)' }}
-          >
-            {dict.home.waysTitle}
-          </h2>
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {dict.home.ways.map((way, idx) => {
-              const target =
-                idx === 0
-                  ? 'rancang-trip'
-                  : idx === 1
-                  ? 'paket?type=standard'
-                  : 'paket?type=thematic';
-              return (
-                <motion.div
-                  key={way.label}
-                  whileHover={prefersReduced ? undefined : { y: -3 }}
-                  transition={SPRING_INTERACTIVE}
-                  className="flex flex-col justify-between rounded-2xl border border-[#C82F1B]/14 bg-[#FFF8F0] p-6 shadow-sm"
-                >
-                  <div>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C82F1B]">
-                      {way.label}
-                    </span>
-                    <h3 className="mt-2 text-xl font-semibold text-[#231917]">{way.title}</h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#6B5A55]">{way.desc}</p>
-                  </div>
-                  <a
-                    href={toUrl(target)}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      navigate(target);
-                    }}
-                    className="editorial-link mt-6 w-fit text-sm font-semibold text-[#C82F1B]"
-                  >
-                    <span>{way.cta}</span>
-                    <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
-                  </a>
+              {displayedPickPackages.map((pkg) => (
+                <motion.div key={pkg.id} variants={staggerItem}>
+                  <PackageCard pkg={pkg} />
                 </motion.div>
-              );
-            })}
-          </div>
-        </RevealBlock>
-      </section>
-
-      <SectionDivider variant="arch" topColor="#FFF8F0" bottomColor="#FCE8E0" />
-
-      {/* 4. SIX DESTINATIONS — EXPANDING PANELS (DESKTOP) / SWIPEABLE STACK (MOBILE) */}
-      <section className="bg-[#FCE8E0] py-16 lg:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl">
-              <EyebrowLabel>
-                {lang === 'id' ? 'Peta Wilayah' : 'Regions'}
-              </EyebrowLabel>
-              <h2
-                className="mt-2 font-semibold text-[#231917]"
-                style={{ fontSize: 'clamp(1.9rem, 3.4vw, 2.9rem)' }}
-              >
-                {dict.home.destinationsTitle}
-              </h2>
-              <p className="mt-2.5 text-base leading-relaxed text-[#6B5A55]">
-                {dict.home.destinationsSubtitle}
+              ))}
+            </motion.div>
+          ) : (
+            <div className="mt-6 rounded-2xl border border-[#111111]/10 bg-[#FFFFFF] p-7 text-center">
+              <p className="text-base font-semibold text-[#111111]">
+                {lang === 'id'
+                  ? 'Belum ada kombinasi filter yang cocok persis.'
+                  : 'No itinerary matches that exact filter mix.'}
               </p>
-            </div>
-            <a
-              href={toUrl('paket')}
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('paket');
-              }}
-              className="editorial-link min-h-[40px] w-fit text-sm font-semibold text-[#C82F1B]"
-            >
-              <span>{dict.common.viewAllTrips}</span>
-              <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
-
-          {/* Desktop Expanding Accordion Panels */}
-          <div className="mt-10 hidden h-[470px] gap-3 lg:flex">
-            {DESTINATIONS.map((dest) => {
-              const isExpanded = activePanel === dest.id;
-              const sampleTrips = getPackagesByCountry(dest.id).slice(0, 2);
-              return (
-                <div
-                  key={dest.id}
-                  onMouseEnter={() => setActivePanel(dest.id)}
-                  onFocus={() => setActivePanel(dest.id)}
-                  onClick={() => navigate(`destinasi/${dest.slug}`)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      navigate(`destinasi/${dest.slug}`);
-                    }
+              <p className="mt-1 text-sm text-[#5A5F66]">
+                {lang === 'id'
+                  ? 'Reset filter di atas atau minta tim kami merancang rute khusus dari awal.'
+                  : 'Reset the filters above or ask us to tailor a fresh route from scratch.'}
+              </p>
+              <div className="mt-4 flex flex-wrap justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPickDest('all');
+                    setPickType('all');
+                    setPickBudget('all');
+                    setPickDuration('all');
                   }}
-                  role="button"
-                  tabIndex={0}
-                  data-cursor="view"
-                  aria-label={dest.name[lang]}
-                  className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-[#C82F1B]/20 bg-[#2B0B08] text-[#FFF8F0] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    isExpanded ? 'flex-[2.8]' : 'flex-1'
-                  }`}
+                  className="min-h-[40px] rounded-xl border border-[#111111]/15 px-4 text-xs font-semibold text-[#111111] hover:border-[#CC2E18] hover:text-[#CC2E18]"
                 >
-                  <img
-                    src={dest.heroImage}
-                    alt={dest.heroAlt[lang]}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ${
-                      isExpanded ? 'scale-105' : 'scale-100 opacity-75'
-                    }`}
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0"
-                    style={{ background: GRADIENTS.maroonCardOverlay }}
-                  />
-
-                  {/* Top bar: Airport code + Country Line Art */}
-                  <div className="relative z-10 flex items-start justify-between p-5">
-                    <span className="font-mono text-xs font-semibold tracking-widest text-[#E5B466]">
-                      {AIRPORT_CODES[dest.id]}
-                    </span>
-                    {isExpanded && (
-                      <CountryLineArt
-                        country={dest.id}
-                        active={isExpanded}
-                        strokeColor="#E5B466"
-                        className="h-14 w-24 opacity-90"
-                      />
-                    )}
-                  </div>
-
-                  {/* Bottom content */}
-                  <div className="relative z-10 p-5">
-                    <h3
-                      className={`font-semibold text-[#FFF8F0] transition-all duration-300 ${
-                        isExpanded ? 'text-3xl' : 'text-xl'
-                      }`}
-                    >
-                      {dest.name[lang]}
-                    </h3>
-
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.3, ease: EASE_EDITORIAL }}
-                        className="mt-2"
-                      >
-                        <p className="max-w-md text-sm leading-relaxed text-[#FCE8E0]/90">
-                          {dest.tagline[lang]}
-                        </p>
-                        <div className="mt-4 space-y-1.5 border-t border-[#FFF8F0]/20 pt-3 text-xs">
-                          {sampleTrips.map((t) => (
-                            <div key={t.id} className="flex items-center justify-between gap-2 text-[#FCE8E0]">
-                              <span className="truncate font-medium">{t.title[lang]}</span>
-                              <span className="tabular-nums shrink-0 text-[#E5B466]">
-                                {t.durationLabel[lang]}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      </motion.div>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Mobile Swipeable Card Stack */}
-          <div className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 lg:hidden">
-            {DESTINATIONS.map((dest) => (
-              <a
-                key={dest.id}
-                href={toUrl(`destinasi/${dest.slug}`)}
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate(`destinasi/${dest.slug}`);
-                }}
-                className="relative w-[82vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#C82F1B]/15 bg-[#2B0B08] shadow-md sm:w-[360px]"
-              >
-                <ImageWithFallback
-                  src={dest.heroImage}
-                  alt={dest.heroAlt[lang]}
-                  aspectClass="aspect-[4/3]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0"
-                  style={{ background: GRADIENTS.maroonCardOverlay }}
-                />
-                <div className="absolute right-4 top-4">
-                  <CountryLineArt
-                    country={dest.id}
-                    active
-                    strokeColor="#E5B466"
-                    className="h-12 w-20 opacity-85"
-                  />
-                </div>
-                <div className="absolute inset-x-0 bottom-0 p-5">
-                  <span className="font-mono text-[11px] font-semibold tracking-widest text-[#E5B466]">
-                    CGK &gt; {AIRPORT_CODES[dest.id]}
-                  </span>
-                  <h3 className="mt-1 text-2xl font-semibold text-[#FFF8F0]">{dest.name[lang]}</h3>
-                  <p className="mt-1 line-clamp-2 text-sm text-[#FCE8E0]/90">
-                    {dest.tagline[lang]}
-                  </p>
-                </div>
-              </a>
-            ))}
-          </div>
+                  {lang === 'id' ? 'Reset Filter' : 'Reset Filters'}
+                </button>
+                <a
+                  href={toUrl('rancang-trip')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate('rancang-trip');
+                  }}
+                  className="inline-flex min-h-[40px] items-center rounded-xl bg-[#CC2E18] px-4 text-xs font-semibold text-[#FAFAFA]"
+                >
+                  {dict.common.planMyTrip}
+                </a>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* 5. INTERACTIVE WORLD MAP + NEXT OPEN TRIP DEPARTURES (Maroon-950 Dark Section) */}
-      <WorldMapSection />
-
-      <section
-        className="border-t border-[#E5B466]/15 bg-[#2B0B08] pb-20 pt-6 text-[#FFF8F0]"
-        style={{ backgroundImage: GRADIENTS.darkMesh }}
-      >
+      {/* 4. UPCOMING SMALL-GROUP OPEN TRIPS */}
+      <section className="bg-[#FAFAFA] py-12 lg:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-4 border-t border-[#FFF8F0]/10 pt-12 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <EyebrowLabel tone="champagne">
-                {lang === 'id' ? 'Keberangkatan Terjadwal 2027' : 'Scheduled Departures 2027'}
-              </EyebrowLabel>
+              <span className="text-xs font-semibold tracking-wide text-[#CC2E18]">
+                {lang === 'id' ? '03. Open Trip Grup Kecil · 2027' : '03. Small-Group Departures · 2027'}
+              </span>
               <h2
-                className="mt-2 font-semibold text-[#FFF8F0]"
-                style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)' }}
+                className="mt-1.5 text-balance font-semibold text-[#111111]"
+                style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.5rem)' }}
               >
                 {dict.home.openTripSectionTitle}
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-[#FCE8E0]/80">
+              <p className="mt-1.5 text-sm leading-relaxed text-[#5A5F66]">
                 {dict.home.openTripSectionSubtitle}
-              </p>
-              <p className="mt-2 text-sm font-medium text-[#E5B466]">
-                {dict.home.openTripDiffNote}
               </p>
             </div>
             <a
@@ -779,14 +888,14 @@ export const HomePage: React.FC = () => {
                 e.preventDefault();
                 navigate('open-trip');
               }}
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl border border-[#E5B466]/50 bg-[#7C180D]/60 px-5 py-2.5 text-sm font-medium text-[#FFF8F0] transition-colors hover:bg-[#C82F1B]"
+              className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-full border border-[#111111]/15 bg-[#FFFFFF] px-5 py-2 text-xs font-semibold whitespace-nowrap text-[#111111] transition-colors hover:border-[#CC2E18] hover:text-[#CC2E18]"
             >
               <span>{dict.home.openTripSeeAll}</span>
-              <ArrowRight className="h-4 w-4 text-[#E5B466]" aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </a>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3">
             {nextOpenTrips.map((ot) => (
               <OpenTripCard key={ot.id} trip={ot} />
             ))}
@@ -794,278 +903,97 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      <SectionDivider variant="ticket" topColor="#2B0B08" bottomColor="#FFF8F0" />
+      <SectionDivider variant="arch" topColor="#FAFAFA" bottomColor="#121316" />
 
-      {/* 6. FEATURED THEMED TRIPS — PINNED HORIZONTAL SCROLL (DESKTOP) / CAROUSEL (MOBILE) */}
-      <section className="bg-[#FFF8F0]">
-        {/* Desktop Pinned Horizontal Scroll */}
-        {isDesktop && !prefersReduced ? (
-          <div ref={thematicTriggerRef} className="overflow-hidden py-16">
-            <div className="mx-auto max-w-6xl px-6">
-              <div className="flex items-end justify-between gap-4">
-                <div className="max-w-2xl">
-                  <EyebrowLabel>
-                    {lang === 'id' ? 'Perjalanan Minat Khusus' : 'Special Interest Routes'}
-                  </EyebrowLabel>
-                  <h2
-                    className="mt-2 font-semibold text-[#231917]"
-                    style={{ fontSize: 'clamp(1.9rem, 3.4vw, 2.9rem)' }}
-                  >
-                    {dict.home.thematicTitle}
-                  </h2>
-                  <p className="mt-2 text-base text-[#6B5A55]">{dict.home.thematicSubtitle}</p>
-                </div>
-                <a
-                  href={toUrl('paket?type=thematic')}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigate('paket?type=thematic');
-                  }}
-                  className="editorial-link text-sm font-semibold text-[#C82F1B]"
-                >
-                  <span>{dict.common.viewAllTrips}</span>
-                  <ArrowRight className="ml-1.5 h-4 w-4" />
-                </a>
-              </div>
-            </div>
+      {/* 5. INTERACTIVE NATURAL EARTH WORLD ROUTE ATLAS (Dark Editorial Section) */}
+      <WorldMapSection />
 
-            <div
-              ref={thematicTrackRef}
-              data-cursor="drag"
-              className="mt-10 flex w-max items-stretch gap-8 pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] pr-16"
-            >
-              {thematicList.map((pkg, idx) => (
-                <article
-                  key={pkg.id}
-                  onClick={() => navigate(`paket/${pkg.slug}`)}
-                  className="group relative flex w-[540px] shrink-0 cursor-pointer flex-col justify-between rounded-2xl border border-[#C82F1B]/14 bg-[#FFFDFB] p-6 shadow-[0_8px_24px_-6px_rgba(43,11,8,0.08)] transition-shadow hover:shadow-xl"
-                >
-                  <div className="grid grid-cols-12 items-center gap-6">
-                    <div className="col-span-6">
-                      <ImageWithFallback
-                        src={pkg.images[0]?.src || ''}
-                        alt={pkg.images[0]?.alt[lang] || pkg.title[lang]}
-                        aspectClass="aspect-[3/4]"
-                        maskVariant="arch"
-                        imgClassName="transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="col-span-6 flex flex-col justify-between">
-                      <span className="font-editorial outlined-numeral tabular-nums text-6xl font-bold leading-none">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <div className="mt-4">
-                        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#C82F1B]">
-                          {pkg.themeTag?.[lang] || dict.tripsPage.thematic}
-                        </span>
-                        <h3 className="mt-1.5 text-2xl font-semibold leading-snug text-[#231917] group-hover:text-[#C82F1B]">
-                          {pkg.title[lang]}
-                        </h3>
-                        <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-[#6B5A55]">
-                          {pkg.summary[lang]}
-                        </p>
-                      </div>
-                      <div className="mt-5 border-t border-dashed border-[#C82F1B]/20 pt-3">
-                        <span className="tabular-nums block text-sm font-semibold text-[#C82F1B]">
-                          {pkg.priceStart[lang]}
-                        </span>
-                        <span className="tabular-nums text-xs text-[#6B5A55]">
-                          {pkg.durationLabel[lang]}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        ) : (
-          /* Mobile & Reduced-Motion Clean Swipe Carousel */
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-            <div className="flex items-end justify-between gap-4">
-              <div className="max-w-2xl">
-                <EyebrowLabel>
-                  {lang === 'id' ? 'Perjalanan Minat Khusus' : 'Special Interest Routes'}
-                </EyebrowLabel>
-                <h2
-                  className="mt-2 font-semibold text-[#231917]"
-                  style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)' }}
-                >
-                  {dict.home.thematicTitle}
-                </h2>
-                <p className="mt-2 text-base text-[#6B5A55]">{dict.home.thematicSubtitle}</p>
-              </div>
-              <div className="hidden items-center gap-2 sm:flex">
-                <button
-                  type="button"
-                  aria-label="Scroll left"
-                  onClick={() => scrollMobileThematic('left')}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#C82F1B]/20 bg-white text-[#C82F1B]"
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Scroll right"
-                  onClick={() => scrollMobileThematic('right')}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#C82F1B]/20 bg-white text-[#C82F1B]"
-                >
-                  <ChevronRight className="h-5 w-5" />
-                </button>
-              </div>
-            </div>
+      <SectionDivider variant="ticket" topColor="#121316" bottomColor="#FAFAFA" />
 
-            <div
-              ref={mobileThematicRef}
-              className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2"
-            >
-              {thematicList.map((pkg, idx) => (
-                <div key={pkg.id} className="w-[84vw] shrink-0 snap-start sm:w-[350px]">
-                  <div className="mb-2 flex items-baseline justify-between px-1">
-                    <span className="font-editorial outlined-numeral tabular-nums text-3xl font-bold">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <span className="text-xs font-medium text-[#C82F1B]">
-                      {pkg.themeTag?.[lang]}
-                    </span>
-                  </div>
-                  <PackageCard pkg={pkg} />
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-      </section>
-
-      <SectionDivider variant="arch" topColor="#FFF8F0" bottomColor="#FCE8E0" />
-
-      {/* 7. HOW IT WORKS (SCROLL-DRAWING VERTICAL PATH) + POPULAR STANDARD PACKAGES (Rose-100) */}
-      <section className="bg-[#FCE8E0] py-16 lg:py-24">
+      {/* 6. COMPACT 4-COLUMN PROCESS OVERVIEW + FAQ LINK */}
+      <section className="bg-[#FAFAFA] py-12 lg:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          {/* How It Works Vertical Path */}
-          <div ref={howSectionRef} className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-              <EyebrowLabel>{lang === 'id' ? 'Alur Penyusunan' : 'How We Work'}</EyebrowLabel>
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <span className="text-xs font-semibold tracking-wide text-[#CC2E18]">
+                {lang === 'id' ? '04. Cara Kerja 9 Tahap' : '04. How We Work · 9 Steps'}
+              </span>
               <h2
-                className="mt-2 font-semibold text-[#231917]"
-                style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)' }}
+                className="mt-1.5 text-balance font-semibold text-[#111111]"
+                style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.5rem)' }}
               >
                 {dict.home.howTitle}
               </h2>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-[#6B5A55]">
+              <p className="mt-1.5 text-sm leading-relaxed text-[#5A5F66]">
                 {dict.home.howSubtitle}
               </p>
-              <div className="mt-6">
-                <a
-                  href={toUrl('cara-kerja')}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigate('cara-kerja');
-                  }}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C82F1B] bg-[#FFF8F0] px-4 py-2 text-sm font-semibold text-[#C82F1B] transition-colors hover:bg-[#C82F1B] hover:text-[#FFF8F0]"
-                >
-                  <span>{dict.home.howCta}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </div>
             </div>
-
-            <div className="relative pl-10 sm:pl-12 lg:col-span-7">
-              {/* Background dashed line */}
-              <div
-                aria-hidden="true"
-                className="absolute bottom-4 left-4 top-4 w-px border-l-2 border-dashed border-[#C82F1B]/25 sm:left-5"
-              />
-              {/* Animated scroll-drawn maroon route line */}
-              <motion.div
-                aria-hidden="true"
-                style={{
-                  scaleY: prefersReduced ? 1 : howLineScale,
-                  transformOrigin: 'top',
-                }}
-                className="absolute bottom-4 left-[15px] top-4 w-[2.5px] bg-[#C82F1B] sm:left-[19px]"
-              />
-
-              <div className="space-y-6">
-                {dict.home.howSteps.map((st, idx) => {
-                  const Icon = milestoneIcons[idx % milestoneIcons.length];
-                  return (
-                    <motion.div
-                      key={st.step}
-                      initial={prefersReduced ? false : { opacity: 0, x: 18 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, amount: 0.3 }}
-                      transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE_EDITORIAL }}
-                      className="relative rounded-2xl border border-[#C82F1B]/14 bg-[#FFF8F0] p-6 shadow-sm"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="absolute -left-10 top-6 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#C82F1B] bg-[#FFF8F0] text-[#C82F1B] shadow-sm sm:-left-11"
-                      >
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      <span className="font-editorial tabular-nums text-sm font-semibold italic text-[#C82F1B]">
-                        {st.step}
-                      </span>
-                      <h3 className="mt-1 text-xl font-semibold text-[#231917]">{st.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#6B5A55]">{st.desc}</p>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </div>
+            <a
+              href={toUrl('cara-kerja')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('cara-kerja');
+              }}
+              className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-xl border border-[#CC2E18] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold whitespace-nowrap text-[#CC2E18] transition-colors hover:bg-[#CC2E18] hover:text-[#FAFAFA]"
+            >
+              <span>{dict.home.howCta}</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </a>
           </div>
 
-          {/* Popular Standard Packages */}
-          <div className="mt-20 border-t border-[#C82F1B]/15 pt-16">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="max-w-2xl">
-                <EyebrowLabel>
-                  {lang === 'id' ? 'Rute Siap Berangkat' : 'Ready-to-Adjust Routes'}
-                </EyebrowLabel>
-                <h2
-                  className="mt-2 font-semibold text-[#231917]"
-                  style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)' }}
+          <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {dict.home.howSteps.map((st, idx) => {
+              const Icon = milestoneIcons[idx % milestoneIcons.length];
+              return (
+                <div
+                  key={st.step}
+                  className="flex flex-col justify-between rounded-2xl border border-[#111111]/10 bg-[#FFFFFF] p-5"
                 >
-                  {dict.home.popularStandardTitle}
-                </h2>
-                <p className="mt-2 text-base text-[#6B5A55]">{dict.home.popularStandardSubtitle}</p>
-              </div>
-              <a
-                href={toUrl('paket?type=standard')}
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate('paket?type=standard');
-                }}
-                className="editorial-link min-h-[40px] w-fit text-sm font-semibold text-[#C82F1B]"
-              >
-                <span>{dict.common.viewAllTrips}</span>
-                <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-editorial tabular-nums text-sm font-semibold italic text-[#CC2E18]">
+                        {st.step}
+                      </span>
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FDECE8] text-[#CC2E18]">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </div>
+                    <h3 className="mt-3 text-base font-semibold leading-snug text-[#111111]">
+                      {st.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#5A5F66]">{st.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
 
-            <motion.div
-              variants={staggerContainer}
-              initial={prefersReduced ? false : 'hidden'}
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.1 }}
-              className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#111111]/8 pt-4 text-xs text-[#5A5F66]">
+            <span>
+              {lang === 'id'
+                ? 'Masih ada pertanyaan soal visa, DP, atau aturan open trip?'
+                : 'Questions on visas, deposits, or open-trip group size?'}
+            </span>
+            <a
+              href={toUrl('faq')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('faq');
+              }}
+              className="editorial-link font-semibold text-[#CC2E18]"
             >
-              {standardList.slice(0, 6).map((pkg) => (
-                <motion.div key={pkg.id} variants={staggerItem}>
-                  <PackageCard pkg={pkg} />
-                </motion.div>
-              ))}
-            </motion.div>
+              <span>{lang === 'id' ? 'Baca semua FAQ' : 'Read all FAQs'}</span>
+              <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </section>
 
-      <SectionDivider variant="arch" topColor="#FCE8E0" bottomColor="#2B0B08" />
+      <SectionDivider variant="arch" topColor="#FAFAFA" bottomColor="#121316" />
 
-      {/* 8. TESTIMONIALS SHOWCASE (Dark maroon-950 band after Popular Trips) */}
+      {/* 7. TESTIMONIALS SHOWCASE (Dark Section) */}
       <section
-        className="bg-[#2B0B08] py-16 text-[#FFF8F0] lg:py-24"
+        className="bg-[#121316] py-12 text-[#FAFAFA] lg:py-16"
         style={{ backgroundImage: GRADIENTS.darkMesh }}
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -1079,44 +1007,14 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      <SectionDivider variant="arch" topColor="#2B0B08" bottomColor="#FFF8F0" />
-
-      {/* 8B. FAQ TEASER (Cream) */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-16">
-        <div className="rounded-2xl border border-[#C82F1B]/14 bg-[#FCE8E0]/65 p-6 sm:p-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <h3 className="text-2xl font-semibold text-[#231917]">{dict.faq.title}</h3>
-            <a
-              href={toUrl('faq')}
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('faq');
-              }}
-              className="editorial-link w-fit text-sm font-semibold text-[#C82F1B]"
-            >
-              <span>{lang === 'id' ? 'Baca semua FAQ' : 'Read all FAQs'}</span>
-              <ArrowRight className="ml-1.5 h-4 w-4" />
-            </a>
-          </div>
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {dict.faq.generalItems.slice(0, 2).map((item, idx) => (
-              <div key={idx}>
-                <h4 className="font-sans text-base font-semibold text-[#231917]">{item.q}</h4>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#6B5A55]">{item.a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 9. FULL MAROON-600 CLOSING CTA */}
+      {/* 8. COMPACT VERMILION CLOSING CTA */}
       <section
-        className="relative overflow-hidden py-16 text-[#FFF8F0] lg:py-24"
+        className="relative overflow-hidden py-12 text-[#FAFAFA] lg:py-16"
         style={{ background: GRADIENTS.maroonSection }}
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-10 bottom-4 hidden opacity-20 md:block"
+          className="pointer-events-none absolute -left-10 bottom-2 hidden opacity-20 md:block"
         >
           <PassportStampSVG
             topText="TRAVAJOY PLANNER"
@@ -1131,31 +1029,31 @@ export const HomePage: React.FC = () => {
             {lang === 'id' ? 'Mulai Rencana Anda' : 'Start Your Plan'}
           </EyebrowLabel>
           <h2
-            className="mt-2 font-semibold text-[#FFF8F0]"
-            style={{ fontSize: 'clamp(2rem, 3.8vw, 3.2rem)' }}
+            className="mt-2 text-balance font-semibold text-[#FAFAFA]"
+            style={{ fontSize: 'clamp(1.85rem, 3.4vw, 2.85rem)' }}
           >
             {dict.home.closingTitle}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#FCE8E0]/90">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#F3F4F6]/90 sm:text-base">
             {dict.home.closingBody}
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
             <MagneticButton
               href={toUrl('rancang-trip')}
               onClick={(e) => {
                 e.preventDefault();
                 navigate('rancang-trip');
               }}
-              className="inline-flex min-h-[50px] items-center gap-2 rounded-xl bg-[#FFF8F0] px-6 py-3 text-base font-semibold text-[#C82F1B] shadow-md transition-colors hover:bg-[#FCE8E0]"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#FAFAFA] px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-[#CC2E18] shadow-md transition-colors hover:bg-[#F3F4F6]"
             >
               <span>{dict.home.closingCta}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </MagneticButton>
             <a
               href={buildWhatsAppUrl(getTopicWhatsAppMessage(lang, 'tailor'))}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[50px] items-center rounded-xl border border-[#E5B466]/55 px-6 py-3 text-base font-medium text-[#FFF8F0] transition-colors hover:bg-[#2B0B08]/30"
+              className="inline-flex min-h-[46px] items-center rounded-xl border border-[#FF8A75]/55 px-5 py-2.5 text-sm font-medium whitespace-nowrap text-[#FAFAFA] transition-colors hover:bg-[#121316]/30"
             >
               {dict.home.closingSecondary}
             </a>

@@ -3,6 +3,7 @@ import { Menu, X, ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useApp } from '../i18n/LanguageContext';
 import { DESTINATIONS } from '../data/destinations';
+import { AIRPORT_CODES } from '../styles/tokens';
 import { TravajoyWordmark } from './BrandMark';
 import { EASE_EDITORIAL, useMotionCapabilities } from '../motion/presets';
 
@@ -71,11 +72,11 @@ export const Navbar: React.FC = () => {
     `editorial-link whitespace-nowrap shrink-0 py-1 text-sm font-medium transition-colors ${
       isTransparent
         ? active
-          ? 'text-[#E5B466]'
-          : 'text-[#FFF8F0] hover:text-[#E5B466]'
+          ? 'text-[#FF8A75]'
+          : 'text-[#FAFAFA] hover:text-[#FF8A75]'
         : active
-        ? 'text-[#C82F1B] font-semibold'
-        : 'text-[#231917] hover:text-[#C82F1B]'
+        ? 'text-[#CC2E18] font-semibold'
+        : 'text-[#111111] hover:text-[#CC2E18]'
     }`;
 
   return (
@@ -87,8 +88,8 @@ export const Navbar: React.FC = () => {
           hiddenOnScroll && !prefersReduced ? '-translate-y-full' : 'translate-y-0'
         } ${
           isTransparent
-            ? 'border-b border-[#FFF8F0]/10 bg-transparent py-4'
-            : 'border-b border-[#C82F1B]/12 bg-[#FFF8F0]/88 py-2.5 shadow-[0_6px_24px_-8px_rgba(43,11,8,0.12)] backdrop-blur-lg'
+            ? 'bg-gradient-to-b from-[#111111]/65 via-[#111111]/28 to-transparent py-4'
+            : 'border-b border-[#111111]/10 bg-[#FAFAFA]/92 py-2.5 shadow-[0_6px_24px_-8px_rgba(17,18,20,0.10)] backdrop-blur-lg'
         }`}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8">
@@ -118,11 +119,11 @@ export const Navbar: React.FC = () => {
                 className={`flex items-center gap-1 whitespace-nowrap shrink-0 py-1 text-sm font-medium transition-colors ${
                   isTransparent
                     ? isActive(['destinasi', 'destinations'])
-                      ? 'text-[#E5B466]'
-                      : 'text-[#FFF8F0] hover:text-[#E5B466]'
+                      ? 'text-[#FF8A75]'
+                      : 'text-[#FAFAFA] hover:text-[#FF8A75]'
                     : isActive(['destinasi', 'destinations'])
-                    ? 'text-[#C82F1B] font-semibold'
-                    : 'text-[#231917] hover:text-[#C82F1B]'
+                    ? 'text-[#CC2E18] font-semibold'
+                    : 'text-[#111111] hover:text-[#CC2E18]'
                 }`}
               >
                 <span>{dict.nav.destinations}</span>
@@ -142,7 +143,7 @@ export const Navbar: React.FC = () => {
                     transition={{ duration: 0.18, ease: EASE_EDITORIAL }}
                     className="absolute left-0 top-full w-60 pt-2.5"
                   >
-                    <div className="rounded-2xl border border-[#C82F1B]/15 bg-[#FFF8F0]/95 p-2 shadow-xl backdrop-blur-lg">
+                    <div className="w-72 rounded-2xl border border-[#CC2E18]/15 bg-[#FAFAFA]/95 p-2 shadow-xl backdrop-blur-lg">
                       {DESTINATIONS.map((d) => (
                         <a
                           key={d.id}
@@ -151,9 +152,19 @@ export const Navbar: React.FC = () => {
                             e.preventDefault();
                             navigate(`destinasi/${d.slug}`);
                           }}
-                          className="block rounded-xl px-3.5 py-2 text-sm font-medium text-[#231917] transition-colors hover:bg-[#FCE8E0] hover:text-[#C82F1B]"
+                          className="group block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-[#F3F4F6]"
                         >
-                          {d.name[lang]}
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-semibold text-[#111111] group-hover:text-[#CC2E18]">
+                              {d.name[lang]}
+                            </span>
+                            <span className="font-mono text-[10px] font-semibold tracking-widest text-[#CC2E18]/80">
+                              {AIRPORT_CODES[d.id]}
+                            </span>
+                          </div>
+                          <p className="mt-0.5 line-clamp-1 text-[11px] text-[#5A5F66]">
+                            {d.tagline[lang]}
+                          </p>
                         </a>
                       ))}
                     </div>
@@ -225,8 +236,8 @@ export const Navbar: React.FC = () => {
               aria-label={dict.footer.languageLabel}
               className={`flex items-center rounded-lg border p-0.5 text-xs font-semibold transition-colors ${
                 isTransparent
-                  ? 'border-[#FFF8F0]/25 bg-[#2B0B08]/45 backdrop-blur-sm'
-                  : 'border-[#C82F1B]/15 bg-[#FCE8E0]'
+                  ? 'border-[#FAFAFA]/25 bg-[#121316]/45 backdrop-blur-sm'
+                  : 'border-[#CC2E18]/15 bg-[#F3F4F6]'
               }`}
             >
               <button
@@ -236,11 +247,11 @@ export const Navbar: React.FC = () => {
                 className={`min-h-[34px] min-w-[34px] rounded-md px-2.5 py-1 transition-colors ${
                   lang === 'id'
                     ? isTransparent
-                      ? 'bg-[#FFF8F0] text-[#C82F1B]'
-                      : 'bg-[#C82F1B] text-[#FFF8F0]'
+                      ? 'bg-[#FAFAFA] text-[#CC2E18]'
+                      : 'bg-[#CC2E18] text-[#FAFAFA]'
                     : isTransparent
-                    ? 'text-[#FFF8F0]/85 hover:text-[#FFF8F0]'
-                    : 'text-[#231917] hover:text-[#C82F1B]'
+                    ? 'text-[#FAFAFA]/85 hover:text-[#FAFAFA]'
+                    : 'text-[#111111] hover:text-[#CC2E18]'
                 }`}
               >
                 ID
@@ -252,11 +263,11 @@ export const Navbar: React.FC = () => {
                 className={`min-h-[34px] min-w-[34px] rounded-md px-2.5 py-1 transition-colors ${
                   lang === 'en'
                     ? isTransparent
-                      ? 'bg-[#FFF8F0] text-[#C82F1B]'
-                      : 'bg-[#C82F1B] text-[#FFF8F0]'
+                      ? 'bg-[#FAFAFA] text-[#CC2E18]'
+                      : 'bg-[#CC2E18] text-[#FAFAFA]'
                     : isTransparent
-                    ? 'text-[#FFF8F0]/85 hover:text-[#FFF8F0]'
-                    : 'text-[#231917] hover:text-[#C82F1B]'
+                    ? 'text-[#FAFAFA]/85 hover:text-[#FAFAFA]'
+                    : 'text-[#111111] hover:text-[#CC2E18]'
                 }`}
               >
                 EN
@@ -271,8 +282,8 @@ export const Navbar: React.FC = () => {
               }}
               className={`btn-shine hidden whitespace-nowrap shrink-0 rounded-xl px-4 py-2.5 text-sm font-medium shadow-sm transition-colors sm:inline-flex ${
                 isTransparent
-                  ? 'border border-[#E5B466]/50 bg-[#C82F1B] text-[#FFF8F0] hover:bg-[#7C180D]'
-                  : 'bg-[#C82F1B] text-[#FFF8F0] hover:bg-[#7C180D]'
+                  ? 'border border-[#FF8A75]/50 bg-[#CC2E18] text-[#FAFAFA] hover:bg-[#1B1E24]'
+                  : 'bg-[#CC2E18] text-[#FAFAFA] hover:bg-[#1B1E24]'
               }`}
             >
               {dict.nav.planTrip}
@@ -285,8 +296,8 @@ export const Navbar: React.FC = () => {
               onClick={() => setMobileOpen((v) => !v)}
               className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-colors lg:hidden ${
                 isTransparent
-                  ? 'border-[#FFF8F0]/25 bg-[#2B0B08]/40 text-[#FFF8F0]'
-                  : 'border-[#C82F1B]/15 text-[#231917] hover:bg-[#FCE8E0]'
+                  ? 'border-[#FAFAFA]/25 bg-[#121316]/40 text-[#FAFAFA]'
+                  : 'border-[#CC2E18]/15 text-[#111111] hover:bg-[#F3F4F6]'
               }`}
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -306,17 +317,17 @@ export const Navbar: React.FC = () => {
             role="dialog"
             aria-modal="true"
             aria-label={dict.nav.openMenu}
-            className="fixed inset-0 z-50 flex flex-col bg-[#FFF8F0] lg:hidden"
+            className="fixed inset-0 z-50 flex flex-col bg-[#FAFAFA] lg:hidden"
           >
-            <div className="flex items-center justify-between border-b border-[#C82F1B]/15 px-4 py-4">
+            <div className="flex items-center justify-between border-b border-[#CC2E18]/15 px-4 py-4">
               <TravajoyWordmark variant="maroon" />
               <div className="flex items-center gap-3">
-                <div className="flex items-center rounded-lg border border-[#C82F1B]/15 bg-[#FCE8E0] p-0.5 text-xs font-semibold">
+                <div className="flex items-center rounded-lg border border-[#CC2E18]/15 bg-[#F3F4F6] p-0.5 text-xs font-semibold">
                   <button
                     type="button"
                     onClick={() => switchLang('id')}
                     className={`min-h-[38px] min-w-[40px] rounded-md px-2.5 ${
-                      lang === 'id' ? 'bg-[#C82F1B] text-[#FFF8F0]' : 'text-[#231917]'
+                      lang === 'id' ? 'bg-[#CC2E18] text-[#FAFAFA]' : 'text-[#111111]'
                     }`}
                   >
                     ID
@@ -325,7 +336,7 @@ export const Navbar: React.FC = () => {
                     type="button"
                     onClick={() => switchLang('en')}
                     className={`min-h-[38px] min-w-[40px] rounded-md px-2.5 ${
-                      lang === 'en' ? 'bg-[#C82F1B] text-[#FFF8F0]' : 'text-[#231917]'
+                      lang === 'en' ? 'bg-[#CC2E18] text-[#FAFAFA]' : 'text-[#111111]'
                     }`}
                   >
                     EN
@@ -335,7 +346,7 @@ export const Navbar: React.FC = () => {
                   type="button"
                   aria-label={dict.nav.closeMenu}
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#C82F1B]/15 text-[#231917]"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#CC2E18]/15 text-[#111111]"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -362,15 +373,15 @@ export const Navbar: React.FC = () => {
                       e.preventDefault();
                       navigate(link.path);
                     }}
-                    className="flex min-h-[48px] items-center rounded-xl px-3 text-lg font-medium text-[#231917] hover:bg-[#FCE8E0] hover:text-[#C82F1B]"
+                    className="flex min-h-[48px] items-center rounded-xl px-3 text-lg font-medium text-[#111111] hover:bg-[#F3F4F6] hover:text-[#CC2E18]"
                   >
                     {link.label}
                   </a>
                 ))}
               </div>
 
-              <div className="mt-6 border-t border-[#C82F1B]/15 pt-6">
-                <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C82F1B]">
+              <div className="mt-6 border-t border-[#CC2E18]/15 pt-6">
+                <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CC2E18]">
                   {dict.nav.destinations}
                 </p>
                 <div className="mt-3 grid grid-cols-2 gap-2">
@@ -382,7 +393,7 @@ export const Navbar: React.FC = () => {
                         e.preventDefault();
                         navigate(`destinasi/${d.slug}`);
                       }}
-                      className="flex min-h-[44px] items-center rounded-xl bg-[#FCE8E0]/80 px-3 py-2 text-sm font-medium text-[#231917] hover:bg-[#F4CFC2]"
+                      className="flex min-h-[44px] items-center rounded-xl bg-[#F3F4F6]/80 px-3 py-2 text-sm font-medium text-[#111111] hover:bg-[#E5E7EB]"
                     >
                       {d.name[lang]}
                     </a>
@@ -391,14 +402,14 @@ export const Navbar: React.FC = () => {
               </div>
             </div>
 
-            <div className="border-t border-[#C82F1B]/15 p-4">
+            <div className="border-t border-[#CC2E18]/15 p-4">
               <a
                 href={toUrl('rancang-trip')}
                 onClick={(e) => {
                   e.preventDefault();
                   navigate('rancang-trip');
                 }}
-                className="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#C82F1B] px-5 py-3 text-base font-medium text-[#FFF8F0] shadow-sm"
+                className="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#CC2E18] px-5 py-3 text-base font-medium text-[#FAFAFA] shadow-sm"
               >
                 {dict.nav.planTrip}
               </a>

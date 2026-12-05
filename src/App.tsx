@@ -92,10 +92,10 @@ const RouterView: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-24 text-center">
-      <h1 className="text-3xl font-semibold text-[#231917]">
+      <h1 className="text-3xl font-semibold text-[#111111]">
         {lang === 'id' ? 'Halaman tidak ditemukan' : 'Page not found'}
       </h1>
-      <p className="mt-3 text-sm text-[#6B5A55]">
+      <p className="mt-3 text-sm text-[#5A5F66]">
         {lang === 'id'
           ? 'Tautan yang Anda buka mungkin sudah dipindahkan.'
           : 'The link you opened may have moved.'}
@@ -103,7 +103,7 @@ const RouterView: React.FC = () => {
       <button
         type="button"
         onClick={() => navigate('')}
-        className="mt-6 rounded-xl bg-[#C82F1B] px-5 py-2.5 text-sm font-medium text-[#FFF8F0]"
+        className="mt-6 rounded-xl bg-[#CC2E18] px-5 py-2.5 text-sm font-medium text-[#FAFAFA]"
       >
         {lang === 'id' ? 'Kembali ke Beranda' : 'Back to Home'}
       </button>
@@ -115,7 +115,7 @@ export default function App() {
   return (
     <LanguageProvider>
       <SmoothScrollProvider>
-        <div className="flex min-h-screen flex-col bg-[#FFF8F0] text-[#231917]">
+        <div className="flex min-h-screen flex-col bg-[#FAFAFA] text-[#111111]">
           <FilmGrainOverlay />
           <IntroCurtain />
           <CustomCursor />

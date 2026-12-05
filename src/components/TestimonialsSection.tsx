@@ -82,7 +82,7 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
       : Math.round(((carouselIdx + 1) / carouselItems.length) * 100);
 
   return (
-    <div className={dark ? 'text-[#FFF8F0]' : 'text-[#231917]'}>
+    <div className={dark ? 'text-[#FAFAFA]' : 'text-[#111111]'}>
       {/* Header Row */}
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div className="max-w-2xl">
@@ -90,7 +90,7 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
             {eyebrow || dict.stories.eyebrow}
           </EyebrowLabel>
           <h2
-            className={`mt-2 font-semibold ${dark ? 'text-[#FFF8F0]' : 'text-[#231917]'}`}
+            className={`mt-2 font-semibold ${dark ? 'text-[#FAFAFA]' : 'text-[#111111]'}`}
             style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)' }}
           >
             {title || dict.home.testimonialsTitle}
@@ -98,7 +98,7 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
           {subtitle && (
             <p
               className={`mt-2 text-sm leading-relaxed ${
-                dark ? 'text-[#FCE8E0]/80' : 'text-[#6B5A55]'
+                dark ? 'text-[#F3F4F6]/80' : 'text-[#5A5F66]'
               }`}
             >
               {subtitle}
@@ -110,7 +110,7 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
             <div className="mt-3 flex items-center gap-2 text-sm font-semibold">
               <Star
                 className={`h-4 w-4 fill-current ${
-                  dark ? 'text-[#E5B466]' : 'text-[#C82F1B]'
+                  dark ? 'text-[#FF8A75]' : 'text-[#CC2E18]'
                 }`}
                 aria-hidden="true"
               />
@@ -131,13 +131,13 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
             }}
             className={`inline-flex min-h-[44px] w-fit shrink-0 items-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-medium transition-colors ${
               dark
-                ? 'border-[#E5B466]/50 bg-[#7C180D]/60 text-[#FFF8F0] hover:bg-[#C82F1B]'
-                : 'border-[#C82F1B]/25 bg-[#FFFDFB] text-[#C82F1B] hover:bg-[#FCE8E0]'
+                ? 'border-[#FF8A75]/50 bg-[#1B1E24]/60 text-[#FAFAFA] hover:bg-[#CC2E18]'
+                : 'border-[#CC2E18]/25 bg-[#FFFFFF] text-[#CC2E18] hover:bg-[#F3F4F6]'
             }`}
           >
             <span>{dict.home.testimonialsCta}</span>
             <ArrowRight
-              className={`h-4 w-4 ${dark ? 'text-[#E5B466]' : 'text-[#C82F1B]'}`}
+              className={`h-4 w-4 ${dark ? 'text-[#FF8A75]' : 'text-[#CC2E18]'}`}
               aria-hidden="true"
             />
           </a>
@@ -149,8 +149,8 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
         <div
           className={`mt-8 rounded-2xl border p-8 text-center sm:p-12 ${
             dark
-              ? 'border-[#E5B466]/25 bg-[#7C180D]/40 text-[#FFF8F0]'
-              : 'border-[#C82F1B]/15 bg-[#FCE8E0]/70 text-[#231917]'
+              ? 'border-[#FF8A75]/25 bg-[#1B1E24]/40 text-[#FAFAFA]'
+              : 'border-[#CC2E18]/15 bg-[#F3F4F6]/70 text-[#111111]'
           }`}
         >
           <p className="mx-auto max-w-xl font-editorial text-2xl italic">
@@ -165,8 +165,8 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
               }}
               className={`inline-flex min-h-[48px] items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold shadow-sm ${
                 dark
-                  ? 'bg-[#FFF8F0] text-[#C82F1B] hover:bg-[#FCE8E0]'
-                  : 'bg-[#C82F1B] text-[#FFF8F0] hover:bg-[#7C180D]'
+                  ? 'bg-[#FAFAFA] text-[#CC2E18] hover:bg-[#F3F4F6]'
+                  : 'bg-[#CC2E18] text-[#FAFAFA] hover:bg-[#1B1E24]'
               }`}
             >
               <span>{dict.stories.emptyCta}</span>
@@ -181,8 +181,8 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
             <article
               className={`relative mt-8 overflow-hidden rounded-2xl border p-6 sm:p-10 ${
                 dark
-                  ? 'border-[#E5B466]/25 bg-[#7C180D]/45 text-[#FFF8F0]'
-                  : 'border-[#C82F1B]/15 bg-[#FFFDFB] text-[#231917] shadow-sm'
+                  ? 'border-[#FF8A75]/25 bg-[#1B1E24]/45 text-[#FAFAFA]'
+                  : 'border-[#CC2E18]/15 bg-[#FFFFFF] text-[#111111] shadow-sm'
               }`}
             >
               <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
@@ -194,7 +194,7 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
                       alt={`${featuredItem.guestName} - ${featuredItem.tripTitle}`}
                       aspectClass="aspect-[3/4]"
                       maskVariant="arch"
-                      className="border border-[#E5B466]/30 shadow-lg"
+                      className="border border-[#FF8A75]/30 shadow-lg"
                     />
                   </div>
                 )}
@@ -209,7 +209,7 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
                   >
                     <Quote
                       className={`h-12 w-12 ${
-                        dark ? 'text-[#E5B466]/65' : 'text-[#C82F1B]/30'
+                        dark ? 'text-[#FF8A75]/65' : 'text-[#CC2E18]/30'
                       }`}
                     />
                   </motion.div>
@@ -217,19 +217,19 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
                   {/* Quote text always remains immediately legible even without waiting for animation */}
                   <blockquote
                     className={`mt-3 font-editorial text-xl italic leading-relaxed sm:text-2xl lg:text-3xl ${
-                      dark ? 'text-[#FFF8F0]' : 'text-[#231917]'
+                      dark ? 'text-[#FAFAFA]' : 'text-[#111111]'
                     }`}
                   >
                     {featuredItem.quote[lang]}
                   </blockquote>
 
-                  <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-dashed border-[#E5B466]/30 pt-5">
+                  <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-dashed border-[#FF8A75]/30 pt-5">
                     <div>
                       <p className="text-base font-semibold">
                         {featuredItem.guestName}{' '}
                         <span
                           className={`font-normal ${
-                            dark ? 'text-[#FCE8E0]/80' : 'text-[#6B5A55]'
+                            dark ? 'text-[#F3F4F6]/80' : 'text-[#5A5F66]'
                           }`}
                         >
                           · {featuredItem.city}
@@ -237,7 +237,7 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
                       </p>
                       <p
                         className={`mt-1 text-xs font-medium ${
-                          dark ? 'text-[#E5B466]' : 'text-[#C82F1B]'
+                          dark ? 'text-[#FF8A75]' : 'text-[#CC2E18]'
                         }`}
                       >
                         {featuredItem.tripTitle} · {featuredItem.tripDate} · {featuredItem.source}
@@ -265,19 +265,19 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
                   <div
                     aria-hidden="true"
                     className={`h-1.5 w-32 overflow-hidden rounded-full ${
-                      dark ? 'bg-[#FFF8F0]/15' : 'bg-[#C82F1B]/15'
+                      dark ? 'bg-[#FAFAFA]/15' : 'bg-[#CC2E18]/15'
                     }`}
                   >
                     <div
                       className={`h-full rounded-full transition-all duration-300 ${
-                        dark ? 'bg-[#E5B466]' : 'bg-[#C82F1B]'
+                        dark ? 'bg-[#FF8A75]' : 'bg-[#CC2E18]'
                       }`}
                       style={{ width: `${progressPct}%` }}
                     />
                   </div>
                   <span
                     className={`tabular-nums text-xs font-medium ${
-                      dark ? 'text-[#FCE8E0]/75' : 'text-[#6B5A55]'
+                      dark ? 'text-[#F3F4F6]/75' : 'text-[#5A5F66]'
                     }`}
                   >
                     {carouselIdx + 1} / {carouselItems.length}
@@ -292,8 +292,8 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
                     disabled={carouselIdx === 0}
                     className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors disabled:opacity-40 ${
                       dark
-                        ? 'border-[#E5B466]/40 bg-[#7C180D]/60 text-[#FFF8F0] hover:bg-[#C82F1B]'
-                        : 'border-[#C82F1B]/20 bg-[#FFFDFB] text-[#C82F1B] hover:bg-[#FCE8E0]'
+                        ? 'border-[#FF8A75]/40 bg-[#1B1E24]/60 text-[#FAFAFA] hover:bg-[#CC2E18]'
+                        : 'border-[#CC2E18]/20 bg-[#FFFFFF] text-[#CC2E18] hover:bg-[#F3F4F6]'
                     }`}
                   >
                     <ChevronLeft className="h-4 w-4" />
@@ -305,8 +305,8 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
                     disabled={carouselIdx >= maxIndex}
                     className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors disabled:opacity-40 ${
                       dark
-                        ? 'border-[#E5B466]/40 bg-[#7C180D]/60 text-[#FFF8F0] hover:bg-[#C82F1B]'
-                        : 'border-[#C82F1B]/20 bg-[#FFFDFB] text-[#C82F1B] hover:bg-[#FCE8E0]'
+                        ? 'border-[#FF8A75]/40 bg-[#1B1E24]/60 text-[#FAFAFA] hover:bg-[#CC2E18]'
+                        : 'border-[#CC2E18]/20 bg-[#FFFFFF] text-[#CC2E18] hover:bg-[#F3F4F6]'
                     }`}
                   >
                     <ChevronRight className="h-4 w-4" />
@@ -323,7 +323,7 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
                   if (e.key === 'ArrowRight') handleCardStep(1);
                   if (e.key === 'ArrowLeft') handleCardStep(-1);
                 }}
-                className="overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5B466]"
+                className="overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A75]"
               >
                 <motion.div
                   data-cursor="drag"
@@ -343,8 +343,8 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
                       key={item.id}
                       className={`flex w-[310px] shrink-0 flex-col justify-between rounded-2xl border p-5 sm:w-[340px] ${
                         dark
-                          ? 'border-[#E5B466]/22 bg-[#7C180D]/45 text-[#FFF8F0]'
-                          : 'border-[#C82F1B]/14 bg-[#FFFDFB] text-[#231917] shadow-sm'
+                          ? 'border-[#FF8A75]/22 bg-[#1B1E24]/45 text-[#FAFAFA]'
+                          : 'border-[#CC2E18]/14 bg-[#FFFFFF] text-[#111111] shadow-sm'
                       }`}
                     >
                       {/* Variant: Video Story Card */}
@@ -364,16 +364,16 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
                             />
                             <div
                               aria-hidden="true"
-                              className="absolute inset-0 flex items-center justify-center bg-[#2B0B08]/45 transition-colors group-hover:bg-[#2B0B08]/30"
+                              className="absolute inset-0 flex items-center justify-center bg-[#121316]/45 transition-colors group-hover:bg-[#121316]/30"
                             >
-                              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E5B466] bg-[#C82F1B]/90 text-[#FFF8F0] shadow-md">
+                              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#FF8A75] bg-[#CC2E18]/90 text-[#FAFAFA] shadow-md">
                                 <Play className="ml-0.5 h-5 w-5" />
                               </span>
                             </div>
                           </button>
                           <p
                             className={`mt-3 text-sm leading-relaxed ${
-                              dark ? 'text-[#FCE8E0]/90' : 'text-[#6B5A55]'
+                              dark ? 'text-[#F3F4F6]/90' : 'text-[#5A5F66]'
                             }`}
                           >
                             {item.quote[lang]}
@@ -382,34 +382,52 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
                       ) : item.variant === 'whatsapp' ? (
                         /* Variant: WhatsApp Chat Bubble Layout (consented) */
                         <div>
-                          <div className="mb-3 flex items-center justify-between text-xs">
+                          {item.photo && (
+                            <div className="mb-3 overflow-hidden rounded-xl">
+                              <ImageWithFallback
+                                src={item.photo}
+                                alt={`${item.tripTitle} - ${item.guestName}`}
+                                aspectClass="aspect-[16/10]"
+                              />
+                            </div>
+                          )}
+                          <div className="mb-2.5 flex items-center justify-between text-xs">
                             <span
                               className={`inline-flex items-center gap-1.5 font-semibold ${
-                                dark ? 'text-[#E5B466]' : 'text-[#2E7D5B]'
+                                dark ? 'text-[#FF8A75]' : 'text-[#2E7D5B]'
                               }`}
                             >
                               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>WhatsApp Chat (Consented)</span>
                             </span>
-                            <span className={dark ? 'text-[#FCE8E0]/65' : 'text-[#6B5A55]'}>
+                            <span className={dark ? 'text-[#F3F4F6]/65' : 'text-[#5A5F66]'}>
                               {item.tripDate}
                             </span>
                           </div>
-                          <div className="rounded-2xl rounded-tl-sm border border-[#2E7D5B]/25 bg-[#FFF8F0] p-4 text-sm leading-relaxed text-[#231917]">
+                          <div className="rounded-2xl rounded-tl-sm border border-[#2E7D5B]/25 bg-[#FAFAFA] p-3.5 text-sm leading-relaxed text-[#111111]">
                             {item.quote[lang]}
                           </div>
                         </div>
                       ) : (
                         /* Variant: Classic Editorial Quote */
                         <div>
+                          {item.photo && (
+                            <div className="mb-3 overflow-hidden rounded-xl">
+                              <ImageWithFallback
+                                src={item.photo}
+                                alt={`${item.tripTitle} - ${item.guestName}`}
+                                aspectClass="aspect-[16/10]"
+                              />
+                            </div>
+                          )}
                           <div
                             className={`text-xs font-medium ${
-                              dark ? 'text-[#E5B466]' : 'text-[#C82F1B]'
+                              dark ? 'text-[#FF8A75]' : 'text-[#CC2E18]'
                             }`}
                           >
                             {countryNameFor(item.country)} · {item.source}
                           </div>
-                          <p className="mt-2.5 font-editorial text-base leading-relaxed">
+                          <p className="mt-2 font-editorial text-base leading-relaxed">
                             &ldquo;{item.quote[lang]}&rdquo;
                           </p>
                         </div>
@@ -417,14 +435,14 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
 
                       <footer
                         className={`mt-5 flex items-center justify-between gap-2 border-t pt-3 text-xs ${
-                          dark ? 'border-[#FFF8F0]/12' : 'border-[#C82F1B]/12'
+                          dark ? 'border-[#FAFAFA]/12' : 'border-[#CC2E18]/12'
                         }`}
                       >
                         <div>
                           <span className="block font-semibold">
                             {item.guestName} · {item.city}
                           </span>
-                          <span className={dark ? 'text-[#FCE8E0]/75' : 'text-[#6B5A55]'}>
+                          <span className={dark ? 'text-[#F3F4F6]/75' : 'text-[#5A5F66]'}>
                             {item.tripTitle}
                           </span>
                         </div>
@@ -445,7 +463,7 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label={dict.stories.videoPreviewTitle}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#2B0B08]/85 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#121316]/85 p-4 backdrop-blur-sm"
             onClick={() => setVideoModalItem(null)}
           >
             <motion.div
@@ -453,42 +471,42 @@ export const TestimonialsShowcase: React.FC<TestimonialsShowcaseProps> = ({
               animate={{ opacity: 1, scale: 1 }}
               exit={prefersReduced ? undefined : { opacity: 0, scale: 0.96 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl overflow-hidden rounded-2xl border border-[#E5B466]/30 bg-[#2B0B08] text-[#FFF8F0] shadow-2xl"
+              className="w-full max-w-2xl overflow-hidden rounded-2xl border border-[#FF8A75]/30 bg-[#121316] text-[#FAFAFA] shadow-2xl"
             >
-              <div className="flex items-center justify-between border-b border-[#FFF8F0]/10 px-5 py-3.5">
-                <span className="text-sm font-semibold text-[#E5B466]">
+              <div className="flex items-center justify-between border-b border-[#FAFAFA]/10 px-5 py-3.5">
+                <span className="text-sm font-semibold text-[#FF8A75]">
                   {videoModalItem.tripTitle}
                 </span>
                 <button
                   type="button"
                   aria-label="Close"
                   onClick={() => setVideoModalItem(null)}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#FFF8F0]/20 hover:bg-[#7C180D]"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#FAFAFA]/20 hover:bg-[#1B1E24]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
               <div className="p-6">
-                <div className="relative overflow-hidden rounded-xl border border-[#E5B466]/20">
+                <div className="relative overflow-hidden rounded-xl border border-[#FF8A75]/20">
                   <ImageWithFallback
                     src={videoModalItem.photo || ''}
                     alt={videoModalItem.tripTitle}
                     aspectClass="aspect-[16/9]"
                   />
-                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#2B0B08]/70 p-6 text-center">
-                    <Play className="h-10 w-10 text-[#E5B466]" aria-hidden="true" />
-                    <p className="mt-3 text-base font-semibold text-[#FFF8F0]">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#121316]/70 p-6 text-center">
+                    <Play className="h-10 w-10 text-[#FF8A75]" aria-hidden="true" />
+                    <p className="mt-3 text-base font-semibold text-[#FAFAFA]">
                       {dict.stories.videoPreviewTitle}
                     </p>
-                    <p className="mt-1 max-w-md text-xs leading-relaxed text-[#FCE8E0]/80">
+                    <p className="mt-1 max-w-md text-xs leading-relaxed text-[#F3F4F6]/80">
                       {dict.stories.videoPreviewNote}
                     </p>
                   </div>
                 </div>
-                <p className="mt-4 font-editorial text-base italic text-[#FCE8E0]">
+                <p className="mt-4 font-editorial text-base italic text-[#F3F4F6]">
                   &ldquo;{videoModalItem.quote[lang]}&rdquo;
                 </p>
-                <p className="mt-2 text-xs text-[#E5B466]">
+                <p className="mt-2 text-xs text-[#FF8A75]">
                   {videoModalItem.guestName} · {videoModalItem.city} · {videoModalItem.tripDate}
                 </p>
               </div>
@@ -569,18 +587,18 @@ export const ShareStoryForm: React.FC = () => {
   };
 
   return (
-    <div className="rounded-2xl border border-[#C82F1B]/15 bg-[#FCE8E0]/80 p-6 sm:p-8">
-      <h2 className="text-2xl font-semibold text-[#231917]">{dict.stories.shareFormTitle}</h2>
-      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#6B5A55]">
+    <div className="rounded-2xl border border-[#CC2E18]/15 bg-[#F3F4F6]/80 p-6 sm:p-8">
+      <h2 className="text-2xl font-semibold text-[#111111]">{dict.stories.shareFormTitle}</h2>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#5A5F66]">
         {dict.stories.shareFormSubtitle}
       </p>
 
       {submittedRecord && (
         <div
           role="status"
-          className="mt-6 rounded-xl border border-[#2E7D5B]/30 bg-[#FFFDFB] p-5 text-sm text-[#231917]"
+          className="mt-6 rounded-xl border border-[#2E7D5B]/30 bg-[#FFFFFF] p-5 text-sm text-[#111111]"
         >
-          <span className="inline-block rounded bg-[#FCE8E0] px-2.5 py-1 text-xs font-semibold text-[#C82F1B]">
+          <span className="inline-block rounded bg-[#F3F4F6] px-2.5 py-1 text-xs font-semibold text-[#CC2E18]">
             {dict.stories.pendingBadge}
           </span>
           <p className="mt-2 leading-relaxed">{dict.stories.pendingMessage}</p>
@@ -590,7 +608,7 @@ export const ShareStoryForm: React.FC = () => {
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
-            <label htmlFor="story-name" className="mb-1.5 block text-xs font-semibold text-[#231917]">
+            <label htmlFor="story-name" className="mb-1.5 block text-xs font-semibold text-[#111111]">
               {dict.stories.fieldName} *
             </label>
             <input
@@ -599,19 +617,19 @@ export const ShareStoryForm: React.FC = () => {
               required
               value={guestName}
               onChange={(e) => setGuestName(e.target.value)}
-              className="min-h-[46px] w-full rounded-xl border border-[#C82F1B]/15 bg-white px-3.5 text-sm"
+              className="min-h-[46px] w-full rounded-xl border border-[#CC2E18]/15 bg-white px-3.5 text-sm"
             />
           </div>
 
           <div>
-            <label htmlFor="story-country" className="mb-1.5 block text-xs font-semibold text-[#231917]">
+            <label htmlFor="story-country" className="mb-1.5 block text-xs font-semibold text-[#111111]">
               {dict.tripsPage.filterDestination}
             </label>
             <select
               id="story-country"
               value={country}
               onChange={(e) => setCountry(e.target.value as CountryId)}
-              className="min-h-[46px] w-full rounded-xl border border-[#C82F1B]/15 bg-white px-3.5 text-sm"
+              className="min-h-[46px] w-full rounded-xl border border-[#CC2E18]/15 bg-white px-3.5 text-sm"
             >
               {DESTINATIONS.map((d) => (
                 <option key={d.id} value={d.id}>
@@ -622,7 +640,7 @@ export const ShareStoryForm: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="story-trip" className="mb-1.5 block text-xs font-semibold text-[#231917]">
+            <label htmlFor="story-trip" className="mb-1.5 block text-xs font-semibold text-[#111111]">
               {dict.stories.fieldTrip}
             </label>
             <input
@@ -630,13 +648,13 @@ export const ShareStoryForm: React.FC = () => {
               type="text"
               value={tripTaken}
               onChange={(e) => setTripTaken(e.target.value)}
-              className="min-h-[46px] w-full rounded-xl border border-[#C82F1B]/15 bg-white px-3.5 text-sm"
+              className="min-h-[46px] w-full rounded-xl border border-[#CC2E18]/15 bg-white px-3.5 text-sm"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="story-body" className="mb-1.5 block text-xs font-semibold text-[#231917]">
+          <label htmlFor="story-body" className="mb-1.5 block text-xs font-semibold text-[#111111]">
             {dict.stories.fieldStory} *
           </label>
           <textarea
@@ -645,12 +663,12 @@ export const ShareStoryForm: React.FC = () => {
             required
             value={storyText}
             onChange={(e) => setStoryText(e.target.value)}
-            className="w-full rounded-xl border border-[#C82F1B]/15 bg-white p-3.5 text-sm"
+            className="w-full rounded-xl border border-[#CC2E18]/15 bg-white p-3.5 text-sm"
           />
         </div>
 
         <div>
-          <label htmlFor="story-photo" className="mb-1.5 block text-xs font-semibold text-[#231917]">
+          <label htmlFor="story-photo" className="mb-1.5 block text-xs font-semibold text-[#111111]">
             {dict.stories.fieldPhoto}
           </label>
           <input
@@ -658,29 +676,29 @@ export const ShareStoryForm: React.FC = () => {
             type="text"
             value={photoRef}
             onChange={(e) => setPhotoRef(e.target.value)}
-            className="min-h-[44px] w-full rounded-xl border border-[#C82F1B]/15 bg-white px-3.5 text-sm"
+            className="min-h-[44px] w-full rounded-xl border border-[#CC2E18]/15 bg-white px-3.5 text-sm"
           />
         </div>
 
-        <label className="flex cursor-pointer items-start gap-3 text-sm text-[#231917]">
+        <label className="flex cursor-pointer items-start gap-3 text-sm text-[#111111]">
           <input
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
-            className="mt-1 h-4 w-4 accent-[#C82F1B]"
+            className="mt-1 h-4 w-4 accent-[#CC2E18]"
           />
           <span>{dict.stories.fieldConsent}</span>
         </label>
 
         {error && (
-          <p role="alert" className="text-sm font-medium text-[#C82F1B]">
+          <p role="alert" className="text-sm font-medium text-[#CC2E18]">
             {error}
           </p>
         )}
 
         <button
           type="submit"
-          className="btn-shine min-h-[48px] rounded-xl bg-[#C82F1B] px-6 py-2.5 text-sm font-semibold text-[#FFF8F0] hover:bg-[#7C180D]"
+          className="btn-shine min-h-[48px] rounded-xl bg-[#CC2E18] px-6 py-2.5 text-sm font-semibold text-[#FAFAFA] hover:bg-[#1B1E24]"
         >
           {dict.stories.submitButton}
         </button>

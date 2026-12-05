@@ -51,7 +51,7 @@ export const CustomCursor: React.FC = () => {
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[70] flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#E5B466]/60 bg-[#C82F1B]/90 text-[11px] font-semibold uppercase tracking-wider text-[#FFF8F0] shadow-lg backdrop-blur-sm"
+      className="pointer-events-none fixed left-0 top-0 z-[70] flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#FF8A75]/60 bg-[#CC2E18]/90 text-[11px] font-semibold uppercase tracking-wider text-[#FAFAFA] shadow-lg backdrop-blur-sm"
       animate={{
         x: pos.x,
         y: pos.y,

@@ -152,14 +152,14 @@ export const TripsPage: React.FC = () => {
   const mobileChipClass = (active: boolean) =>
     `min-h-[42px] rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
       active
-        ? 'bg-[#C82F1B] text-[#FFF8F0] shadow-sm'
-        : 'border border-[#C82F1B]/15 bg-[#FFFDFB] text-[#231917] hover:bg-[#FCE8E0]'
+        ? 'bg-[#CC2E18] text-[#FAFAFA] shadow-sm'
+        : 'border border-[#CC2E18]/15 bg-[#FFFFFF] text-[#111111] hover:bg-[#F3F4F6]'
     }`;
 
   return (
     <div>
       {/* 1. FULL-BLEED MAROON EDITORIAL CATALOG HERO */}
-      <section className="relative overflow-hidden bg-[#2B0B08] text-[#FFF8F0]">
+      <section className="relative overflow-hidden bg-[#121316] text-[#FAFAFA]">
         <AnimatePresence mode="wait">
           <motion.img
             key={heroBg}
@@ -185,7 +185,7 @@ export const TripsPage: React.FC = () => {
         {/* Subtle warm ambient accent */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#C82F1B]/40 blur-3xl"
+          className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#CC2E18]/40 blur-3xl"
         />
 
         <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-28 sm:px-6 lg:pb-14 lg:pt-32">
@@ -201,33 +201,33 @@ export const TripsPage: React.FC = () => {
               </EyebrowLabel>
 
               <h1
-                className="mt-2.5 font-semibold leading-[1.05] text-[#FFF8F0]"
+                className="mt-2.5 font-semibold leading-[1.05] text-[#FAFAFA]"
                 style={{ fontSize: 'clamp(2.35rem, 4.4vw, 4.1rem)' }}
               >
                 {selectedDest ? (
                   <>
                     {selectedDest.name[lang]}{' '}
-                    <em className="font-normal italic text-[#E5B466]">
+                    <em className="font-normal italic text-[#FF8A75]">
                       {lang === 'id' ? 'rute pilihan' : 'itineraries'}
                     </em>
                   </>
                 ) : (
                   <>
                     {dict.tripsPage.title}{' '}
-                    <em className="font-normal italic text-[#E5B466]">
+                    <em className="font-normal italic text-[#FF8A75]">
                       {lang === 'id' ? 'siap disesuaikan' : 'built to adapt'}
                     </em>
                   </>
                 )}
               </h1>
 
-              <p className="mt-3 max-w-xl text-base leading-relaxed text-[#FCE8E0]/90">
+              <p className="mt-3 max-w-xl text-base leading-relaxed text-[#F3F4F6]/90">
                 {selectedDest ? selectedDest.tagline[lang] : dict.tripsPage.subtitle}
               </p>
 
               {/* Clean unboxed catalog figures (Zero-pill discipline) */}
-              <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium tracking-wide text-[#FCE8E0]/80">
-                <span className="tabular-nums font-semibold text-[#FFF8F0]">
+              <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium tracking-wide text-[#F3F4F6]/80">
+                <span className="tabular-nums font-semibold text-[#FAFAFA]">
                   {PACKAGES.length} {lang === 'id' ? 'rute terkurasi' : 'routes'}
                 </span>
                 <span aria-hidden="true">·</span>
@@ -245,7 +245,7 @@ export const TripsPage: React.FC = () => {
                   e.preventDefault();
                   navigate(`paket/${spotlightPkg.slug}`);
                 }}
-                className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-[#E5B466]/30 bg-[#2B0B08]/75 p-4 shadow-2xl backdrop-blur-md transition-colors hover:border-[#E5B466]/60 hover:bg-[#2B0B08]/90"
+                className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-[#FF8A75]/30 bg-[#121316]/75 p-4 shadow-2xl backdrop-blur-md transition-colors hover:border-[#FF8A75]/60 hover:bg-[#121316]/90"
               >
                 <div className="w-24 shrink-0">
                   <ImageWithFallback
@@ -259,20 +259,20 @@ export const TripsPage: React.FC = () => {
 
                 <div className="min-w-0 flex-1 pr-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-semibold tracking-widest text-[#E5B466]">
+                    <span className="font-mono text-[11px] font-semibold tracking-widest text-[#FF8A75]">
                       CGK &gt; {spotlightCode}
                     </span>
-                    <span className="tabular-nums text-[11px] text-[#FCE8E0]/75">
+                    <span className="tabular-nums text-[11px] text-[#F3F4F6]/75">
                       {spotlightPkg.durationLabel[lang]}
                     </span>
                   </div>
-                  <h2 className="mt-1.5 line-clamp-2 font-editorial text-lg font-semibold leading-snug text-[#FFF8F0] transition-colors group-hover:text-[#E5B466]">
+                  <h2 className="mt-1.5 line-clamp-2 font-editorial text-lg font-semibold leading-snug text-[#FAFAFA] transition-colors group-hover:text-[#FF8A75]">
                     {spotlightPkg.title[lang]}
                   </h2>
-                  <p className="tabular-nums mt-1.5 text-sm font-semibold text-[#FCE8E0]">
+                  <p className="tabular-nums mt-1.5 text-sm font-semibold text-[#F3F4F6]">
                     {dict.common.fromPrice} {spotlightPkg.priceStart[lang]}
                   </p>
-                  <span className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#E5B466]">
+                  <span className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#FF8A75]">
                     <span>{dict.common.seeDetails}</span>
                     <ArrowRight
                       className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
@@ -285,7 +285,7 @@ export const TripsPage: React.FC = () => {
                   <CountryLineArt
                     country={selectedDest.id}
                     active
-                    strokeColor="#E5B466"
+                    strokeColor="#FF8A75"
                     className="pointer-events-none absolute -bottom-2 -right-2 h-16 w-24 opacity-20"
                   />
                 )}
@@ -294,7 +294,7 @@ export const TripsPage: React.FC = () => {
           </div>
         </div>
 
-        <SectionDivider variant="arch" topColor="transparent" bottomColor="#FFF8F0" className="relative z-10" />
+        <SectionDivider variant="arch" topColor="transparent" bottomColor="#FAFAFA" className="relative z-10" />
       </section>
 
       {/* 2. INTERACTIVE VISUAL DESTINATION STRIP + COMPACT CATALOG TOOLBAR */}
@@ -313,20 +313,20 @@ export const TripsPage: React.FC = () => {
             aria-pressed={countryFilter === 'all'}
             className={`group relative flex h-[82px] w-[132px] shrink-0 flex-col justify-between overflow-hidden rounded-xl border p-3 text-left transition-all lg:w-auto ${
               countryFilter === 'all'
-                ? 'border-[#E5B466] bg-[#C82F1B] text-[#FFF8F0] shadow-md'
-                : 'border-[#C82F1B]/15 bg-[#FCE8E0]/75 text-[#231917] hover:border-[#C82F1B]/35 hover:bg-[#FCE8E0]'
+                ? 'border-[#FF8A75] bg-[#CC2E18] text-[#FAFAFA] shadow-md'
+                : 'border-[#CC2E18]/15 bg-[#F3F4F6]/75 text-[#111111] hover:border-[#CC2E18]/35 hover:bg-[#F3F4F6]'
             }`}
           >
             <div className="flex items-center justify-between">
               <Compass
                 className={`h-4 w-4 ${
-                  countryFilter === 'all' ? 'text-[#E5B466]' : 'text-[#C82F1B]'
+                  countryFilter === 'all' ? 'text-[#FF8A75]' : 'text-[#CC2E18]'
                 }`}
                 aria-hidden="true"
               />
               <span
                 className={`tabular-nums font-mono text-[11px] font-semibold ${
-                  countryFilter === 'all' ? 'text-[#FCE8E0]' : 'text-[#6B5A55]'
+                  countryFilter === 'all' ? 'text-[#F3F4F6]' : 'text-[#5A5F66]'
                 }`}
               >
                 {PACKAGES.length}
@@ -338,7 +338,7 @@ export const TripsPage: React.FC = () => {
               </span>
               <span
                 className={`block truncate text-[11px] ${
-                  countryFilter === 'all' ? 'text-[#FCE8E0]/80' : 'text-[#6B5A55]'
+                  countryFilter === 'all' ? 'text-[#F3F4F6]/80' : 'text-[#5A5F66]'
                 }`}
               >
                 {lang === 'id' ? '6 destinasi' : '6 regions'}
@@ -360,8 +360,8 @@ export const TripsPage: React.FC = () => {
                 aria-pressed={active}
                 className={`group relative flex h-[82px] w-[150px] shrink-0 flex-col justify-between overflow-hidden rounded-xl border p-3 text-left transition-all lg:w-auto ${
                   active
-                    ? 'border-[#C82F1B] ring-2 ring-[#C82F1B] ring-offset-2 ring-offset-[#FFF8F0] shadow-md'
-                    : 'border-[#C82F1B]/15 opacity-90 hover:border-[#C82F1B]/40 hover:opacity-100'
+                    ? 'border-[#CC2E18] ring-2 ring-[#CC2E18] ring-offset-2 ring-offset-[#FAFAFA] shadow-md'
+                    : 'border-[#CC2E18]/15 opacity-90 hover:border-[#CC2E18]/40 hover:opacity-100'
                 }`}
               >
                 <img
@@ -375,17 +375,17 @@ export const TripsPage: React.FC = () => {
                   aria-hidden="true"
                   className={`absolute inset-0 transition-colors ${
                     active
-                      ? 'bg-gradient-to-t from-[#2B0B08]/90 via-[#7C180D]/55 to-[#2B0B08]/35'
-                      : 'bg-gradient-to-t from-[#2B0B08]/85 via-[#2B0B08]/40 to-[#2B0B08]/20 group-hover:from-[#7C180D]/88'
+                      ? 'bg-gradient-to-t from-[#121316]/90 via-[#1B1E24]/55 to-[#121316]/35'
+                      : 'bg-gradient-to-t from-[#121316]/85 via-[#121316]/40 to-[#121316]/20 group-hover:from-[#1B1E24]/88'
                   }`}
                 />
 
                 <div className="relative z-10 flex items-center justify-between text-[10px] font-mono font-semibold tracking-widest">
-                  <span className={active ? 'text-[#E5B466]' : 'text-[#FCE8E0]/85'}>{code}</span>
-                  <span className="tabular-nums text-[#FFF8F0]/80">{countryCounts[d.id]}</span>
+                  <span className={active ? 'text-[#FF8A75]' : 'text-[#F3F4F6]/85'}>{code}</span>
+                  <span className="tabular-nums text-[#FAFAFA]/80">{countryCounts[d.id]}</span>
                 </div>
 
-                <span className="relative z-10 truncate text-sm font-semibold text-[#FFF8F0]">
+                <span className="relative z-10 truncate text-sm font-semibold text-[#FAFAFA]">
                   {d.name[lang]}
                 </span>
               </motion.button>
@@ -394,14 +394,14 @@ export const TripsPage: React.FC = () => {
         </div>
 
         {/* Sleek Single-Line Filter & Sort Bar (No bulky pink box, zero awkward wrapping) */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-y border-[#C82F1B]/14 py-3.5">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-y border-[#CC2E18]/14 py-3.5">
           {/* Left: Segmented Trip Style + Desktop Selects */}
           <div className="flex flex-wrap items-center gap-3">
             {/* Segmented Trip Style Switch */}
             <div
               role="group"
               aria-label={dict.tripsPage.filterType}
-              className="inline-flex items-center rounded-xl border border-[#C82F1B]/14 bg-[#FCE8E0]/75 p-1"
+              className="inline-flex items-center rounded-xl border border-[#CC2E18]/14 bg-[#F3F4F6]/75 p-1"
             >
               {(
                 [
@@ -417,14 +417,14 @@ export const TripsPage: React.FC = () => {
                     type="button"
                     onClick={() => setTypeFilter(opt.id as TripCategory | 'all')}
                     className={`relative whitespace-nowrap shrink-0 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
-                      active ? 'text-[#FFF8F0]' : 'text-[#231917] hover:text-[#C82F1B]'
+                      active ? 'text-[#FAFAFA]' : 'text-[#111111] hover:text-[#CC2E18]'
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="tripsTypePill"
                         transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                        className="absolute inset-0 rounded-lg bg-[#C82F1B]"
+                        className="absolute inset-0 rounded-lg bg-[#CC2E18]"
                       />
                     )}
                     <span className="relative z-10">{opt.label}</span>
@@ -445,8 +445,8 @@ export const TripsPage: React.FC = () => {
                   onChange={(e) => setDurationFilter(e.target.value)}
                   className={`min-h-[40px] cursor-pointer rounded-xl border px-3 text-sm font-medium transition-colors ${
                     durationFilter !== 'all'
-                      ? 'border-[#C82F1B] bg-[#FCE8E0] text-[#C82F1B]'
-                      : 'border-[#C82F1B]/15 bg-[#FFFDFB] text-[#231917] hover:border-[#C82F1B]/35'
+                      ? 'border-[#CC2E18] bg-[#F3F4F6] text-[#CC2E18]'
+                      : 'border-[#CC2E18]/15 bg-[#FFFFFF] text-[#111111] hover:border-[#CC2E18]/35'
                   }`}
                 >
                   <option value="all">
@@ -468,8 +468,8 @@ export const TripsPage: React.FC = () => {
                   onChange={(e) => setBudgetFilter(e.target.value as BudgetTier | 'all')}
                   className={`min-h-[40px] cursor-pointer rounded-xl border px-3 text-sm font-medium transition-colors ${
                     budgetFilter !== 'all'
-                      ? 'border-[#C82F1B] bg-[#FCE8E0] text-[#C82F1B]'
-                      : 'border-[#C82F1B]/15 bg-[#FFFDFB] text-[#231917] hover:border-[#C82F1B]/35'
+                      ? 'border-[#CC2E18] bg-[#F3F4F6] text-[#CC2E18]'
+                      : 'border-[#CC2E18]/15 bg-[#FFFFFF] text-[#111111] hover:border-[#CC2E18]/35'
                   }`}
                 >
                   <option value="all">
@@ -486,12 +486,12 @@ export const TripsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileSheetOpen(true)}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#C82F1B]/20 bg-[#FFFDFB] px-3.5 py-2 text-sm font-medium text-[#231917] lg:hidden"
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#CC2E18]/20 bg-[#FFFFFF] px-3.5 py-2 text-sm font-medium text-[#111111] lg:hidden"
             >
-              <SlidersHorizontal className="h-4 w-4 text-[#C82F1B]" aria-hidden="true" />
+              <SlidersHorizontal className="h-4 w-4 text-[#CC2E18]" aria-hidden="true" />
               <span>{dict.tripsPage.openFilterSheet}</span>
               {activeFilters.length > 0 && (
-                <span className="tabular-nums rounded bg-[#C82F1B] px-1.5 py-0.5 text-xs text-[#FFF8F0]">
+                <span className="tabular-nums rounded bg-[#CC2E18] px-1.5 py-0.5 text-xs text-[#FAFAFA]">
                   {activeFilters.length}
                 </span>
               )}
@@ -500,19 +500,19 @@ export const TripsPage: React.FC = () => {
 
           {/* Right: Result Count + Sort */}
           <div className="flex items-center gap-4">
-            <p className="tabular-nums text-sm font-semibold text-[#C82F1B]">
+            <p className="tabular-nums text-sm font-semibold text-[#CC2E18]">
               {filtered.length} {dict.tripsPage.resultsCount}
             </p>
 
             <div className="flex items-center gap-2">
-              <label htmlFor="trips-sort" className="hidden text-xs font-medium text-[#6B5A55] sm:inline">
+              <label htmlFor="trips-sort" className="hidden text-xs font-medium text-[#5A5F66] sm:inline">
                 {dict.tripsPage.sortLabel}
               </label>
               <select
                 id="trips-sort"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                className="min-h-[40px] cursor-pointer rounded-xl border border-[#C82F1B]/15 bg-[#FFFDFB] px-3 text-sm font-medium text-[#231917]"
+                className="min-h-[40px] cursor-pointer rounded-xl border border-[#CC2E18]/15 bg-[#FFFFFF] px-3 text-sm font-medium text-[#111111]"
               >
                 <option value="recommended">{dict.tripsPage.sortRecommended}</option>
                 <option value="price-low">{dict.tripsPage.sortPriceLow}</option>
@@ -530,7 +530,7 @@ export const TripsPage: React.FC = () => {
                 key={f.key}
                 type="button"
                 onClick={f.clear}
-                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#C82F1B]/25 bg-[#FCE8E0] px-3 py-1 text-xs font-semibold text-[#C82F1B] transition-colors hover:bg-[#F4CFC2]"
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#CC2E18]/25 bg-[#F3F4F6] px-3 py-1 text-xs font-semibold text-[#CC2E18] transition-colors hover:bg-[#E5E7EB]"
               >
                 <span>{f.label}</span>
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -539,7 +539,7 @@ export const TripsPage: React.FC = () => {
             <button
               type="button"
               onClick={clearAll}
-              className="min-h-[34px] px-2 text-xs font-medium text-[#6B5A55] underline hover:text-[#C82F1B]"
+              className="min-h-[34px] px-2 text-xs font-medium text-[#5A5F66] underline hover:text-[#CC2E18]"
             >
               {dict.common.resetFilters}
             </button>
@@ -548,22 +548,22 @@ export const TripsPage: React.FC = () => {
 
         {/* 3. RESULTS GRID / EMPTY STATE */}
         {filtered.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-[#C82F1B]/15 bg-[#FCE8E0]/65 p-8 text-center sm:p-12">
-            <p className="mx-auto max-w-lg text-base leading-relaxed text-[#231917]">
+          <div className="mt-10 rounded-2xl border border-[#CC2E18]/15 bg-[#F3F4F6]/65 p-8 text-center sm:p-12">
+            <p className="mx-auto max-w-lg text-base leading-relaxed text-[#111111]">
               {dict.tripsPage.emptyMessage}
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={clearAll}
-                className="min-h-[44px] rounded-xl border border-[#C82F1B] px-5 py-2.5 text-sm font-medium text-[#C82F1B]"
+                className="min-h-[44px] rounded-xl border border-[#CC2E18] px-5 py-2.5 text-sm font-medium text-[#CC2E18]"
               >
                 {dict.common.resetFilters}
               </button>
               <button
                 type="button"
                 onClick={() => navigate('rancang-trip')}
-                className="btn-shine min-h-[44px] rounded-xl bg-[#C82F1B] px-5 py-2.5 text-sm font-medium text-[#FFF8F0] hover:bg-[#7C180D]"
+                className="btn-shine min-h-[44px] rounded-xl bg-[#CC2E18] px-5 py-2.5 text-sm font-medium text-[#FAFAFA] hover:bg-[#1B1E24]"
               >
                 {dict.tripsPage.emptyCta}
               </button>
@@ -587,7 +587,7 @@ export const TripsPage: React.FC = () => {
 
             {/* Editorial Tailor-Made Interlude when catalog spans > 6 cards */}
             {restChunk.length > 0 && (
-              <div className="my-10 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#C82F1B]/16 bg-[#FCE8E0]/80 p-6 sm:flex-row sm:items-center sm:p-8">
+              <div className="my-10 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#CC2E18]/16 bg-[#F3F4F6]/80 p-6 sm:flex-row sm:items-center sm:p-8">
                 <div className="flex items-center gap-5">
                   <PassportStampSVG
                     topText="CUSTOM FIT"
@@ -600,12 +600,12 @@ export const TripsPage: React.FC = () => {
                     <EyebrowLabel>
                       {lang === 'id' ? 'Atau susun dari nol' : 'Tailor-Made Option'}
                     </EyebrowLabel>
-                    <h2 className="mt-1 font-editorial text-xl font-semibold text-[#231917] sm:text-2xl">
+                    <h2 className="mt-1 font-editorial text-xl font-semibold text-[#111111] sm:text-2xl">
                       {lang === 'id'
                         ? 'Ingin gabung dua rute atau ubah jumlah harinya?'
                         : 'Want to combine two routes or adjust the pace?'}
                     </h2>
-                    <p className="mt-1.5 max-w-xl text-sm text-[#6B5A55]">
+                    <p className="mt-1.5 max-w-xl text-sm text-[#5A5F66]">
                       {lang === 'id'
                         ? 'Setiap paket di atas bisa dipakai sebagai patokan awal. Kasih tahu jumlah hari dan orang yang ikut, kami hitungkan ulang.'
                         : 'Treat any itinerary here as a starting sketch. Share your dates and group size and we will rebuild it around you.'}
@@ -619,10 +619,10 @@ export const TripsPage: React.FC = () => {
                     e.preventDefault();
                     navigate('rancang-trip');
                   }}
-                  className="inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-xl bg-[#C82F1B] px-5 py-2.5 text-sm font-medium text-[#FFF8F0] shadow-sm hover:bg-[#7C180D]"
+                  className="inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-xl bg-[#CC2E18] px-5 py-2.5 text-sm font-medium text-[#FAFAFA] shadow-sm hover:bg-[#1B1E24]"
                 >
                   <span>{dict.common.planMyTrip}</span>
-                  <ArrowRight className="h-4 w-4 text-[#E5B466]" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 text-[#FF8A75]" aria-hidden="true" />
                 </MagneticButton>
               </div>
             )}
@@ -652,18 +652,18 @@ export const TripsPage: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-label={dict.tripsPage.openFilterSheet}
-          className="fixed inset-0 z-50 flex flex-col justify-end bg-[#2B0B08]/60 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-50 flex flex-col justify-end bg-[#121316]/60 backdrop-blur-sm lg:hidden"
         >
-          <div className="max-h-[85vh] overflow-y-auto rounded-t-2xl bg-[#FFF8F0] p-5 shadow-2xl">
-            <div className="mb-5 flex items-center justify-between border-b border-[#C82F1B]/15 pb-3">
-              <h2 className="text-lg font-semibold text-[#231917]">
+          <div className="max-h-[85vh] overflow-y-auto rounded-t-2xl bg-[#FAFAFA] p-5 shadow-2xl">
+            <div className="mb-5 flex items-center justify-between border-b border-[#CC2E18]/15 pb-3">
+              <h2 className="text-lg font-semibold text-[#111111]">
                 {dict.tripsPage.openFilterSheet}
               </h2>
               <button
                 type="button"
                 aria-label="Close"
                 onClick={() => setMobileSheetOpen(false)}
-                className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#C82F1B]/20 text-[#231917]"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#CC2E18]/20 text-[#111111]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -671,7 +671,7 @@ export const TripsPage: React.FC = () => {
 
             <div className="space-y-5">
               <div>
-                <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C82F1B]">
+                <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#CC2E18]">
                   {dict.tripsPage.filterDestination}
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -696,7 +696,7 @@ export const TripsPage: React.FC = () => {
               </div>
 
               <div>
-                <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C82F1B]">
+                <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#CC2E18]">
                   {dict.tripsPage.filterDuration}
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -719,7 +719,7 @@ export const TripsPage: React.FC = () => {
               </div>
 
               <div>
-                <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C82F1B]">
+                <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#CC2E18]">
                   {dict.tripsPage.filterBudget}
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -742,18 +742,18 @@ export const TripsPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-6 flex gap-3 border-t border-[#C82F1B]/15 pt-4">
+            <div className="mt-6 flex gap-3 border-t border-[#CC2E18]/15 pt-4">
               <button
                 type="button"
                 onClick={clearAll}
-                className="min-h-[48px] flex-1 rounded-xl border border-[#C82F1B]/20 px-4 text-sm font-medium text-[#231917]"
+                className="min-h-[48px] flex-1 rounded-xl border border-[#CC2E18]/20 px-4 text-sm font-medium text-[#111111]"
               >
                 {dict.common.resetFilters}
               </button>
               <button
                 type="button"
                 onClick={() => setMobileSheetOpen(false)}
-                className="min-h-[48px] flex-1 rounded-xl bg-[#C82F1B] px-4 text-sm font-medium text-[#FFF8F0]"
+                className="min-h-[48px] flex-1 rounded-xl bg-[#CC2E18] px-4 text-sm font-medium text-[#FAFAFA]"
               >
                 {dict.tripsPage.applyFilters} ({filtered.length})
               </button>

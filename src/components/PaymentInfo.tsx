@@ -8,8 +8,8 @@ export const CardNetworkBadges: React.FC<{ dark?: boolean }> = ({ dark = false }
   const { lang } = useApp();
 
   const badgeStyle = dark
-    ? 'border-[#FFF8F0]/20 bg-[#7C180D]/65 text-[#FFF8F0]'
-    : 'border-[#C82F1B]/18 bg-[#FFFDFB] text-[#231917]';
+    ? 'border-[#FAFAFA]/20 bg-[#1B1E24]/65 text-[#FAFAFA]'
+    : 'border-[#CC2E18]/18 bg-[#FFFFFF] text-[#111111]';
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -23,7 +23,7 @@ export const CardNetworkBadges: React.FC<{ dark?: boolean }> = ({ dark = false }
               <text
                 x="0"
                 y="12"
-                fill={dark ? '#FFF8F0' : '#1A1F71'}
+                fill={dark ? '#FAFAFA' : '#1A1F71'}
                 fontSize="12"
                 fontWeight="800"
                 fontStyle="italic"
@@ -58,7 +58,7 @@ export const CardNetworkBadges: React.FC<{ dark?: boolean }> = ({ dark = false }
           {!card.confirmed && card.note && (
             <span
               className={`text-[10px] font-normal ${
-                dark ? 'text-[#E5B466]' : 'text-[#6B5A55]'
+                dark ? 'text-[#FF8A75]' : 'text-[#5A5F66]'
               }`}
             >
               {card.note[lang]}
@@ -80,20 +80,20 @@ export const PaymentMethodsStrip: React.FC<{ variant?: 'dark' | 'light' }> = ({
     <div
       className={
         dark
-          ? 'mt-10 rounded-2xl border border-[#E5B466]/20 bg-[#7C180D]/35 p-5'
-          : 'rounded-2xl border border-[#C82F1B]/14 bg-[#FFFDFB] p-6 shadow-sm'
+          ? 'mt-10 rounded-2xl border border-[#FF8A75]/20 bg-[#1B1E24]/35 p-5'
+          : 'rounded-2xl border border-[#CC2E18]/14 bg-[#FFFFFF] p-6 shadow-sm'
       }
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <div className="flex items-center gap-2">
             <CreditCard
-              className={`h-4 w-4 ${dark ? 'text-[#E5B466]' : 'text-[#C82F1B]'}`}
+              className={`h-4 w-4 ${dark ? 'text-[#FF8A75]' : 'text-[#CC2E18]'}`}
               aria-hidden="true"
             />
             <span
               className={`text-xs font-semibold uppercase tracking-[0.18em] ${
-                dark ? 'text-[#E5B466]' : 'text-[#C82F1B]'
+                dark ? 'text-[#FF8A75]' : 'text-[#CC2E18]'
               }`}
             >
               {dict.payment.stripTitle}
@@ -101,7 +101,7 @@ export const PaymentMethodsStrip: React.FC<{ variant?: 'dark' | 'light' }> = ({
           </div>
           <p
             className={`mt-1.5 text-xs leading-relaxed ${
-              dark ? 'text-[#FCE8E0]/80' : 'text-[#6B5A55]'
+              dark ? 'text-[#F3F4F6]/80' : 'text-[#5A5F66]'
             }`}
           >
             {SITE_CONFIG.payment.bankTransfers[lang]} · {SITE_CONFIG.payment.surchargeNote[lang]}
@@ -114,8 +114,8 @@ export const PaymentMethodsStrip: React.FC<{ variant?: 'dark' | 'light' }> = ({
       <p
         className={`mt-3 border-t pt-3 text-[11px] leading-relaxed ${
           dark
-            ? 'border-[#FFF8F0]/10 text-[#FCE8E0]/65'
-            : 'border-[#C82F1B]/10 text-[#6B5A55]'
+            ? 'border-[#FAFAFA]/10 text-[#F3F4F6]/65'
+            : 'border-[#CC2E18]/10 text-[#5A5F66]'
         }`}
       >
         {dict.payment.websiteNote}
@@ -132,14 +132,14 @@ export const HowYouPayCard: React.FC<{
   const { lang, dict, navigate, toUrl } = useApp();
 
   return (
-    <section className="mt-10 rounded-2xl border border-[#C82F1B]/16 bg-[#FFFDFB] p-6 shadow-sm sm:p-8">
-      <div className="flex flex-col justify-between gap-4 border-b border-[#C82F1B]/12 pb-5 sm:flex-row sm:items-end">
+    <section className="mt-10 rounded-2xl border border-[#CC2E18]/16 bg-[#FFFFFF] p-6 shadow-sm sm:p-8">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#CC2E18]/12 pb-5 sm:flex-row sm:items-end">
         <div>
           <EyebrowLabel>{dict.payment.stripTitle}</EyebrowLabel>
-          <h2 className="mt-1.5 text-2xl font-semibold text-[#231917]">
+          <h2 className="mt-1.5 text-2xl font-semibold text-[#111111]">
             {dict.payment.howYouPayTitle}
           </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#6B5A55]">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#5A5F66]">
             {dict.payment.howYouPayIntro}
           </p>
         </div>
@@ -150,7 +150,7 @@ export const HowYouPayCard: React.FC<{
             e.preventDefault();
             navigate('cara-kerja');
           }}
-          className="editorial-link shrink-0 text-xs font-semibold text-[#C82F1B]"
+          className="editorial-link shrink-0 text-xs font-semibold text-[#CC2E18]"
         >
           {lang === 'id' ? 'Lihat alur pembayaran & kalkulator' : 'View full payment flow & calculator'}
         </a>
@@ -159,24 +159,24 @@ export const HowYouPayCard: React.FC<{
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-7">
           <div>
-            <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#C82F1B]">
+            <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#CC2E18]">
               {dict.payment.acceptedCardsLabel}
             </span>
             <CardNetworkBadges />
           </div>
 
-          <div className="space-y-2.5 text-sm leading-relaxed text-[#6B5A55]">
+          <div className="space-y-2.5 text-sm leading-relaxed text-[#5A5F66]">
             <p className="flex items-start gap-2.5">
-              <Landmark className="mt-0.5 h-4 w-4 shrink-0 text-[#C82F1B]" aria-hidden="true" />
+              <Landmark className="mt-0.5 h-4 w-4 shrink-0 text-[#CC2E18]" aria-hidden="true" />
               <span>
-                <strong className="font-semibold text-[#231917]">
+                <strong className="font-semibold text-[#111111]">
                   {dict.payment.otherMethodsLabel}:
                 </strong>{' '}
                 {SITE_CONFIG.payment.bankTransfers[lang]}
               </span>
             </p>
             <p className="flex items-start gap-2.5">
-              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#C82F1B]" aria-hidden="true" />
+              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#CC2E18]" aria-hidden="true" />
               <span>
                 {lang === 'id'
                   ? `Transaksi kartu dilakukan lewat link pembayaran aman dari ${SITE_CONFIG.payment.providerPlaceholder.id} setelah Anda menyetujui proposal.`
@@ -190,8 +190,8 @@ export const HowYouPayCard: React.FC<{
           </div>
         </div>
 
-        <div className="space-y-3 rounded-xl bg-[#FCE8E0]/75 p-5 text-xs leading-relaxed text-[#231917] lg:col-span-5">
-          <p className="font-semibold text-[#C82F1B]">
+        <div className="space-y-3 rounded-xl bg-[#F3F4F6]/75 p-5 text-xs leading-relaxed text-[#111111] lg:col-span-5">
+          <p className="font-semibold text-[#CC2E18]">
             {variant === 'openTrip'
               ? lang === 'id'
                 ? `Jadwal DP (${depositAmount || '[nominal]'}) & Pelunasan H-${paymentDeadlineDays}`
@@ -204,8 +204,8 @@ export const HowYouPayCard: React.FC<{
           <p>{SITE_CONFIG.payment.installmentsNote[lang]}</p>
           <p>{SITE_CONFIG.payment.currencyNote[lang]}</p>
           <p>{SITE_CONFIG.payment.refundPolicyNote[lang]}</p>
-          <p className="flex items-start gap-1.5 border-t border-[#C82F1B]/15 pt-2.5 text-[#6B5A55]">
-            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C82F1B]" aria-hidden="true" />
+          <p className="flex items-start gap-1.5 border-t border-[#CC2E18]/15 pt-2.5 text-[#5A5F66]">
+            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#CC2E18]" aria-hidden="true" />
             <span>{dict.payment.websiteNote}</span>
           </p>
         </div>

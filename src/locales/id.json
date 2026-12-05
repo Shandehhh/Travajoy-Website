@@ -6,8 +6,8 @@
   },
   "nav": {
     "destinations": "Destinasi",
-    "trips": "Paket Trip",
-    "openTrips": "Jadwal Open Trip",
+    "trips": "Pilihan Trip",
+    "openTrips": "Open Trip",
     "howWeWork": "Cara Kerja",
     "stories": "Cerita Tamu",
     "tripIdeas": "Ide Trip",
@@ -47,11 +47,11 @@
     "people": "orang"
   },
   "home": {
-    "heroKicker": "Konsultan perjalanan personal untuk FIT & grup kecil",
-    "heroTitle": "Kasih tahu kami berapa hari dan berapa budget Anda. Sisanya kami yang susun.",
-    "heroSubtitle": "Rute disiapkan satu per satu untuk Anda, pasangan, keluarga, atau rombongan kecil ke enam wilayah tujuan utama kami.",
+    "heroKicker": "Konsultan perjalanan pribadi · FIT & grup kecil",
+    "heroTitle": "Kasih tahu jatah cuti dan budget Anda. Biar kami yang rangkai rute paling nyaman.",
+    "heroSubtitle": "Dari perjalanan pribadi yang dirancang dari nol hingga open trip grup kecil maksimal 16 orang ke enam kawasan pilihan kami.",
     "heroCtaPrimary": "Rancang trip saya",
-    "heroCtaSecondary": "Lihat trip",
+    "heroCtaSecondary": "Lihat semua trip",
     "quickSearchTitle": "Cari titik awal yang pas",
     "quickSearchDestination": "Destinasi",
     "quickSearchAllDest": "Semua destinasi",
@@ -61,8 +61,8 @@
     "quickSearchAllBudget": "Semua rentang budget",
     "quickSearchTravelers": "Jumlah peserta",
     "quickSearchButton": "Cari paket",
-    "whyTitle": "Kenapa jalan bareng Travajoy",
-    "whySubtitle": "Kami memilih bekerja dalam skala kecil supaya setiap detail itinerary bisa diperiksa langsung oleh orang yang paham rutenya.",
+    "whyTitle": "Kenapa traveler yang teliti memilih Travajoy",
+    "whySubtitle": "Kami sengaja membatasi jumlah klien setiap bulan agar rute Anda dicek langsung oleh spesialis yang hafal jam kereta, akses lift hotel, hingga jam buka restoran lokal.",
     "whyPoints": [
       {
         "num": "01",
@@ -106,19 +106,19 @@
         "cta": "Lihat paket tematik"
       }
     ],
-    "destinationsTitle": "Enam wilayah yang kami tangani",
-    "destinationsSubtitle": "Kami sengaja fokus hanya ke enam kawasan ini supaya informasi hotel, kereta, restoran, dan musimnya selalu relevan.",
-    "thematicTitle": "Paket tematik pilihan",
-    "thematicSubtitle": "Untuk Anda yang ingin fokus pada satu minat khusus di perjalanan kali ini.",
-    "openTripSectionTitle": "Kami berangkat ke mana berikutnya",
-    "openTripSectionSubtitle": "Tiap bulan kami berangkat ke negara yang berbeda, bersama grup kecil (minimal [8], maksimal [16] orang) dan tour leader Travajoy. Pilih tanggalnya, siapkan paspor, sisanya kami urus.",
+    "destinationsTitle": "Enam kawasan yang benar-benar kami kuasai",
+    "destinationsSubtitle": "Daripada menjual seluruh dunia lewat brosur generik, kami mendalami enam kawasan ini dari jalur kereta tercepat hingga kawasan menginap yang tenang.",
+    "thematicTitle": "Perjalanan yang dibangun dari satu minat",
+    "thematicSubtitle": "Untuk Anda yang ingin fokus jelas di perjalanan kali ini: menyetir campervan, touring Harley-Davidson, kuliner lokal, atau Ningen Dock.",
+    "openTripSectionTitle": "Jalan bareng grup kecil, bukan rombongan bus besar",
+    "openTripSectionSubtitle": "Berangkat tiap bulan bersama maksimal [16] peserta (minimal [8] orang) dan tour leader Travajoy. Biaya per orang lebih hemat, tapi tetap nyaman masuk restoran lokal dan punya waktu bebas.",
     "openTripDiffNote": "Open trip = berangkat bareng grup kecil di tanggal tetap, biaya per orang lebih ringan. Tailor-made = khusus untuk Anda dan rombongan, tanggal bebas.",
     "openTripSeeAll": "Lihat jadwal lengkap 2027",
-    "popularStandardTitle": "Paket standar yang paling sering dipilih",
-    "popularStandardSubtitle": "Durasi 5 sampai 10 hari dengan alur perjalanan yang tidak terburu-buru.",
-    "howTitle": "Dari chat pertama sampai pintu keberangkatan",
-    "howSubtitle": "Setiap trip berjalan lewat 9 tahap yang jelas, mulai dari obrolan awal, presentasi proposal di Zoom, pelunasan H-30, sampai pendampingan selama perjalanan.",
-    "howCta": "Lihat alur lengkap 9 tahap & kalkulator jadwal bayar",
+    "popularStandardTitle": "Rute standar yang paling sering diminta",
+    "popularStandardSubtitle": "Durasi ideal 5 sampai 10 hari dengan porsi jalan yang manusiawi, tanpa pindah hotel tiap malam atau bangun terburu-buru.",
+    "howTitle": "Rencana jelas di depan mata sebelum bayar DP",
+    "howSubtitle": "Lewat 9 tahap yang transparan, kami merancang rute, mempresentasikannya langsung di Zoom, dan merevisinya sampai Anda mantap, lalu tetap siaga di WhatsApp selama perjalanan.",
+    "howCta": "Lihat 9 tahap lengkap & kalkulator pelunasan",
     "howSteps": [
       {
         "step": "01 - 02",
@@ -141,7 +141,7 @@
         "desc": "Kami gelar sesi cek dokumen, visa, dan detail penerbangan sebelum berangkat, lalu tetap siaga di WhatsApp sepanjang perjalanan."
       }
     ],
-    "testimonialsTitle": "Cerita tamu yang sudah berangkat",
+    "testimonialsTitle": "Bagaimana rasanya jalan bersama Travajoy",
     "testimonialsNote": "Masih berupa contoh tata letak dengan placeholder [Nama tamu] sampai testimoni asli yang sudah mendapat izin tertulis tayang dimasukkan.",
     "testimonialsCta": "Baca cerita tamu lain yang sudah berangkat bersama kami",
     "testimonials": [
@@ -161,14 +161,14 @@
         "trip": "Open Trip Korea Classic 8H7M"
       }
     ],
-    "closingTitle": "Sudah punya gambaran kasar mau ke mana?",
-    "closingBody": "Tidak perlu menunggu semua rencana rapi dulu. Kirim perkiraan tanggal dan berapa hari waktu cuti Anda, nanti kami bantu hitung opsinya.",
+    "closingTitle": "Tanggal cuti sudah ada, tinggal susun rutenya?",
+    "closingBody": "Tidak perlu menunggu semua rencana rapi dulu. Kirim perkiraan tanggal berangkat, jumlah peserta, dan kisaran budget Anda, lalu kami siapkan opsi rute untuk dibahas bersama di Zoom tanpa komitmen DP.",
     "closingCta": "Rancang trip saya",
     "closingSecondary": "Tanya lewat WhatsApp"
   },
   "tripsPage": {
-    "title": "Semua paket perjalanan",
-    "subtitle": "Gunakan filter di bawah untuk melihat rute standar atau tematik. Setiap paket tetap bisa disesuaikan lagi.",
+    "title": "Rute pilihan,",
+    "subtitle": "Saring menurut negara, durasi cuti, atau kisaran budget. Setiap rute di bawah bisa diubah kelas hotel, jumlah malam, hingga ritme hariannya bersama konsultan kami.",
     "filterDestination": "Destinasi",
     "filterType": "Jenis trip",
     "filterDuration": "Durasi",
@@ -215,8 +215,8 @@
     }
   },
   "openTrips": {
-    "title": "Jadwal Open Trip 2027",
-    "intro": "Tiap bulan kami berangkat ke negara yang berbeda, bersama grup kecil dan tour leader Travajoy. Pilih tanggalnya, siapkan paspor, sisanya kami urus.",
+    "title": "Open Trip Grup Kecil 2027",
+    "intro": "Kenyamanan ala private trip dengan biaya patungan yang jauh lebih ringan. Pilih jadwal 2027 yang pas dengan jatah cuti Anda, siapkan paspor, dan biarkan tour leader kami mengurus sisanya.",
     "scheduleNote": "Tanggal pasti dan harga final dikonfirmasi di halaman masing-masing trip. Jadwal dapat bergeser mengikuti ketersediaan maskapai dan kondisi musim.",
     "diffBannerTitle": "Apa bedanya dengan trip tailor-made?",
     "diffBannerBody": "Open trip = berangkat bareng grup kecil di tanggal tetap (min [8], maks [16] orang), biaya per orang lebih ringan. Tailor-made = khusus untuk Anda dan rombongan, tanggal dan rute bebas.",
@@ -407,8 +407,8 @@
     "turnIntoCustom": "Lanjut isi form tailor-made dengan ide ini"
   },
   "about": {
-    "title": "Tentang Travajoy",
-    "lead": "Kami merancang perjalanan luar negeri untuk traveler Indonesia yang tidak ingin ikut tur rombongan 40 orang, tapi juga tidak punya waktu mengurus puluhan reservasi sendirian.",
+    "title": "Satu konsultan, enam wilayah, nol drama di lapangan",
+    "lead": "Kami hadir untuk traveler Indonesia yang menolak tur bus 40 orang yang terburu-buru, namun tidak ingin menghabiskan akhir pekan berminggu-minggu mengurus puluhan reservasi sendirian.",
     "storyP1": "Berangkat dari kebiasaan menyusun rute keluarga dan teman dekat, Travajoy fokus hanya pada enam kawasan: New Zealand, Jepang, Korea Selatan, Eropa, Australia, dan Amerika Serikat. Kami memilih tidak menjual semua negara di dunia agar tim kami benar-benar mengenal stasiun transit, jalan pegunungan, dan musim di tiap lokasi.",
     "storyP2": "Setiap permintaan ditangani langsung oleh satu konsultan dari awal diskusi sampai Anda mendarat kembali di Indonesia.",
     "transparencyTitle": "Cara kami menyusun harga & aturan pembatalan",
@@ -600,8 +600,8 @@
   },
   "stories": {
     "eyebrow": "Catatan Tamu",
-    "title": "Cerita tamu yang sudah berangkat bersama Travajoy",
-    "subtitle": "Catatan lapangan, pesan WhatsApp, dan cerita video dari tamu setelah pulang. Seluruh kutipan baru ditayangkan setelah mendapat izin tertulis.",
+    "title": "Catatan tamu setelah pulang bersama Travajoy",
+    "subtitle": "Kesan jujur soal ritme harian, hotel yang ramah keluarga, hingga pelajaran di lapangan. Seluruh kutipan hanya ditayangkan setelah mendapat izin tertulis.",
     "filterAll": "Semua destinasi",
     "emptyTitle": "Belum ada cerita di kategori ini",
     "emptyMessage": "Cerita para tamu pertama kami sedang menyusul. Mau jadi salah satunya?",
@@ -632,8 +632,8 @@
   },
   "howWeWork": {
     "eyebrow": "Alur Tailor-Made",
-    "title": "Dari chat pertama sampai pintu keberangkatan",
-    "subtitle": "Dari obrolan awal, presentasi Zoom, hingga dukungan saat Anda di luar negeri. Anda selalu tahu tahap apa yang sedang berjalan dan siapa yang bertugas.",
+    "title": "Dari chat pertama hingga pintu keberangkatan, tanpa tebak-tebakan",
+    "subtitle": "Mulai dari obrolan 5 menit, sesi presentasi Zoom, revisi sebelum DP, hingga dukungan WhatsApp saat Anda di luar negeri. Anda selalu tahu tahap apa yang sedang berjalan.",
     "actorLabels": {
       "you": "Giliran Anda",
       "us": "Tim Kami",

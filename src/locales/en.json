@@ -6,12 +6,12 @@
   },
   "nav": {
     "destinations": "Destinations",
-    "trips": "Trips",
+    "trips": "Curated Trips",
     "openTrips": "Open Trips",
     "howWeWork": "How We Work",
-    "stories": "Stories",
+    "stories": "Guest Stories",
     "tripIdeas": "Trip Ideas",
-    "about": "About",
+    "about": "About Us",
     "planTrip": "Plan my trip",
     "contact": "Contact",
     "faq": "FAQ",
@@ -47,11 +47,11 @@
     "people": "guests"
   },
   "home": {
-    "heroKicker": "Personal travel planning for FIT & small groups",
-    "heroTitle": "Tell us how many days and how much you want to spend. We'll build the trip around that.",
-    "heroSubtitle": "Routes built one at a time for solo travelers, couples, families, and small groups across six regions we know well.",
+    "heroKicker": "Personal travel planners · FIT & small groups",
+    "heroTitle": "Tell us your leave dates and budget. We build the exact trip around your pace.",
+    "heroSubtitle": "Private itineraries from scratch and small-group departures capped at 16 guests across six curated regions.",
     "heroCtaPrimary": "Plan my trip",
-    "heroCtaSecondary": "Browse trips",
+    "heroCtaSecondary": "Explore all 55 trips",
     "quickSearchTitle": "Start with a rough shape",
     "quickSearchDestination": "Destination",
     "quickSearchAllDest": "All destinations",
@@ -61,8 +61,8 @@
     "quickSearchAllBudget": "Any budget range",
     "quickSearchTravelers": "Travelers",
     "quickSearchButton": "Find trips",
-    "whyTitle": "Why travel with Travajoy",
-    "whySubtitle": "We keep our operations small so every itinerary is checked by someone who actually knows the train lines and driving times.",
+    "whyTitle": "Why detail-minded travelers plan with Travajoy",
+    "whySubtitle": "We intentionally limit monthly bookings so one specialist verifies every train connection, hotel elevator access, and neighborhood walk before you pack.",
     "whyPoints": [
       {
         "num": "01",
@@ -106,19 +106,19 @@
         "cta": "See thematic trips"
       }
     ],
-    "destinationsTitle": "Six regions we focus on",
-    "destinationsSubtitle": "We stick to these six places so our hotel picks, rail passes, and seasonal advice stay accurate.",
-    "thematicTitle": "Featured thematic trips",
-    "thematicSubtitle": "For travelers who want one strong focus at the center of the itinerary.",
-    "openTripSectionTitle": "Where we're going next",
-    "openTripSectionSubtitle": "Every month we leave for a different country with a small group (min [8], max [16] people) and a Travajoy tour leader. Pick a date, bring your passport, we handle the rest.",
+    "destinationsTitle": "Six regions we know inside out",
+    "destinationsSubtitle": "Instead of selling fifty countries from generic templates, we focus strictly on six regions, down to the smartest rail passes, quiet neighborhoods, and seasonal shifts.",
+    "thematicTitle": "Journeys built around one obsession",
+    "thematicSubtitle": "Self-drive South Island campervans, Harley-Davidson highways, neighborhood food walks, or coordinated Ningen Dock screenings in Tokyo.",
+    "openTripSectionTitle": "Small-group departures without the tour-bus crowd",
+    "openTripSectionSubtitle": "Monthly departures capped at [16] guests (minimum [8]) with a dedicated Travajoy tour leader. Share transport costs while dining at real neighborhood spots and keeping free evenings.",
     "openTripDiffNote": "Open trip = shared departure on a fixed date, lower price per person. Tailor-made = just you and your people, your dates.",
     "openTripSeeAll": "See full 2027 schedule",
-    "popularStandardTitle": "Popular standard itineraries",
-    "popularStandardSubtitle": "Five to ten days with enough breathing room between stops.",
-    "howTitle": "From first message to boarding gate",
-    "howSubtitle": "Every trip follows 9 clear steps from your first message, live Zoom walkthrough, and H-30 payment to live WhatsApp support while you travel.",
-    "howCta": "See the full 9-step flow & payment date calculator",
+    "popularStandardTitle": "Most-requested starting routes",
+    "popularStandardSubtitle": "Balanced 5 to 10 day routes built around real energy levels, so you linger in each city instead of living out of a suitcase.",
+    "howTitle": "Review every hotel and train line on Zoom before any deposit",
+    "howSubtitle": "Across 9 transparent steps, we map your route, walk through it live on Zoom, refine until it fits your budget, and stay reachable on WhatsApp while you're abroad.",
+    "howCta": "See all 9 steps & payment date calculator",
     "howSteps": [
       {
         "step": "01 - 02",
@@ -141,7 +141,7 @@
         "desc": "Before you fly we check visas, documents, and flight details together, then stay reachable on WhatsApp throughout your trip."
       }
     ],
-    "testimonialsTitle": "Stories from travelers who went with us",
+    "testimonialsTitle": "How guests actually experienced the route",
     "testimonialsNote": "Currently displaying clearly marked placeholder entries until verified guest stories with written consent are added.",
     "testimonialsCta": "Read how other guests traveled with us",
     "testimonials": [
@@ -161,14 +161,14 @@
         "trip": "Open Trip Korea Classic 8D7N"
       }
     ],
-    "closingTitle": "Have a rough idea where you'd like to go?",
-    "closingBody": "You don't need every detail figured out yet. Send your leave dates and a ballpark budget, and we'll map out options.",
+    "closingTitle": "Got your leave dates, just missing the right route?",
+    "closingBody": "You don't need every city mapped out yet. Send your travel window, group size, and ballpark budget, and we'll prepare custom options to walk through on Zoom before any deposit.",
     "closingCta": "Plan my trip",
     "closingSecondary": "Message us on WhatsApp"
   },
   "tripsPage": {
-    "title": "All trips",
-    "subtitle": "Filter by destination, trip style, duration, or budget range. Every itinerary can still be adjusted.",
+    "title": "Curated itineraries,",
+    "subtitle": "Filter by destination, leave length, or budget range. Every itinerary here is a proven starting point we can adjust in hotel tier, nights, or daily pace before you book.",
     "filterDestination": "Destination",
     "filterType": "Trip style",
     "filterDuration": "Duration",
@@ -215,8 +215,8 @@
     }
   },
   "openTrips": {
-    "title": "2027 Open Trip Schedule",
-    "intro": "Every month we leave for a different country with a small group and a Travajoy tour leader. Pick a date, bring your passport, we handle the rest.",
+    "title": "2027 Small-Group Open Trips",
+    "intro": "Private-trip pacing at shared-group rates. Pick a 2027 departure that fits your leave calendar, pack your passport, and leave every transfer and check-in to our tour leader.",
     "scheduleNote": "Exact dates and final pricing are confirmed on each trip's page. Schedule can shift with airline availability and seasonal weather.",
     "diffBannerTitle": "Open trip vs. tailor-made",
     "diffBannerBody": "Open trip = shared departure on a fixed date (min [8], max [16] guests), lower price per person. Tailor-made = just you and your people, your dates.",
@@ -407,8 +407,8 @@
     "turnIntoCustom": "Use this in the tailor-made form"
   },
   "about": {
-    "title": "About Travajoy",
-    "lead": "We plan overseas trips for Indonesian travelers who don't want a 40-person coach tour, and don't have spare weeks to coordinate dozens of bookings alone.",
+    "title": "Six regions we know deeply, one planner from day one",
+    "lead": "Built for Indonesian travelers who refuse crowded 40-seat coach tours, yet don't want to spend weeks juggling train passes, regional flights, and hotel maps alone.",
     "storyP1": "What started as planning trips for family and close friends grew into Travajoy. We intentionally cover only six regions: New Zealand, Japan, South Korea, Europe, Australia, and the United States. Focusing on six regions means our team actually knows the train transfers, mountain passes, and seasonal shifts.",
     "storyP2": "Every inquiry stays with one consultant from the first chat until you land back home.",
     "transparencyTitle": "How we price & handle cancellations",
@@ -600,8 +600,8 @@
   },
   "stories": {
     "eyebrow": "Traveler Stories",
-    "title": "Stories from travelers who went with us",
-    "subtitle": "Post-trip reflections, WhatsApp notes, and video stories. Only consented traveler stories appear here.",
+    "title": "Post-trip notes from guests who traveled with us",
+    "subtitle": "Honest notes on daily pacing, family-friendly hotels, and what worked on the road. Published strictly with each traveler's written consent.",
     "filterAll": "All destinations",
     "emptyTitle": "No stories yet for this selection",
     "emptyMessage": "Our first guests' stories are on their way. Want yours to be one of them?",
@@ -632,8 +632,8 @@
   },
   "howWeWork": {
     "eyebrow": "Tailor-Made Process",
-    "title": "From first message to boarding gate",
-    "subtitle": "From initial chat and live Zoom proposal reviews to standby support while you're abroad. You always know which step is next and who acts.",
+    "title": "From first chat to boarding gate, zero guesswork",
+    "subtitle": "From a 5-minute brief and live Zoom walkthrough to revisions before any deposit and standby WhatsApp support abroad, you always know what happens next.",
     "actorLabels": {
       "you": "You",
       "us": "Us",

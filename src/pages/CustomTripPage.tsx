@@ -252,16 +252,16 @@ export const CustomTripPage: React.FC = () => {
   if (submitted) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:py-16">
-        <div className="relative overflow-hidden rounded-2xl border border-[#C82F1B]/20 bg-[#FFFDFB] p-6 shadow-md sm:p-10">
+        <div className="relative overflow-hidden rounded-2xl border border-[#CC2E18]/20 bg-[#FFFFFF] p-6 shadow-md sm:p-10">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
             <div>
               <div className="flex items-center gap-3 text-[#2E7D5B]">
                 <CheckCircle2 className="h-7 w-7 shrink-0" />
-                <h1 className="text-2xl font-semibold text-[#231917] sm:text-3xl">
+                <h1 className="text-2xl font-semibold text-[#111111] sm:text-3xl">
                   {dict.customForm.successTitle}
                 </h1>
               </div>
-              <p className="mt-3 max-w-lg text-base leading-relaxed text-[#6B5A55]">
+              <p className="mt-3 max-w-lg text-base leading-relaxed text-[#5A5F66]">
                 {dict.customForm.successMessage}
               </p>
             </div>
@@ -276,44 +276,44 @@ export const CustomTripPage: React.FC = () => {
             />
           </div>
 
-          <dl className="mt-6 divide-y divide-[#C82F1B]/12 rounded-xl bg-[#FCE8E0]/70 px-5 py-2 text-sm">
+          <dl className="mt-6 divide-y divide-[#CC2E18]/12 rounded-xl bg-[#F3F4F6]/70 px-5 py-2 text-sm">
             <div className="flex justify-between gap-4 py-3">
-              <dt className="text-[#6B5A55]">{dict.customForm.nameLabel}</dt>
-              <dd className="text-right font-semibold text-[#231917]">{draft.name}</dd>
+              <dt className="text-[#5A5F66]">{dict.customForm.nameLabel}</dt>
+              <dd className="text-right font-semibold text-[#111111]">{draft.name}</dd>
             </div>
             <div className="flex justify-between gap-4 py-3">
-              <dt className="text-[#6B5A55]">{dict.tripsPage.filterDestination}</dt>
-              <dd className="text-right font-medium text-[#231917]">{destNames.join(', ')}</dd>
+              <dt className="text-[#5A5F66]">{dict.tripsPage.filterDestination}</dt>
+              <dd className="text-right font-medium text-[#111111]">{destNames.join(', ')}</dd>
             </div>
             <div className="flex justify-between gap-4 py-3">
-              <dt className="text-[#6B5A55]">{dict.customForm.monthLabel}</dt>
-              <dd className="tabular-nums text-right text-[#231917]">
+              <dt className="text-[#5A5F66]">{dict.customForm.monthLabel}</dt>
+              <dd className="tabular-nums text-right text-[#111111]">
                 {draft.monthOrDate} ({draft.days} {dict.common.days})
               </dd>
             </div>
             <div className="flex justify-between gap-4 py-3">
-              <dt className="text-[#6B5A55]">{dict.customForm.budgetLabel}</dt>
-              <dd className="tabular-nums text-right font-semibold text-[#C82F1B]">{draft.budget}</dd>
+              <dt className="text-[#5A5F66]">{dict.customForm.budgetLabel}</dt>
+              <dd className="tabular-nums text-right font-semibold text-[#CC2E18]">{draft.budget}</dd>
             </div>
           </dl>
 
           <div className="mt-8">
-            <h2 className="text-xl font-semibold text-[#231917]">
+            <h2 className="text-xl font-semibold text-[#111111]">
               {dict.openTrips.join.nextStepsTitle}
             </h2>
             <ol className="mt-4 space-y-3">
               {dict.customForm.nextSteps.map((st, idx) => (
                 <li
                   key={idx}
-                  className="rounded-xl border border-[#C82F1B]/12 bg-[#FFF8F0] p-4"
+                  className="rounded-xl border border-[#CC2E18]/12 bg-[#FAFAFA] p-4"
                 >
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#C82F1B]">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#CC2E18]">
                     {st.time}
                   </span>
-                  <h3 className="mt-0.5 font-sans text-sm font-semibold text-[#231917]">
+                  <h3 className="mt-0.5 font-sans text-sm font-semibold text-[#111111]">
                     {st.title}
                   </h3>
-                  <p className="mt-1 text-sm text-[#6B5A55]">{st.desc}</p>
+                  <p className="mt-1 text-sm text-[#5A5F66]">{st.desc}</p>
                 </li>
               ))}
             </ol>
@@ -324,14 +324,14 @@ export const CustomTripPage: React.FC = () => {
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#C82F1B] px-6 py-3 text-base font-medium text-[#FFF8F0] shadow-sm hover:bg-[#7C180D]"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#CC2E18] px-6 py-3 text-base font-medium text-[#FAFAFA] shadow-sm hover:bg-[#1B1E24]"
             >
               {dict.customForm.waCta}
             </MagneticButton>
             <button
               type="button"
               onClick={() => navigate('paket')}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#C82F1B] px-5 py-3 text-sm font-medium text-[#C82F1B]"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#CC2E18] px-5 py-3 text-sm font-medium text-[#CC2E18]"
             >
               {dict.common.viewAllTrips}
             </button>
@@ -349,16 +349,16 @@ export const CustomTripPage: React.FC = () => {
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:py-16">
       <EyebrowLabel>Tailor-Made Brief</EyebrowLabel>
       <h1
-        className="mt-2 font-semibold text-[#231917]"
+        className="mt-2 font-semibold text-[#111111]"
         style={{ fontSize: 'clamp(2.1rem, 3.6vw, 3rem)' }}
       >
         {dict.customForm.title}
       </h1>
-      <p className="mt-2.5 text-base text-[#6B5A55]">{dict.customForm.subtitle}</p>
+      <p className="mt-2.5 text-base text-[#5A5F66]">{dict.customForm.subtitle}</p>
 
       {/* Dotted Flight Route Progress Bar with Moving Airplane */}
       <div className="mt-8">
-        <div className="flex items-center justify-between text-xs font-semibold text-[#C82F1B]">
+        <div className="flex items-center justify-between text-xs font-semibold text-[#CC2E18]">
           <span className="tabular-nums">
             {step <= 5
               ? dict.customForm.stepOf
@@ -373,7 +373,7 @@ export const CustomTripPage: React.FC = () => {
           {/* Dotted track */}
           <div
             aria-hidden="true"
-            className="absolute left-3 right-3 top-1/2 -translate-y-1/2 border-t-2 border-dashed border-[#C82F1B]/25"
+            className="absolute left-3 right-3 top-1/2 -translate-y-1/2 border-t-2 border-dashed border-[#CC2E18]/25"
           />
           {/* Solid fill */}
           <div aria-hidden="true" className="absolute left-3 right-3 top-1/2 h-[2px] -translate-y-1/2 overflow-hidden">
@@ -382,7 +382,7 @@ export const CustomTripPage: React.FC = () => {
               initial={false}
               animate={{ scaleX: planeProgressPct / 100 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full w-full bg-[#C82F1B]"
+              className="h-full w-full bg-[#CC2E18]"
             />
           </div>
 
@@ -395,14 +395,14 @@ export const CustomTripPage: React.FC = () => {
                 <div
                   className={`flex h-7 w-7 items-center justify-center rounded-full border-2 text-xs font-semibold transition-colors ${
                     current
-                      ? 'border-[#E5B466] bg-[#C82F1B] text-[#FFF8F0] shadow-md'
+                      ? 'border-[#FF8A75] bg-[#CC2E18] text-[#FAFAFA] shadow-md'
                       : passed
-                      ? 'border-[#C82F1B] bg-[#C82F1B] text-[#FFF8F0]'
-                      : 'border-[#C82F1B]/30 bg-[#FFF8F0] text-[#6B5A55]'
+                      ? 'border-[#CC2E18] bg-[#CC2E18] text-[#FAFAFA]'
+                      : 'border-[#CC2E18]/30 bg-[#FAFAFA] text-[#5A5F66]'
                   }`}
                 >
                   {current ? (
-                    <Plane className="h-3.5 w-3.5 text-[#E5B466]" aria-hidden="true" />
+                    <Plane className="h-3.5 w-3.5 text-[#FF8A75]" aria-hidden="true" />
                   ) : passed ? (
                     <Check className="h-3 w-3" aria-hidden="true" />
                   ) : (
@@ -416,7 +416,7 @@ export const CustomTripPage: React.FC = () => {
       </div>
 
       {/* Direction-Aware Animated Step Container */}
-      <div className="mt-8 overflow-hidden rounded-2xl border border-[#C82F1B]/15 bg-[#FFFDFB] p-6 shadow-sm sm:p-8">
+      <div className="mt-8 overflow-hidden rounded-2xl border border-[#CC2E18]/15 bg-[#FFFFFF] p-6 shadow-sm sm:p-8">
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
             key={step}
@@ -429,10 +429,10 @@ export const CustomTripPage: React.FC = () => {
             {/* STEP 1: Destinations */}
             {step === 1 && (
               <div>
-                <h2 className="text-2xl font-semibold text-[#231917]">
+                <h2 className="text-2xl font-semibold text-[#111111]">
                   {dict.customForm.step1Title}
                 </h2>
-                <p className="mt-1 text-sm text-[#6B5A55]">{dict.customForm.step1Hint}</p>
+                <p className="mt-1 text-sm text-[#5A5F66]">{dict.customForm.step1Hint}</p>
 
                 <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {DESTINATIONS.map((d) => {
@@ -447,21 +447,21 @@ export const CustomTripPage: React.FC = () => {
                         onClick={() => toggleDestination(d.id)}
                         className={`flex min-h-[78px] items-center justify-between gap-3 rounded-2xl border p-4 text-left transition-colors ${
                           selected
-                            ? 'border-[#C82F1B] bg-[#FCE8E0] text-[#C82F1B]'
-                            : 'border-[#C82F1B]/15 bg-[#FFF8F0] text-[#231917] hover:bg-[#FCE8E0]/50'
+                            ? 'border-[#CC2E18] bg-[#F3F4F6] text-[#CC2E18]'
+                            : 'border-[#CC2E18]/15 bg-[#FAFAFA] text-[#111111] hover:bg-[#F3F4F6]/50'
                         }`}
                       >
                         <div>
                           <span className="block text-base font-semibold">{d.name[lang]}</span>
-                          <span className="mt-0.5 block text-xs text-[#6B5A55]">
+                          <span className="mt-0.5 block text-xs text-[#5A5F66]">
                             {d.tagline[lang]}
                           </span>
                         </div>
                         <span
                           className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
                             selected
-                              ? 'border-[#C82F1B] bg-[#C82F1B] text-[#FFF8F0]'
-                              : 'border-[#C82F1B]/25 bg-white'
+                              ? 'border-[#CC2E18] bg-[#CC2E18] text-[#FAFAFA]'
+                              : 'border-[#CC2E18]/25 bg-white'
                           }`}
                         >
                           {selected && <Check className="h-3.5 w-3.5" />}
@@ -476,12 +476,12 @@ export const CustomTripPage: React.FC = () => {
             {/* STEP 2: When & Duration */}
             {step === 2 && (
               <div>
-                <h2 className="text-2xl font-semibold text-[#231917]">
+                <h2 className="text-2xl font-semibold text-[#111111]">
                   {dict.customForm.step2Title}
                 </h2>
 
                 <div className="mt-6">
-                  <span className="mb-2.5 block text-sm font-medium text-[#231917]">
+                  <span className="mb-2.5 block text-sm font-medium text-[#111111]">
                     {dict.customForm.monthLabel} *
                   </span>
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -499,8 +499,8 @@ export const CustomTripPage: React.FC = () => {
                           }}
                           className={`min-h-[48px] rounded-xl border px-4 py-2.5 text-left text-sm font-medium ${
                             active
-                              ? 'border-[#C82F1B] bg-[#FCE8E0] text-[#C82F1B]'
-                              : 'border-[#C82F1B]/15 bg-[#FFF8F0] text-[#231917]'
+                              ? 'border-[#CC2E18] bg-[#F3F4F6] text-[#CC2E18]'
+                              : 'border-[#CC2E18]/15 bg-[#FAFAFA] text-[#111111]'
                           }`}
                         >
                           {chip}
@@ -511,7 +511,7 @@ export const CustomTripPage: React.FC = () => {
 
                   <label
                     htmlFor="custom-month-input"
-                    className="mt-4 block text-xs font-medium text-[#6B5A55]"
+                    className="mt-4 block text-xs font-medium text-[#5A5F66]"
                   >
                     {lang === 'id'
                       ? 'Atau tulis tanggal spesifik (misal: 10 - 18 Oktober 2027)'
@@ -525,16 +525,16 @@ export const CustomTripPage: React.FC = () => {
                       setFieldError('');
                       setDraft((d) => ({ ...d, monthOrDate: e.target.value }));
                     }}
-                    className="mt-1.5 min-h-[48px] w-full rounded-xl border border-[#C82F1B]/15 bg-white px-4 text-sm"
+                    className="mt-1.5 min-h-[48px] w-full rounded-xl border border-[#CC2E18]/15 bg-white px-4 text-sm"
                   />
                 </div>
 
                 <div className="mt-8">
                   <div className="flex items-center justify-between">
-                    <label htmlFor="custom-days" className="text-sm font-medium text-[#231917]">
+                    <label htmlFor="custom-days" className="text-sm font-medium text-[#111111]">
                       {dict.customForm.durationLabel}
                     </label>
-                    <span className="tabular-nums text-lg font-semibold text-[#C82F1B]">
+                    <span className="tabular-nums text-lg font-semibold text-[#CC2E18]">
                       {draft.days} {dict.common.days}
                     </span>
                   </div>
@@ -545,9 +545,9 @@ export const CustomTripPage: React.FC = () => {
                     max={14}
                     value={draft.days}
                     onChange={(e) => setDraft((d) => ({ ...d, days: Number(e.target.value) }))}
-                    className="mt-3 h-2 w-full accent-[#C82F1B]"
+                    className="mt-3 h-2 w-full accent-[#CC2E18]"
                   />
-                  <div className="mt-1 flex justify-between text-xs text-[#6B5A55]">
+                  <div className="mt-1 flex justify-between text-xs text-[#5A5F66]">
                     <span>5 {dict.common.days}</span>
                     <span>10 {dict.common.days}</span>
                     <span>14 {dict.common.days}</span>
@@ -559,20 +559,20 @@ export const CustomTripPage: React.FC = () => {
             {/* STEP 3: Travelers & Budget */}
             {step === 3 && (
               <div>
-                <h2 className="text-2xl font-semibold text-[#231917]">
+                <h2 className="text-2xl font-semibold text-[#111111]">
                   {dict.customForm.step3Title}
                 </h2>
 
                 <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
-                    <span className="mb-2 block text-sm font-medium text-[#231917]">
+                    <span className="mb-2 block text-sm font-medium text-[#111111]">
                       {dict.customForm.adultsLabel}
                     </span>
-                    <div className="flex min-h-[48px] items-center justify-between rounded-xl border border-[#C82F1B]/15 bg-[#FFF8F0] px-3">
+                    <div className="flex min-h-[48px] items-center justify-between rounded-xl border border-[#CC2E18]/15 bg-[#FAFAFA] px-3">
                       <button
                         type="button"
                         onClick={() => setDraft((d) => ({ ...d, adults: Math.max(1, d.adults - 1) }))}
-                        className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-[#FCE8E0]"
+                        className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-[#F3F4F6]"
                       >
                         <Minus className="h-4 w-4" />
                       </button>
@@ -580,7 +580,7 @@ export const CustomTripPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setDraft((d) => ({ ...d, adults: Math.min(20, d.adults + 1) }))}
-                        className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-[#FCE8E0]"
+                        className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-[#F3F4F6]"
                       >
                         <Plus className="h-4 w-4" />
                       </button>
@@ -588,16 +588,16 @@ export const CustomTripPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <span className="mb-2 block text-sm font-medium text-[#231917]">
+                    <span className="mb-2 block text-sm font-medium text-[#111111]">
                       {dict.customForm.childrenLabel}
                     </span>
-                    <div className="flex min-h-[48px] items-center justify-between rounded-xl border border-[#C82F1B]/15 bg-[#FFF8F0] px-3">
+                    <div className="flex min-h-[48px] items-center justify-between rounded-xl border border-[#CC2E18]/15 bg-[#FAFAFA] px-3">
                       <button
                         type="button"
                         onClick={() =>
                           setDraft((d) => ({ ...d, children: Math.max(0, d.children - 1) }))
                         }
-                        className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-[#FCE8E0]"
+                        className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-[#F3F4F6]"
                       >
                         <Minus className="h-4 w-4" />
                       </button>
@@ -607,7 +607,7 @@ export const CustomTripPage: React.FC = () => {
                         onClick={() =>
                           setDraft((d) => ({ ...d, children: Math.min(10, d.children + 1) }))
                         }
-                        className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-[#FCE8E0]"
+                        className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-[#F3F4F6]"
                       >
                         <Plus className="h-4 w-4" />
                       </button>
@@ -619,7 +619,7 @@ export const CustomTripPage: React.FC = () => {
                   <div className="mt-4">
                     <label
                       htmlFor="custom-child-ages"
-                      className="mb-1.5 block text-sm font-medium text-[#231917]"
+                      className="mb-1.5 block text-sm font-medium text-[#111111]"
                     >
                       {dict.customForm.childAgesLabel}
                     </label>
@@ -628,13 +628,13 @@ export const CustomTripPage: React.FC = () => {
                       type="text"
                       value={draft.childAges}
                       onChange={(e) => setDraft((d) => ({ ...d, childAges: e.target.value }))}
-                      className="min-h-[46px] w-full rounded-xl border border-[#C82F1B]/15 bg-white px-4 text-sm"
+                      className="min-h-[46px] w-full rounded-xl border border-[#CC2E18]/15 bg-white px-4 text-sm"
                     />
                   </div>
                 )}
 
                 <div className="mt-7">
-                  <span className="mb-2.5 block text-sm font-medium text-[#231917]">
+                  <span className="mb-2.5 block text-sm font-medium text-[#111111]">
                     {dict.customForm.budgetLabel} *
                   </span>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -652,8 +652,8 @@ export const CustomTripPage: React.FC = () => {
                           }}
                           className={`tabular-nums min-h-[54px] rounded-xl border px-4 py-3 text-left text-sm font-medium ${
                             active
-                              ? 'border-[#C82F1B] bg-[#FCE8E0] text-[#C82F1B]'
-                              : 'border-[#C82F1B]/15 bg-[#FFF8F0] text-[#231917]'
+                              ? 'border-[#CC2E18] bg-[#F3F4F6] text-[#CC2E18]'
+                              : 'border-[#CC2E18]/15 bg-[#FAFAFA] text-[#111111]'
                           }`}
                         >
                           {b}
@@ -668,12 +668,12 @@ export const CustomTripPage: React.FC = () => {
             {/* STEP 4: Style, Hotels & Interests */}
             {step === 4 && (
               <div className="space-y-7">
-                <h2 className="text-2xl font-semibold text-[#231917]">
+                <h2 className="text-2xl font-semibold text-[#111111]">
                   {dict.customForm.step4Title}
                 </h2>
 
                 <div>
-                  <span className="mb-2.5 block text-sm font-medium text-[#231917]">
+                  <span className="mb-2.5 block text-sm font-medium text-[#111111]">
                     {dict.customForm.paceLabel}
                   </span>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -688,12 +688,12 @@ export const CustomTripPage: React.FC = () => {
                           onClick={() => setDraft((d) => ({ ...d, pace: p.id }))}
                           className={`rounded-xl border p-4 text-left ${
                             active
-                              ? 'border-[#C82F1B] bg-[#FCE8E0] text-[#C82F1B]'
-                              : 'border-[#C82F1B]/15 bg-[#FFF8F0] text-[#231917]'
+                              ? 'border-[#CC2E18] bg-[#F3F4F6] text-[#CC2E18]'
+                              : 'border-[#CC2E18]/15 bg-[#FAFAFA] text-[#111111]'
                           }`}
                         >
                           <span className="block text-sm font-semibold">{p.label}</span>
-                          <span className="mt-1 block text-xs leading-relaxed text-[#6B5A55]">
+                          <span className="mt-1 block text-xs leading-relaxed text-[#5A5F66]">
                             {p.desc}
                           </span>
                         </motion.button>
@@ -703,7 +703,7 @@ export const CustomTripPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <span className="mb-2.5 block text-sm font-medium text-[#231917]">
+                  <span className="mb-2.5 block text-sm font-medium text-[#111111]">
                     {dict.customForm.hotelLabel}
                   </span>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -718,12 +718,12 @@ export const CustomTripPage: React.FC = () => {
                           onClick={() => setDraft((d) => ({ ...d, hotelTier: h.id }))}
                           className={`rounded-xl border p-4 text-left ${
                             active
-                              ? 'border-[#C82F1B] bg-[#FCE8E0] text-[#C82F1B]'
-                              : 'border-[#C82F1B]/15 bg-[#FFF8F0] text-[#231917]'
+                              ? 'border-[#CC2E18] bg-[#F3F4F6] text-[#CC2E18]'
+                              : 'border-[#CC2E18]/15 bg-[#FAFAFA] text-[#111111]'
                           }`}
                         >
                           <span className="block text-sm font-semibold">{h.label}</span>
-                          <span className="mt-1 block text-xs leading-relaxed text-[#6B5A55]">
+                          <span className="mt-1 block text-xs leading-relaxed text-[#5A5F66]">
                             {h.desc}
                           </span>
                         </motion.button>
@@ -733,7 +733,7 @@ export const CustomTripPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <span className="mb-2.5 block text-sm font-medium text-[#231917]">
+                  <span className="mb-2.5 block text-sm font-medium text-[#111111]">
                     {dict.customForm.interestsLabel}
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -746,8 +746,8 @@ export const CustomTripPage: React.FC = () => {
                           onClick={() => toggleInterest(opt)}
                           className={`min-h-[40px] rounded-xl border px-3.5 py-1.5 text-sm font-medium ${
                             active
-                              ? 'border-[#C82F1B] bg-[#C82F1B] text-[#FFF8F0]'
-                              : 'border-[#C82F1B]/15 bg-[#FFF8F0] text-[#231917]'
+                              ? 'border-[#CC2E18] bg-[#CC2E18] text-[#FAFAFA]'
+                              : 'border-[#CC2E18]/15 bg-[#FAFAFA] text-[#111111]'
                           }`}
                         >
                           {opt}
@@ -762,13 +762,13 @@ export const CustomTripPage: React.FC = () => {
             {/* STEP 5: Contact & Notes */}
             {step === 5 && (
               <div className="space-y-5">
-                <h2 className="text-2xl font-semibold text-[#231917]">
+                <h2 className="text-2xl font-semibold text-[#111111]">
                   {dict.customForm.step5Title}
                 </h2>
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="c-name" className="mb-1.5 block text-sm font-medium text-[#231917]">
+                    <label htmlFor="c-name" className="mb-1.5 block text-sm font-medium text-[#111111]">
                       {dict.customForm.nameLabel} *
                     </label>
                     <input
@@ -780,12 +780,12 @@ export const CustomTripPage: React.FC = () => {
                         setFieldError('');
                         setDraft((d) => ({ ...d, name: e.target.value }));
                       }}
-                      className="min-h-[48px] w-full rounded-xl border border-[#C82F1B]/15 bg-white px-4 text-sm"
+                      className="min-h-[48px] w-full rounded-xl border border-[#CC2E18]/15 bg-white px-4 text-sm"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="c-wa" className="mb-1.5 block text-sm font-medium text-[#231917]">
+                    <label htmlFor="c-wa" className="mb-1.5 block text-sm font-medium text-[#111111]">
                       {dict.customForm.waLabel} *
                     </label>
                     <input
@@ -798,13 +798,13 @@ export const CustomTripPage: React.FC = () => {
                         setFieldError('');
                         setDraft((d) => ({ ...d, whatsapp: e.target.value }));
                       }}
-                      className="min-h-[48px] w-full rounded-xl border border-[#C82F1B]/15 bg-white px-4 text-sm"
+                      className="min-h-[48px] w-full rounded-xl border border-[#CC2E18]/15 bg-white px-4 text-sm"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="c-email" className="mb-1.5 block text-sm font-medium text-[#231917]">
+                  <label htmlFor="c-email" className="mb-1.5 block text-sm font-medium text-[#111111]">
                     {dict.customForm.emailLabel}
                   </label>
                   <input
@@ -812,12 +812,12 @@ export const CustomTripPage: React.FC = () => {
                     type="email"
                     value={draft.email}
                     onChange={(e) => setDraft((d) => ({ ...d, email: e.target.value }))}
-                    className="min-h-[48px] w-full rounded-xl border border-[#C82F1B]/15 bg-white px-4 text-sm"
+                    className="min-h-[48px] w-full rounded-xl border border-[#CC2E18]/15 bg-white px-4 text-sm"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="c-notes" className="mb-1.5 block text-sm font-medium text-[#231917]">
+                  <label htmlFor="c-notes" className="mb-1.5 block text-sm font-medium text-[#111111]">
                     {dict.customForm.notesLabel}
                   </label>
                   <textarea
@@ -825,7 +825,7 @@ export const CustomTripPage: React.FC = () => {
                     rows={3}
                     value={draft.notes}
                     onChange={(e) => setDraft((d) => ({ ...d, notes: e.target.value }))}
-                    className="w-full rounded-xl border border-[#C82F1B]/15 bg-white p-3.5 text-sm"
+                    className="w-full rounded-xl border border-[#CC2E18]/15 bg-white p-3.5 text-sm"
                   />
                 </div>
               </div>
@@ -834,20 +834,20 @@ export const CustomTripPage: React.FC = () => {
             {/* STEP 6: Review Screen */}
             {step === 6 && (
               <div>
-                <h2 className="text-2xl font-semibold text-[#231917]">
+                <h2 className="text-2xl font-semibold text-[#111111]">
                   {dict.customForm.reviewTitle}
                 </h2>
 
-                <dl className="mt-6 divide-y divide-[#C82F1B]/12 text-sm">
+                <dl className="mt-6 divide-y divide-[#CC2E18]/12 text-sm">
                   <div className="flex items-start justify-between gap-4 py-3.5">
                     <div>
-                      <dt className="text-xs text-[#6B5A55]">{dict.tripsPage.filterDestination}</dt>
-                      <dd className="mt-0.5 font-medium text-[#231917]">{destNames.join(', ')}</dd>
+                      <dt className="text-xs text-[#5A5F66]">{dict.tripsPage.filterDestination}</dt>
+                      <dd className="mt-0.5 font-medium text-[#111111]">{destNames.join(', ')}</dd>
                     </div>
                     <button
                       type="button"
                       onClick={() => jumpToStep(1)}
-                      className="text-xs font-semibold text-[#C82F1B] underline"
+                      className="text-xs font-semibold text-[#CC2E18] underline"
                     >
                       {dict.customForm.editStep}
                     </button>
@@ -855,15 +855,15 @@ export const CustomTripPage: React.FC = () => {
 
                   <div className="flex items-start justify-between gap-4 py-3.5">
                     <div>
-                      <dt className="text-xs text-[#6B5A55]">{dict.customForm.monthLabel}</dt>
-                      <dd className="tabular-nums mt-0.5 font-medium text-[#231917]">
+                      <dt className="text-xs text-[#5A5F66]">{dict.customForm.monthLabel}</dt>
+                      <dd className="tabular-nums mt-0.5 font-medium text-[#111111]">
                         {draft.monthOrDate} · {draft.days} {dict.common.days}
                       </dd>
                     </div>
                     <button
                       type="button"
                       onClick={() => jumpToStep(2)}
-                      className="text-xs font-semibold text-[#C82F1B] underline"
+                      className="text-xs font-semibold text-[#CC2E18] underline"
                     >
                       {dict.customForm.editStep}
                     </button>
@@ -871,8 +871,8 @@ export const CustomTripPage: React.FC = () => {
 
                   <div className="flex items-start justify-between gap-4 py-3.5">
                     <div>
-                      <dt className="text-xs text-[#6B5A55]">{dict.customForm.budgetLabel}</dt>
-                      <dd className="mt-0.5 font-medium text-[#231917]">
+                      <dt className="text-xs text-[#5A5F66]">{dict.customForm.budgetLabel}</dt>
+                      <dd className="mt-0.5 font-medium text-[#111111]">
                         {draft.adults} {dict.customForm.adultsLabel}, {draft.children}{' '}
                         {dict.customForm.childrenLabel} · {draft.budget}
                       </dd>
@@ -880,7 +880,7 @@ export const CustomTripPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => jumpToStep(3)}
-                      className="text-xs font-semibold text-[#C82F1B] underline"
+                      className="text-xs font-semibold text-[#CC2E18] underline"
                     >
                       {dict.customForm.editStep}
                     </button>
@@ -888,8 +888,8 @@ export const CustomTripPage: React.FC = () => {
 
                   <div className="flex items-start justify-between gap-4 py-3.5">
                     <div>
-                      <dt className="text-xs text-[#6B5A55]">{dict.customForm.step4Title}</dt>
-                      <dd className="mt-0.5 text-[#231917]">
+                      <dt className="text-xs text-[#5A5F66]">{dict.customForm.step4Title}</dt>
+                      <dd className="mt-0.5 text-[#111111]">
                         {dict.customForm.paces.find((p) => p.id === draft.pace)?.label} ·{' '}
                         {dict.customForm.hotels.find((h) => h.id === draft.hotelTier)?.label}
                         {draft.interests.length > 0 ? ` · ${draft.interests.join(', ')}` : ''}
@@ -898,7 +898,7 @@ export const CustomTripPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => jumpToStep(4)}
-                      className="text-xs font-semibold text-[#C82F1B] underline"
+                      className="text-xs font-semibold text-[#CC2E18] underline"
                     >
                       {dict.customForm.editStep}
                     </button>
@@ -906,8 +906,8 @@ export const CustomTripPage: React.FC = () => {
 
                   <div className="flex items-start justify-between gap-4 py-3.5">
                     <div>
-                      <dt className="text-xs text-[#6B5A55]">{dict.customForm.step5Title}</dt>
-                      <dd className="mt-0.5 text-[#231917]">
+                      <dt className="text-xs text-[#5A5F66]">{dict.customForm.step5Title}</dt>
+                      <dd className="mt-0.5 text-[#111111]">
                         {draft.name} ({draft.whatsapp})
                         {draft.notes ? ` · ${draft.notes}` : ''}
                       </dd>
@@ -915,7 +915,7 @@ export const CustomTripPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => jumpToStep(5)}
-                      className="text-xs font-semibold text-[#C82F1B] underline"
+                      className="text-xs font-semibold text-[#CC2E18] underline"
                     >
                       {dict.customForm.editStep}
                     </button>
@@ -927,23 +927,23 @@ export const CustomTripPage: React.FC = () => {
         </AnimatePresence>
 
         {fieldError && (
-          <p role="alert" className="mt-5 text-sm font-medium text-[#C82F1B]">
+          <p role="alert" className="mt-5 text-sm font-medium text-[#CC2E18]">
             {fieldError}
           </p>
         )}
         {submitError && (
-          <p role="alert" className="mt-5 text-sm font-medium text-[#C82F1B]">
+          <p role="alert" className="mt-5 text-sm font-medium text-[#CC2E18]">
             {submitError}
           </p>
         )}
 
         {/* Navigation buttons */}
-        <div className="mt-8 flex items-center justify-between gap-4 border-t border-[#C82F1B]/12 pt-5">
+        <div className="mt-8 flex items-center justify-between gap-4 border-t border-[#CC2E18]/12 pt-5">
           {step > 1 ? (
             <button
               type="button"
               onClick={goBack}
-              className="min-h-[46px] rounded-xl border border-[#C82F1B]/20 px-5 py-2.5 text-sm font-medium text-[#231917] hover:bg-[#FCE8E0]"
+              className="min-h-[46px] rounded-xl border border-[#CC2E18]/20 px-5 py-2.5 text-sm font-medium text-[#111111] hover:bg-[#F3F4F6]"
             >
               {dict.common.back}
             </button>
@@ -955,7 +955,7 @@ export const CustomTripPage: React.FC = () => {
             <button
               type="button"
               onClick={goNext}
-              className="btn-shine min-h-[48px] rounded-xl bg-[#C82F1B] px-6 py-2.5 text-sm font-medium text-[#FFF8F0] hover:bg-[#7C180D]"
+              className="btn-shine min-h-[48px] rounded-xl bg-[#CC2E18] px-6 py-2.5 text-sm font-medium text-[#FAFAFA] hover:bg-[#1B1E24]"
             >
               {dict.common.next}
             </button>
@@ -963,7 +963,7 @@ export const CustomTripPage: React.FC = () => {
             <MagneticButton
               type="button"
               onClick={handleFinalSubmit}
-              className="min-h-[48px] rounded-xl bg-[#C82F1B] px-6 py-3 text-base font-medium text-[#FFF8F0] shadow-sm hover:bg-[#7C180D]"
+              className="min-h-[48px] rounded-xl bg-[#CC2E18] px-6 py-3 text-base font-medium text-[#FAFAFA] shadow-sm hover:bg-[#1B1E24]"
             >
               {dict.customForm.submitButton}
             </MagneticButton>

@@ -1,24 +1,25 @@
 export const COLORS = {
-  brand500: '#E23D26', // Exact sampled vermilion-red from Travajoy logo
-  brand600: '#C82F1B', // Accessible primary button/link crimson-vermilion (5.14:1 on cream)
-  brand700: '#A82313', // Hover & pressed state
-  brand800: '#7C180D', // Deep crimson surface
-  brand950: '#2B0B08', // Dark editorial espresso-crimson background
-  // Aliases kept for backwards compatibility
-  maroon600: '#C82F1B',
+  brand500: '#E23D26', // Exact Travajoy logo vermilion
+  brand600: '#CC2E18', // Accessible vibrant logo-red for buttons, links, & text on light (5.07:1 on #FAFAFA, 5.29:1 on #FFFFFF)
+  brand700: '#A82313', // Hover & pressed vermilion-red
+  brand800: '#1B1E24', // Deep slate charcoal surface
+  brand950: '#121316', // Dark editorial obsidian background
+  // Aliases kept for backwards compatibility across components
+  maroon600: '#CC2E18',
   maroon700: '#A82313',
-  maroon800: '#7C180D',
-  maroon950: '#2B0B08',
-  blush100: '#FCE8E0',
-  blush200: '#F4CFC2',
-  rose100: '#FCE8E0',
-  rose200: '#F4CFC2',
-  champagne: '#E5B466', // Warm sunlit gold for dark backgrounds, lines, stamps
-  gold: '#E5B466',
-  logoCream: '#FEEDD6', // Exact sampled warm cream from Travajoy logo lettering
-  cream: '#FFF8F0', // Main page warm ivory-cream background
-  ink: '#231917', // Primary espresso-black text
-  stone: '#6B5A55', // Secondary warm taupe text
+  maroon800: '#1B1E24',
+  maroon950: '#121316',
+  blush100: '#F3F4F6', // Clean neutral architectural gray surface
+  blush200: '#E5E7EB', // Subtle hairline divider gray
+  rose100: '#F3F4F6',
+  rose200: '#E5E7EB',
+  champagne: '#FF8A75', // Crisp coral-vermilion accent for dark backgrounds & borders
+  gold: '#FF8A75',
+  logoVermilion: '#E23D26',
+  logoCream: '#FEEDD6',
+  cream: '#FAFAFA', // Primary clean off-white canvas
+  ink: '#111111', // Primary obsidian-black typography & solid CTAs
+  stone: '#5A5F66', // Secondary cool-neutral slate text
   success: '#2E7D5B',
   warning: '#B7791F',
 } as const;
@@ -33,18 +34,18 @@ export const AIRPORT_CODES: Record<string, string> = {
 };
 
 export const ELEVATION = {
-  flat: '0 1px 2px rgba(35, 25, 23, 0.04)',
-  card: '0 8px 24px -6px rgba(43, 11, 8, 0.09), 0 2px 6px -1px rgba(43, 11, 8, 0.04)',
-  floating: '0 20px 44px -12px rgba(43, 11, 8, 0.17), 0 4px 12px -2px rgba(43, 11, 8, 0.06)',
+  flat: '0 1px 2px rgba(17, 18, 20, 0.04)',
+  card: '0 8px 24px -8px rgba(17, 18, 20, 0.08), 0 2px 6px -1px rgba(17, 18, 20, 0.04)',
+  floating: '0 20px 44px -12px rgba(17, 18, 20, 0.16), 0 4px 12px -2px rgba(17, 18, 20, 0.06)',
 } as const;
 
 export const GRADIENTS = {
   maroonHeroOverlay:
-    'linear-gradient(180deg, rgba(43, 11, 8, 0.42) 0%, rgba(43, 11, 8, 0.54) 45%, rgba(43, 11, 8, 0.90) 100%)',
+    'linear-gradient(180deg, rgba(17, 18, 20, 0.44) 0%, rgba(17, 18, 20, 0.30) 45%, rgba(17, 18, 20, 0.84) 100%)',
   maroonCardOverlay:
-    'linear-gradient(180deg, rgba(43, 11, 8, 0.05) 0%, rgba(43, 11, 8, 0.35) 55%, rgba(43, 11, 8, 0.92) 100%)',
+    'linear-gradient(180deg, rgba(17, 18, 20, 0.04) 0%, rgba(17, 18, 20, 0.28) 55%, rgba(17, 18, 20, 0.88) 100%)',
   maroonSection:
-    'linear-gradient(135deg, #D93822 0%, #B82716 55%, #7C180D 100%)',
+    'linear-gradient(135deg, #16181D 0%, #121316 58%, #38120E 100%)',
   darkMesh:
-    'radial-gradient(ellipse at 18% 15%, rgba(226, 61, 38, 0.34) 0%, transparent 55%), radial-gradient(ellipse at 85% 80%, rgba(229, 180, 102, 0.14) 0%, transparent 50%)',
+    'radial-gradient(ellipse at 18% 15%, rgba(226, 61, 38, 0.20) 0%, transparent 55%), radial-gradient(ellipse at 85% 80%, rgba(255, 138, 117, 0.10) 0%, transparent 50%)',
 } as const;

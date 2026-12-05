@@ -32,8 +32,8 @@ export const TravajoyLogoBadge: React.FC<{
 }> = ({ size = 'sm', variant = 'brand', animateStroke = false, className = '' }) => {
   const ringClass =
     variant === 'cream'
-      ? 'ring-2 ring-[#FEEDD6]/55 shadow-[0_8px_22px_-4px_rgba(43,11,8,0.45)]'
-      : 'ring-1 ring-[#C82F1B]/25 shadow-[0_6px_18px_-4px_rgba(200,47,27,0.3)]';
+      ? 'ring-2 ring-white/45 shadow-[0_8px_22px_-4px_rgba(17,18,20,0.45)]'
+      : 'ring-1 ring-[#111111]/12 shadow-[0_6px_16px_-4px_rgba(17,18,20,0.18)]';
 
   return (
     <motion.span
@@ -58,7 +58,7 @@ export const TravajoyWordmark: React.FC<BrandMarkProps> = ({
   className = '',
   animateStroke = false,
 }) => {
-  const textColor = variant === 'cream' ? '#FEEDD6' : '#C82F1B';
+  const textColor = variant === 'cream' ? '#FFFFFF' : '#111111';
 
   return (
     <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>

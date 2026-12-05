@@ -72,7 +72,7 @@ export const IntroCurtain: React.FC = () => {
             }}
             onClick={() => setShowIntro(false)}
             role="presentation"
-            className="fixed inset-0 z-[80] flex cursor-pointer flex-col items-center justify-center bg-gradient-to-br from-[#2B0B08] via-[#7C180D] to-[#C82F1B] px-6 text-[#FFF8F0]"
+            className="fixed inset-0 z-[80] flex cursor-pointer flex-col items-center justify-center bg-gradient-to-br from-[#0F1013] via-[#17191E] to-[#1E242E] px-6 text-[#FFFFFF]"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.92 }}
@@ -87,14 +87,14 @@ export const IntroCurtain: React.FC = () => {
                 animateStroke
                 className="mb-4"
               />
-              <span className="font-editorial text-3xl font-semibold tracking-[-0.03em] text-[#FEEDD6] sm:text-4xl">
+              <span className="font-editorial text-3xl font-semibold tracking-[-0.03em] text-[#FFFFFF] sm:text-4xl">
                 Travajoy
               </span>
               <motion.p
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 0.9, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.28, ease: EASE_EDITORIAL }}
-                className="mt-3 text-xs uppercase tracking-[0.26em] text-[#E5B466]"
+                className="mt-3 text-xs uppercase tracking-[0.26em] text-[#FF8A75]"
               >
                 {lang === 'id' ? 'Perjalanan Tailor-Made & Grup Kecil' : 'Tailor-Made & Small-Group Travel'}
               </motion.p>
@@ -106,7 +106,7 @@ export const IntroCurtain: React.FC = () => {
                 e.stopPropagation();
                 setShowIntro(false);
               }}
-              className="mt-10 rounded-full border border-[#FEEDD6]/30 px-4 py-1.5 text-[11px] uppercase tracking-[0.18em] text-[#FEEDD6]/85 hover:bg-[#FEEDD6]/10"
+              className="mt-10 rounded-full border border-white/25 px-4 py-1.5 text-[11px] uppercase tracking-[0.18em] text-white/85 hover:bg-white/10"
             >
               {lang === 'id' ? 'Lewati' : 'Skip'}
             </button>
@@ -123,7 +123,7 @@ export const IntroCurtain: React.FC = () => {
             initial={{ y: '0%' }}
             animate={{ y: '-100%' }}
             transition={{ duration: 0.34, ease: EASE_EDITORIAL }}
-            className="pointer-events-none fixed inset-0 z-[75] bg-gradient-to-b from-[#7C180D] to-[#C82F1B]"
+            className="pointer-events-none fixed inset-0 z-[75] bg-gradient-to-b from-[#17191E] to-[#121316]"
           />
         )}
       </AnimatePresence>

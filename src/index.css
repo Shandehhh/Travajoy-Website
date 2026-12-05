@@ -2,21 +2,21 @@
 
 @theme {
   --color-brand-500: #E23D26;
-  --color-brand-600: #C82F1B;
+  --color-brand-600: #CC2E18;
   --color-brand-700: #A82313;
-  --color-brand-800: #7C180D;
-  --color-brand-950: #2B0B08;
-  --color-maroon-600: #C82F1B;
+  --color-brand-800: #1B1E24;
+  --color-brand-950: #121316;
+  --color-maroon-600: #CC2E18;
   --color-maroon-700: #A82313;
-  --color-maroon-800: #7C180D;
-  --color-maroon-950: #2B0B08;
-  --color-rose-100: #FCE8E0;
-  --color-rose-200: #F4CFC2;
-  --color-champagne: #E5B466;
-  --color-cream: #FFF8F0;
-  --color-logo-cream: #FEEDD6;
-  --color-ink: #231917;
-  --color-stone: #6B5A55;
+  --color-maroon-800: #1B1E24;
+  --color-maroon-950: #121316;
+  --color-rose-100: #F3F4F6;
+  --color-rose-200: #E5E7EB;
+  --color-champagne: #FF8A75;
+  --color-cream: #FAFAFA;
+  --color-logo-cream: #FFFFFF;
+  --color-ink: #111111;
+  --color-stone: #5A5F66;
   --color-success: #2E7D5B;
   --color-warning: #B7791F;
 
@@ -60,7 +60,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #C82F1B;
+    outline: 2px solid #CC2E18;
     outline-offset: 2px;
   }
 }
@@ -80,7 +80,7 @@
 
 /* Editorial outlined numeral for themed trips showcase */
 .outlined-numeral {
-  -webkit-text-stroke: 1.5px rgba(226, 61, 38, 0.28);
+  -webkit-text-stroke: 1.5px rgba(17, 17, 17, 0.22);
   color: transparent;
 }
 
@@ -130,11 +130,11 @@
 @keyframes waSoftPulse {
   0%, 100% {
     transform: scale(1);
-    box-shadow: 0 10px 25px -5px rgba(200, 47, 27, 0.36), 0 0 0 0 rgba(226, 61, 38, 0.42);
+    box-shadow: 0 10px 25px -5px rgba(17, 18, 20, 0.28), 0 0 0 0 rgba(226, 61, 38, 0.35);
   }
   50% {
     transform: scale(1.04);
-    box-shadow: 0 14px 28px -5px rgba(200, 47, 27, 0.46), 0 0 0 10px rgba(226, 61, 38, 0);
+    box-shadow: 0 14px 28px -5px rgba(17, 18, 20, 0.38), 0 0 0 10px rgba(226, 61, 38, 0);
   }
 }
 
@@ -152,7 +152,7 @@
   position: absolute;
   inset: 0;
   transform: translateX(-110%) skewX(-20deg);
-  background: linear-gradient(90deg, transparent, rgba(254, 237, 214, 0.3), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }

@@ -12,7 +12,7 @@ export const Breadcrumbs: React.FC<{ items: BreadcrumbItem[] }> = ({ items }) =>
 
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
-      <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium tracking-wide text-[#6B5A55]">
+      <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium tracking-wide text-[#5A5F66]">
         <li>
           <a
             href={toUrl('')}
@@ -20,7 +20,7 @@ export const Breadcrumbs: React.FC<{ items: BreadcrumbItem[] }> = ({ items }) =>
               e.preventDefault();
               navigate('');
             }}
-            className="editorial-link hover:text-[#C82F1B]"
+            className="editorial-link hover:text-[#CC2E18]"
           >
             {dict.common.breadcrumbHome}
           </a>
@@ -29,7 +29,7 @@ export const Breadcrumbs: React.FC<{ items: BreadcrumbItem[] }> = ({ items }) =>
           const isLast = idx === items.length - 1;
           return (
             <li key={`${item.label}-${idx}`} className="flex items-center gap-1.5">
-              <ChevronRight className="h-3.5 w-3.5 text-[#6B5A55]/70" aria-hidden="true" />
+              <ChevronRight className="h-3.5 w-3.5 text-[#5A5F66]/70" aria-hidden="true" />
               {item.href && !isLast ? (
                 <a
                   href={toUrl(item.href)}
@@ -37,12 +37,12 @@ export const Breadcrumbs: React.FC<{ items: BreadcrumbItem[] }> = ({ items }) =>
                     e.preventDefault();
                     navigate(item.href!);
                   }}
-                  className="editorial-link hover:text-[#C82F1B]"
+                  className="editorial-link hover:text-[#CC2E18]"
                 >
                   {item.label}
                 </a>
               ) : (
-                <span className={isLast ? 'font-semibold text-[#231917]' : ''}>{item.label}</span>
+                <span className={isLast ? 'font-semibold text-[#111111]' : ''}>{item.label}</span>
               )}
             </li>
           );

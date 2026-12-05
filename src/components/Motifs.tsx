@@ -16,10 +16,10 @@ export const EyebrowLabel: React.FC<{
 }> = ({ children, tone = 'maroon', className = '' }) => {
   const colorClass =
     tone === 'champagne'
-      ? 'text-[#E5B466]'
+      ? 'text-[#FF8A75]'
       : tone === 'light'
-      ? 'text-[#FCE8E0]'
-      : 'text-[#C82F1B]';
+      ? 'text-[#F3F4F6]'
+      : 'text-[#CC2E18]';
 
   return (
     <span
@@ -47,29 +47,29 @@ export const SectionDivider: React.FC<{
   className?: string;
 }> = ({
   variant = 'arch',
-  topColor = '#FFF8F0',
-  bottomColor = '#FCE8E0',
+  topColor = '#FAFAFA',
+  bottomColor = '#F3F4F6',
   className = '',
 }) => {
   if (variant === 'ticket') {
     return (
       <div
         aria-hidden="true"
-        className={`relative h-7 w-full overflow-hidden ${className}`}
+        className={`relative -my-px h-7 w-full overflow-hidden ${className}`}
         style={{ backgroundColor: bottomColor }}
       >
         <div
-          className="h-4 w-full"
+          className="h-3.5 w-full"
           style={{ backgroundColor: topColor }}
         />
         <svg
           viewBox="0 0 1200 24"
           preserveAspectRatio="none"
-          className="absolute inset-x-0 top-2 h-5 w-full"
+          className="absolute inset-x-0 top-1.5 h-5 w-full"
         >
           <path
             d="M0,12 L1200,12"
-            stroke="rgba(200, 47, 27,0.22)"
+            stroke="rgba(226,61,38,0.22)"
             strokeWidth="1.5"
             strokeDasharray="6 8"
           />
@@ -80,11 +80,16 @@ export const SectionDivider: React.FC<{
     );
   }
 
+  const archBg =
+    topColor === 'transparent'
+      ? 'transparent'
+      : `linear-gradient(to bottom, ${topColor} 0%, ${topColor} 45%, ${bottomColor} 45%, ${bottomColor} 100%)`;
+
   return (
     <div
       aria-hidden="true"
-      className={`relative w-full overflow-hidden leading-none ${className}`}
-      style={{ backgroundColor: topColor }}
+      className={`relative -my-px w-full overflow-hidden leading-none ${className}`}
+      style={{ background: archBg }}
     >
       <svg
         viewBox="0 0 1440 56"
@@ -92,7 +97,7 @@ export const SectionDivider: React.FC<{
         className="block h-8 w-full sm:h-12"
       >
         <path
-          d="M0,56 L0,24 Q720,-20 1440,24 L1440,56 Z"
+          d="M-2,60 L-2,24 Q720,-18 1442,24 L1442,60 Z"
           fill={bottomColor}
         />
       </svg>
@@ -115,7 +120,7 @@ export const PassportStampSVG: React.FC<{
   animated = false,
   className = '',
 }) => {
-  const color = tone === 'champagne' ? '#E5B466' : '#C82F1B';
+  const color = tone === 'champagne' ? '#FF8A75' : '#CC2E18';
 
   const svg = (
     <svg
@@ -303,13 +308,13 @@ export const CountUpStat: React.FC<{
   }, [inView, target, prefersReduced]);
 
   return (
-    <div ref={ref} className="border-t border-[#C82F1B]/20 pt-4">
-      <div className="font-editorial tabular-nums text-3xl font-semibold text-[#C82F1B] sm:text-4xl">
+    <div ref={ref} className="border-t border-[#CC2E18]/20 pt-4">
+      <div className="font-editorial tabular-nums text-3xl font-semibold text-[#CC2E18] sm:text-4xl">
         {prefix}
         {val}
         {suffix}
       </div>
-      <div className="mt-1 text-xs font-medium tracking-wide text-[#6B5A55]">{label}</div>
+      <div className="mt-1 text-xs font-medium tracking-wide text-[#5A5F66]">{label}</div>
     </div>
   );
 };
@@ -342,7 +347,7 @@ export const DestinationMarquee: React.FC = () => {
   return (
     <div
       aria-label={lang === 'id' ? 'Daftar destinasi utama' : 'Featured destinations'}
-      className="overflow-hidden border-y border-[#C82F1B]/15 bg-[#FCE8E0]/70 py-3.5"
+      className="overflow-hidden border-y border-[#CC2E18]/15 bg-[#F3F4F6]/70 py-3.5"
     >
       <div
         className={`flex w-max items-center gap-8 whitespace-nowrap ${
@@ -350,9 +355,9 @@ export const DestinationMarquee: React.FC = () => {
         }`}
       >
         {[...items, ...items].map((label, idx) => (
-          <div key={idx} className="flex items-center gap-8 text-xs font-semibold uppercase tracking-[0.18em] text-[#C82F1B]">
+          <div key={idx} className="flex items-center gap-8 text-xs font-semibold uppercase tracking-[0.18em] text-[#CC2E18]">
             <span>{label}</span>
-            <span aria-hidden="true" className="text-[#E5B466]">
+            <span aria-hidden="true" className="text-[#FF8A75]">
               ✦
             </span>
           </div>
@@ -378,11 +383,11 @@ export const FloatingWhatsApp: React.FC = () => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={dict.common.chatWithUs}
-      className={`fixed right-4 z-40 inline-flex h-12 items-center gap-2 rounded-full border border-[#E5B466]/40 bg-[#C82F1B] px-4 text-sm font-medium text-[#FFF8F0] shadow-lg transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#7C180D] sm:right-6 lg:bottom-6 ${
+      className={`fixed right-4 z-40 inline-flex h-12 items-center gap-2 rounded-full border border-[#FF8A75]/40 bg-[#CC2E18] px-4 text-sm font-medium text-[#FAFAFA] shadow-lg transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#1B1E24] sm:right-6 lg:bottom-6 ${
         hasStickyBottomBar ? 'bottom-20 lg:bottom-6' : 'bottom-5'
       } ${prefersReduced ? '' : 'wa-pulse-calm'}`}
     >
-      <MessageCircle className="h-4 w-4 shrink-0 text-[#E5B466]" aria-hidden="true" />
+      <MessageCircle className="h-4 w-4 shrink-0 text-[#FF8A75]" aria-hidden="true" />
       <span className="hidden whitespace-nowrap sm:inline">{dict.common.chatWithUs}</span>
     </a>
   );
@@ -417,7 +422,7 @@ export const RouteCodePill: React.FC<{
 }> = ({ from = 'CGK', to, dark = false }) => (
   <span
     className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider ${
-      dark ? 'text-[#E5B466]' : 'text-[#C82F1B]'
+      dark ? 'text-[#FF8A75]' : 'text-[#CC2E18]'
     }`}
   >
     <span>{from}</span>

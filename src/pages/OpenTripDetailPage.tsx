@@ -68,13 +68,13 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
   if (!trip || !country) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-20 text-center">
-        <h1 className="text-3xl font-semibold text-[#231917]">
+        <h1 className="text-3xl font-semibold text-[#111111]">
           {lang === 'id' ? 'Jadwal Open Trip tidak ditemukan' : 'Open Trip departure not found'}
         </h1>
         <button
           type="button"
           onClick={() => navigate('open-trip')}
-          className="mt-6 rounded-xl bg-[#C82F1B] px-5 py-3 text-sm font-medium text-[#FFF8F0]"
+          className="mt-6 rounded-xl bg-[#CC2E18] px-5 py-3 text-sm font-medium text-[#FAFAFA]"
         >
           {dict.home.openTripSeeAll}
         </button>
@@ -129,26 +129,26 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
 
         <div className="flex flex-wrap items-center gap-3">
           <RouteCodePill to={destCode} />
-          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#C82F1B]">
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#CC2E18]">
             {country.name[lang]} · {pkg?.durationLabel[lang]}
           </span>
           <OpenTripStatusBadge status={status} seatsLeft={seatsLeft} />
         </div>
 
         <h1
-          className="mt-2.5 max-w-3xl font-semibold text-[#231917]"
+          className="mt-2.5 max-w-3xl font-semibold text-[#111111]"
           style={{ fontSize: 'clamp(2.1rem, 4vw, 3.4rem)' }}
         >
           {trip.title[lang]}
         </h1>
-        <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-[#6B5A55]">
+        <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-[#5A5F66]">
           {trip.notes[lang]}
         </p>
 
         {/* Top Grid: Image + Departure Info Card */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="space-y-8 lg:col-span-7">
-            <div className="overflow-hidden rounded-2xl border border-[#C82F1B]/14 shadow-md">
+            <div className="overflow-hidden rounded-2xl border border-[#CC2E18]/14 shadow-md">
               <ImageWithFallback
                 src={pkg?.images[0]?.src || country.heroImage}
                 alt={trip.title[lang]}
@@ -165,7 +165,7 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                     <h2 className="font-sans text-sm font-semibold text-[#925E12]">
                       {dict.openTrips.detail.driverReqTitle}
                     </h2>
-                    <p className="mt-1 text-sm leading-relaxed text-[#231917]">
+                    <p className="mt-1 text-sm leading-relaxed text-[#111111]">
                       {trip.licenseRequirement?.[lang] || pkg?.requirements?.[lang].join(' ')}
                     </p>
                   </div>
@@ -174,12 +174,12 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
             ) : null}
 
             {/* Tour Leader Card */}
-            <div className="rounded-2xl border border-[#C82F1B]/14 bg-[#FFFDFB] p-6 shadow-sm">
-              <h2 className="text-xl font-semibold text-[#231917]">
+            <div className="rounded-2xl border border-[#CC2E18]/14 bg-[#FFFFFF] p-6 shadow-sm">
+              <h2 className="text-xl font-semibold text-[#111111]">
                 {dict.openTrips.detail.leaderTitle}
               </h2>
               <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <div className="h-24 w-20 shrink-0 overflow-hidden rounded-t-full rounded-b-xl border border-[#C82F1B]/15 bg-[#FCE8E0]">
+                <div className="h-24 w-20 shrink-0 overflow-hidden rounded-t-full rounded-b-xl border border-[#CC2E18]/15 bg-[#F3F4F6]">
                   <img
                     src={trip.tourLeader.image}
                     alt={trip.tourLeader.name}
@@ -188,13 +188,13 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                   />
                 </div>
                 <div>
-                  <h3 className="font-sans text-base font-semibold text-[#231917]">
+                  <h3 className="font-sans text-base font-semibold text-[#111111]">
                     {trip.tourLeader.name}
                   </h3>
-                  <p className="text-xs font-semibold text-[#C82F1B]">
+                  <p className="text-xs font-semibold text-[#CC2E18]">
                     {trip.tourLeader.role[lang]} · {trip.tourLeader.languages}
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#6B5A55]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#5A5F66]">
                     {trip.tourLeader.bio[lang]}
                   </p>
                 </div>
@@ -204,19 +204,19 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
 
           {/* Departure Info Card */}
           <aside className="lg:col-span-5">
-            <div className="rounded-2xl border border-[#C82F1B]/18 bg-[#FCE8E0]/80 p-6 shadow-sm sm:p-7">
-              <h2 className="text-xl font-semibold text-[#231917]">
+            <div className="rounded-2xl border border-[#CC2E18]/18 bg-[#F3F4F6]/80 p-6 shadow-sm sm:p-7">
+              <h2 className="text-xl font-semibold text-[#111111]">
                 {dict.openTrips.detail.departureInfoTitle}
               </h2>
 
-              <div className="mt-4 rounded-xl border border-[#C82F1B]/10 bg-[#FFF8F0] p-4">
-                <div className="flex items-center justify-between text-xs font-medium text-[#231917]">
+              <div className="mt-4 rounded-xl border border-[#CC2E18]/10 bg-[#FAFAFA] p-4">
+                <div className="flex items-center justify-between text-xs font-medium text-[#111111]">
                   <span className="tabular-nums">
                     {dict.openTrips.seatsBookedOf
                       .replace('{booked}', String(trip.seatsBooked))
                       .replace('{max}', String(trip.maxPax))}
                   </span>
-                  <span className="tabular-nums font-semibold text-[#C82F1B]">
+                  <span className="tabular-nums font-semibold text-[#CC2E18]">
                     {status === 'coming_soon'
                       ? dict.openTrips.statusLabels.coming_soon
                       : seatsLeft > 0
@@ -224,49 +224,49 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                       : dict.openTrips.statusLabels.full}
                   </span>
                 </div>
-                <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#FCE8E0]">
+                <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#F3F4F6]">
                   <div
-                    className="h-full rounded-full bg-[#C82F1B]"
+                    className="h-full rounded-full bg-[#CC2E18]"
                     style={{ width: `${progressPct}%` }}
                   />
                 </div>
-                <p className="mt-1.5 text-xs text-[#6B5A55]">
+                <p className="mt-1.5 text-xs text-[#5A5F66]">
                   {dict.openTrips.minToGo.replace('{min}', String(trip.minPax))}
                 </p>
               </div>
 
-              <dl className="mt-4 divide-y divide-[#C82F1B]/12 text-sm">
+              <dl className="mt-4 divide-y divide-[#CC2E18]/12 text-sm">
                 <div className="py-3">
-                  <dt className="text-xs text-[#6B5A55]">{dict.openTrips.detail.dates}</dt>
-                  <dd className="tabular-nums mt-0.5 font-semibold text-[#231917]">{dateRange}</dd>
+                  <dt className="text-xs text-[#5A5F66]">{dict.openTrips.detail.dates}</dt>
+                  <dd className="tabular-nums mt-0.5 font-semibold text-[#111111]">{dateRange}</dd>
                 </div>
                 <div className="py-3">
-                  <dt className="text-xs text-[#6B5A55]">{dict.openTrips.detail.cities}</dt>
-                  <dd className="mt-0.5 font-medium text-[#231917]">
+                  <dt className="text-xs text-[#5A5F66]">{dict.openTrips.detail.cities}</dt>
+                  <dd className="mt-0.5 font-medium text-[#111111]">
                     {trip.departureCity.join(' / ')}
                   </dd>
                 </div>
                 <div className="py-3">
-                  <dt className="text-xs text-[#6B5A55]">{dict.openTrips.detail.meetingPoint}</dt>
-                  <dd className="mt-0.5 text-[#231917]">{trip.meetingPoint[lang]}</dd>
+                  <dt className="text-xs text-[#5A5F66]">{dict.openTrips.detail.meetingPoint}</dt>
+                  <dd className="mt-0.5 text-[#111111]">{trip.meetingPoint[lang]}</dd>
                 </div>
                 <div className="py-3">
-                  <dt className="text-xs text-[#6B5A55]">{dict.openTrips.detail.groupSize}</dt>
-                  <dd className="tabular-nums mt-0.5 font-medium text-[#231917]">
+                  <dt className="text-xs text-[#5A5F66]">{dict.openTrips.detail.groupSize}</dt>
+                  <dd className="tabular-nums mt-0.5 font-medium text-[#111111]">
                     Min {trip.minPax} / Max {trip.maxPax} {dict.common.people}
                   </dd>
                 </div>
                 <div className="py-3">
-                  <dt className="text-xs text-[#6B5A55]">{dict.openTrips.detail.flights}</dt>
-                  <dd className="mt-0.5 font-medium text-[#231917]">
+                  <dt className="text-xs text-[#5A5F66]">{dict.openTrips.detail.flights}</dt>
+                  <dd className="mt-0.5 font-medium text-[#111111]">
                     {trip.flightsIncluded
                       ? dict.openTrips.detail.flightsYes
                       : dict.openTrips.detail.flightsNo}
                   </dd>
                 </div>
                 <div className="py-3">
-                  <dt className="text-xs text-[#6B5A55]">{dict.openTrips.detail.priceTwin}</dt>
-                  <dd className="tabular-nums mt-0.5 text-2xl font-semibold text-[#C82F1B]">
+                  <dt className="text-xs text-[#5A5F66]">{dict.openTrips.detail.priceTwin}</dt>
+                  <dd className="tabular-nums mt-0.5 text-2xl font-semibold text-[#CC2E18]">
                     {trip.priceDisplay[lang]}
                   </dd>
                   {trip.earlyBirdDisplay && trip.earlyBirdDeadline && (
@@ -276,7 +276,7 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                       {formatTripDate(trip.earlyBirdDeadline, lang)})
                     </p>
                   )}
-                  <p className="mt-1 text-xs text-[#6B5A55]">
+                  <p className="mt-1 text-xs text-[#5A5F66]">
                     {dict.openTrips.detail.singleSupplement}: {trip.singleSupplementDisplay[lang]}
                   </p>
                 </div>
@@ -289,7 +289,7 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                     e.preventDefault();
                     navigate(`open-trip/${trip.slug}/daftar`);
                   }}
-                  className="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#C82F1B] px-5 py-3 text-base font-medium text-[#FFF8F0] shadow-sm hover:bg-[#7C180D]"
+                  className="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#CC2E18] px-5 py-3 text-base font-medium text-[#FAFAFA] shadow-sm hover:bg-[#1B1E24]"
                 >
                   {status === 'full' ? dict.openTrips.joinWaitlist : dict.openTrips.joinThisTrip}
                 </MagneticButton>
@@ -297,7 +297,7 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                   href={waLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-[46px] w-full items-center justify-center rounded-xl border border-[#C82F1B] px-5 py-2.5 text-sm font-medium text-[#C82F1B] hover:bg-[#C82F1B] hover:text-[#FFF8F0]"
+                  className="flex min-h-[46px] w-full items-center justify-center rounded-xl border border-[#CC2E18] px-5 py-2.5 text-sm font-medium text-[#CC2E18] hover:bg-[#CC2E18] hover:text-[#FAFAFA]"
                 >
                   {dict.common.chatWithUs}
                 </a>
@@ -306,20 +306,20 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                   <button
                     type="button"
                     onClick={() => downloadOpenTripIcs(trip, lang)}
-                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#C82F1B]/15 bg-white px-3 text-xs font-medium text-[#231917]"
+                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#CC2E18]/15 bg-white px-3 text-xs font-medium text-[#111111]"
                   >
-                    <CalendarPlus className="h-3.5 w-3.5 text-[#C82F1B]" />
+                    <CalendarPlus className="h-3.5 w-3.5 text-[#CC2E18]" />
                     <span>{dict.openTrips.addToCalendar}</span>
                   </button>
                   <button
                     type="button"
                     onClick={handleShare}
-                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#C82F1B]/15 bg-white px-3 text-xs font-medium text-[#231917]"
+                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#CC2E18]/15 bg-white px-3 text-xs font-medium text-[#111111]"
                   >
                     {copied ? (
                       <Check className="h-3.5 w-3.5 text-[#2E7D5B]" />
                     ) : (
-                      <Share2 className="h-3.5 w-3.5 text-[#C82F1B]" />
+                      <Share2 className="h-3.5 w-3.5 text-[#CC2E18]" />
                     )}
                     <span>{copied ? dict.openTrips.copiedLink : dict.openTrips.shareTrip}</span>
                   </button>
@@ -330,39 +330,39 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
         </div>
 
         {/* Payment & Minimum Quota Policy */}
-        <section className="mt-12 rounded-2xl border border-[#C82F1B]/14 bg-[#FFFDFB] p-6 shadow-sm sm:p-8">
-          <h2 className="text-2xl font-semibold text-[#231917]">
+        <section className="mt-12 rounded-2xl border border-[#CC2E18]/14 bg-[#FFFFFF] p-6 shadow-sm sm:p-8">
+          <h2 className="text-2xl font-semibold text-[#111111]">
             {dict.openTrips.detail.paymentTitle}
           </h2>
           <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-3">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#C82F1B]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#CC2E18]">
                 {dict.openTrips.detail.deposit}
               </span>
-              <p className="tabular-nums mt-1 text-base font-semibold text-[#231917]">
+              <p className="tabular-nums mt-1 text-base font-semibold text-[#111111]">
                 {trip.depositAmount[lang]}
               </p>
             </div>
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#C82F1B]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#CC2E18]">
                 {dict.openTrips.detail.finalPayment}
               </span>
-              <p className="tabular-nums mt-1 text-base font-semibold text-[#231917]">
+              <p className="tabular-nums mt-1 text-base font-semibold text-[#111111]">
                 {dict.openTrips.detail.daysBefore.replace('{days}', String(trip.paymentDeadlineDays))}
               </p>
             </div>
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#C82F1B]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#CC2E18]">
                 {dict.openTrips.detail.visaDeadline}
               </span>
-              <p className="tabular-nums mt-1 text-base font-semibold text-[#231917]">
+              <p className="tabular-nums mt-1 text-base font-semibold text-[#111111]">
                 {dict.openTrips.detail.daysBefore.replace('{days}', String(trip.visaDeadlineDays))}
               </p>
             </div>
           </div>
 
-          <div className="mt-6 flex items-start gap-3 rounded-xl bg-[#FCE8E0]/75 p-4 text-sm leading-relaxed text-[#231917]">
-            <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#C82F1B]" aria-hidden="true" />
+          <div className="mt-6 flex items-start gap-3 rounded-xl bg-[#F3F4F6]/75 p-4 text-sm leading-relaxed text-[#111111]">
+            <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#CC2E18]" aria-hidden="true" />
             <p>
               {dict.openTrips.detail.minQuotaPolicy
                 .replace('{days}', String(trip.paymentDeadlineDays))
@@ -371,8 +371,8 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
           </div>
 
           {/* Open Trip Shorter Booking Flow (consistent with per-trip data fields) */}
-          <div className="mt-8 border-t border-[#C82F1B]/12 pt-6">
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#C82F1B]">
+          <div className="mt-8 border-t border-[#CC2E18]/12 pt-6">
+            <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#CC2E18]">
               {lang === 'id' ? 'Alur Open Trip Grup Kecil' : 'How Joining This Open Trip Works'}
             </h3>
             <ol className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-7">
@@ -398,7 +398,7 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
               ).map((stepLabel) => (
                 <li
                   key={stepLabel}
-                  className="rounded-xl border border-[#C82F1B]/12 bg-[#FFF8F0] px-3 py-2.5 text-xs font-medium text-[#231917]"
+                  className="rounded-xl border border-[#CC2E18]/12 bg-[#FAFAFA] px-3 py-2.5 text-xs font-medium text-[#111111]"
                 >
                   {stepLabel}
                 </li>
@@ -418,13 +418,13 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
         {itinerary.length > 0 && (
           <section className="mt-14">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <h2 className="text-2xl font-semibold text-[#231917] sm:text-3xl">
+              <h2 className="text-2xl font-semibold text-[#111111] sm:text-3xl">
                 {dict.packageDetail.itineraryTitle}
               </h2>
               <button
                 type="button"
                 onClick={() => setOpenDays(allExpanded ? [1] : allDayNums)}
-                className="min-h-[40px] rounded-xl border border-[#C82F1B]/20 bg-white px-4 py-1.5 text-sm font-medium text-[#C82F1B]"
+                className="min-h-[40px] rounded-xl border border-[#CC2E18]/20 bg-white px-4 py-1.5 text-sm font-medium text-[#CC2E18]"
               >
                 {allExpanded ? dict.common.collapseAll : dict.common.expandAll}
               </button>
@@ -433,7 +433,7 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
             <div ref={timelineRef} className="relative mt-8 space-y-3 pl-8 sm:pl-10">
               <div
                 aria-hidden="true"
-                className="absolute bottom-4 left-3 top-4 w-px border-l-2 border-dashed border-[#C82F1B]/25 sm:left-4"
+                className="absolute bottom-4 left-3 top-4 w-px border-l-2 border-dashed border-[#CC2E18]/25 sm:left-4"
               />
               <motion.div
                 aria-hidden="true"
@@ -441,7 +441,7 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                   scaleY: prefersReduced ? 1 : timelineLineScale,
                   transformOrigin: 'top',
                 }}
-                className="absolute bottom-4 left-[11px] top-4 w-[2.5px] bg-[#C82F1B] sm:left-[15px]"
+                className="absolute bottom-4 left-[11px] top-4 w-[2.5px] bg-[#CC2E18] sm:left-[15px]"
               />
 
               {itinerary.map((item) => {
@@ -451,16 +451,16 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                     key={item.day}
                     className={`relative rounded-2xl border transition-colors ${
                       isOpen
-                        ? 'border-[#C82F1B]/35 bg-[#FFFDFB] shadow-sm'
-                        : 'border-[#C82F1B]/12 bg-white/80'
+                        ? 'border-[#CC2E18]/35 bg-[#FFFFFF] shadow-sm'
+                        : 'border-[#CC2E18]/12 bg-white/80'
                     }`}
                   >
                     <span
                       aria-hidden="true"
                       className={`absolute -left-[27px] top-6 h-3.5 w-3.5 rounded-full border-2 sm:-left-[31px] ${
                         isOpen
-                          ? 'border-[#E5B466] bg-[#C82F1B]'
-                          : 'border-[#C82F1B] bg-[#FFF8F0]'
+                          ? 'border-[#FF8A75] bg-[#CC2E18]'
+                          : 'border-[#CC2E18] bg-[#FAFAFA]'
                       }`}
                     />
                     <button
@@ -470,21 +470,21 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                       className="flex min-h-[58px] w-full items-center justify-between gap-4 px-5 py-4 text-left"
                     >
                       <div>
-                        <span className="tabular-nums text-xs font-semibold uppercase tracking-wider text-[#C82F1B]">
+                        <span className="tabular-nums text-xs font-semibold uppercase tracking-wider text-[#CC2E18]">
                           {dict.common.day} {item.day}
                         </span>
-                        <h3 className="mt-0.5 font-sans text-base font-semibold text-[#231917]">
+                        <h3 className="mt-0.5 font-sans text-base font-semibold text-[#111111]">
                           {item.title[lang]}
                         </h3>
                       </div>
                       <ChevronDown
-                        className={`h-5 w-5 shrink-0 text-[#6B5A55] transition-transform ${
-                          isOpen ? 'rotate-180 text-[#C82F1B]' : ''
+                        className={`h-5 w-5 shrink-0 text-[#5A5F66] transition-transform ${
+                          isOpen ? 'rotate-180 text-[#CC2E18]' : ''
                         }`}
                       />
                     </button>
                     {isOpen && (
-                      <div className="border-t border-[#C82F1B]/10 px-5 py-4 text-sm leading-relaxed text-[#6B5A55]">
+                      <div className="border-t border-[#CC2E18]/10 px-5 py-4 text-sm leading-relaxed text-[#5A5F66]">
                         {item.description[lang]}
                       </div>
                     )}
@@ -498,9 +498,9 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
         {/* Inclusions / Exclusions */}
         {pkg && (
           <section className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-[#C82F1B]/14 bg-[#FFFDFB] p-6">
-              <h2 className="text-xl font-semibold text-[#231917]">{dict.common.included}</h2>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#231917]">
+            <div className="rounded-2xl border border-[#CC2E18]/14 bg-[#FFFFFF] p-6">
+              <h2 className="text-xl font-semibold text-[#111111]">{dict.common.included}</h2>
+              <ul className="mt-4 space-y-2.5 text-sm text-[#111111]">
                 <li>
                   <Check className="mr-2 inline h-4 w-4 text-[#2E7D5B]" />
                   {lang === 'id'
@@ -522,9 +522,9 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-[#C82F1B]/14 bg-[#FCE8E0]/65 p-6">
-              <h2 className="text-xl font-semibold text-[#231917]">{dict.common.excluded}</h2>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#6B5A55]">
+            <div className="rounded-2xl border border-[#CC2E18]/14 bg-[#F3F4F6]/65 p-6">
+              <h2 className="text-xl font-semibold text-[#111111]">{dict.common.excluded}</h2>
+              <ul className="mt-4 space-y-2.5 text-sm text-[#5A5F66]">
                 {pkg.excluded[lang].map((line, i) => (
                   <li key={i} className="flex items-start gap-2.5">
                     <X className="mt-0.5 h-4 w-4 shrink-0 text-[#B7791F]" />
@@ -538,13 +538,13 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
       </div>
 
       {/* Mobile Sticky Join Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#C82F1B]/15 bg-[#FFF8F0]/95 px-4 py-2.5 backdrop-blur-md lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#CC2E18]/15 bg-[#FAFAFA]/95 px-4 py-2.5 backdrop-blur-md lg:hidden">
         <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
           <div className="min-w-0">
-            <span className="tabular-nums block truncate text-sm font-semibold text-[#C82F1B]">
+            <span className="tabular-nums block truncate text-sm font-semibold text-[#CC2E18]">
               {trip.priceDisplay[lang]}
             </span>
-            <span className="tabular-nums block text-xs text-[#6B5A55]">
+            <span className="tabular-nums block text-xs text-[#5A5F66]">
               {status === 'coming_soon'
                 ? dict.openTrips.statusLabels.coming_soon
                 : seatsLeft > 0
@@ -558,7 +558,7 @@ export const OpenTripDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
               e.preventDefault();
               navigate(`open-trip/${trip.slug}/daftar`);
             }}
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-[#C82F1B] px-4 py-2 text-sm font-medium text-[#FFF8F0] shadow-sm"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-[#CC2E18] px-4 py-2 text-sm font-medium text-[#FAFAFA] shadow-sm"
           >
             {status === 'full' ? dict.openTrips.joinWaitlist : dict.openTrips.detail.stickyJoin}
           </a>

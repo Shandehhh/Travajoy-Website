@@ -16,10 +16,12 @@ import {
 } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useApp } from '../i18n/LanguageContext';
+import { IMAGES } from '../data/images';
 import { SITE_CONFIG } from '../data/site.config';
 import { GRADIENTS } from '../styles/tokens';
 import { EASE_EDITORIAL, useMotionCapabilities } from '../motion/presets';
 import { buildWhatsAppUrl, getTopicWhatsAppMessage } from '../utils/whatsapp';
+import { ImageWithFallback } from '../components/ImageWithFallback';
 import {
   EyebrowLabel,
   MagneticButton,
@@ -112,43 +114,118 @@ export const HowWeWorkPage: React.FC = () => {
   const actorChipStyle = (actor: string) => {
     if (actor === 'you') {
       return {
-        wrapper: 'border-[#C82F1B]/30 bg-[#FCE8E0] text-[#C82F1B]',
-        dot: 'bg-[#C82F1B]',
+        wrapper: 'border-[#CC2E18]/30 bg-[#F3F4F6] text-[#CC2E18]',
+        dot: 'bg-[#CC2E18]',
         label: dict.howWeWork.actorLabels.you,
       };
     }
     if (actor === 'together') {
       return {
-        wrapper: 'border-[#E5B466]/55 bg-[#2B0B08] text-[#FFF8F0]',
-        dot: 'bg-[#E5B466]',
+        wrapper: 'border-[#FF8A75]/55 bg-[#121316] text-[#FAFAFA]',
+        dot: 'bg-[#FF8A75]',
         label: dict.howWeWork.actorLabels.together,
       };
     }
     return {
-      wrapper: 'border-[#C82F1B] bg-[#C82F1B] text-[#FFF8F0]',
-      dot: 'bg-[#E5B466]',
+      wrapper: 'border-[#CC2E18] bg-[#CC2E18] text-[#FAFAFA]',
+      dot: 'bg-[#FF8A75]',
       label: dict.howWeWork.actorLabels.us,
     };
   };
 
+  const phaseGallery = [
+    {
+      num: '01 - 03',
+      src: IMAGES.editorialDesk,
+      title: lang === 'id' ? 'Brief & Kurasi Rute Nyata' : 'Brief & Real Route Research',
+      caption:
+        lang === 'id'
+          ? 'Konsultan mengecek jarak stasiun, jam kereta, dan hotel sebelum menyusun draf.'
+          : 'Your planner verifies station walks, rail times, and hotel pacing upfront.',
+    },
+    {
+      num: '04 - 06',
+      src: IMAGES.europe,
+      title: lang === 'id' ? 'Presentasi Zoom & Kunci Booking' : 'Live Zoom Review & Lock',
+      caption:
+        lang === 'id'
+          ? 'Rute dibahas baris demi baris lewat Zoom dan direvisi sampai mantap sebelum DP.'
+          : 'We walk through every day live on Zoom and adjust freely before any deposit.',
+    },
+    {
+      num: '07 - 09',
+      src: IMAGES.campervanNz,
+      title: lang === 'id' ? 'Pra-Berangkat & Tim Siaga' : 'Briefing & Standby Care',
+      caption:
+        lang === 'id'
+          ? 'Pengecekan dokumen lengkap sebelum terbang plus bantuan WhatsApp selama trip.'
+          : 'Final pre-flight document check plus responsive WhatsApp help while abroad.',
+    },
+  ];
+
+  const stepPhotoMap: Record<string, { src: string; alt: { id: string; en: string } }> = {
+    '01': {
+      src: IMAGES.editorialDesk,
+      alt: {
+        id: 'Meja kerja konsultan Travajoy dengan peta dan rencana perjalanan',
+        en: 'Travajoy consultant desk with route maps and itinerary notes',
+      },
+    },
+    '04': {
+      src: IMAGES.japan,
+      alt: {
+        id: 'Presentasi rute perjalanan kota dan jalur kereta di Jepang',
+        en: 'City route and rail planning preview for Japan',
+      },
+    },
+    '07': {
+      src: IMAGES.southKorea,
+      alt: {
+        id: 'Persiapan akhir perjalanan dan verifikasi akomodasi di Korea Selatan',
+        en: 'Final accommodation and schedule verification for South Korea',
+      },
+    },
+    '09': {
+      src: IMAGES.culinaryJapan,
+      alt: {
+        id: 'Pendampingan tim Travajoy selama tamu menikmati perjalanan di lapangan',
+        en: 'Travajoy standby support while guests explore on the ground',
+      },
+    },
+  };
+
   return (
     <div>
-      {/* 1. MAROON EDITORIAL HERO */}
-      <section
-        className="bg-[#2B0B08] pb-14 pt-28 text-[#FFF8F0] lg:pb-16 lg:pt-32"
-        style={{ backgroundImage: GRADIENTS.darkMesh }}
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      {/* 1. PHOTOGRAPHIC EDITORIAL HERO (Zero dark hairline beneath arch) */}
+      <section className="relative overflow-hidden bg-[#121316] text-[#FAFAFA]">
+        <img
+          src={IMAGES.editorialDesk}
+          alt={
+            lang === 'id'
+              ? 'Meja kerja konsultan Travajoy menyusun peta dan itinerary'
+              : 'Travajoy consultant planning table with maps and itinerary notes'
+          }
+          loading="eager"
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 h-full w-full object-cover opacity-55"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{ background: GRADIENTS.maroonHeroOverlay }}
+        />
+
+        <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-28 sm:px-6 lg:pb-14 lg:pt-32">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
               <EyebrowLabel tone="champagne">{dict.howWeWork.eyebrow}</EyebrowLabel>
               <h1
-                className="mt-2 font-semibold leading-[1.06] text-[#FFF8F0]"
+                className="mt-2 font-semibold leading-[1.06] text-[#FAFAFA]"
                 style={{ fontSize: 'clamp(2.3rem, 4.4vw, 4rem)' }}
               >
                 {dict.howWeWork.title}
               </h1>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#FCE8E0]/88 sm:text-lg">
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#F3F4F6]/90 sm:text-lg">
                 {dict.howWeWork.subtitle}
               </p>
             </div>
@@ -158,21 +235,48 @@ export const HowWeWorkPage: React.FC = () => {
               centerCode="TRAVAJOY"
               bottomText="CONSULTANT LED"
               tone="champagne"
-              className="hidden shrink-0 opacity-80 lg:block"
+              className="hidden shrink-0 opacity-85 lg:block"
             />
           </div>
         </div>
+
+        <SectionDivider
+          variant="arch"
+          topColor="transparent"
+          bottomColor="#FAFAFA"
+          className="relative z-10"
+        />
       </section>
 
-      <SectionDivider variant="arch" topColor="#2B0B08" bottomColor="#FFF8F0" />
+      {/* 2. VISUAL 3-PHASE STRIP + 9-STEP SCROLL-DRAWING VERTICAL JOURNEY */}
+      <section className="mx-auto max-w-5xl px-4 pb-12 pt-8 sm:px-6 lg:pb-16 lg:pt-10">
+        <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {phaseGallery.map((phase) => (
+            <div
+              key={phase.num}
+              className="overflow-hidden rounded-2xl border border-[#111111]/10 bg-[#FFFFFF] shadow-sm"
+            >
+              <ImageWithFallback
+                src={phase.src}
+                alt={phase.title}
+                aspectClass="aspect-[16/10]"
+              />
+              <div className="p-4">
+                <span className="font-editorial tabular-nums text-xs font-semibold italic text-[#CC2E18]">
+                  {phase.num}
+                </span>
+                <h2 className="mt-0.5 text-sm font-semibold text-[#111111]">{phase.title}</h2>
+                <p className="mt-1 text-xs leading-relaxed text-[#5A5F66]">{phase.caption}</p>
+              </div>
+            </div>
+          ))}
+        </div>
 
-      {/* 2. 9-STEP SCROLL-DRAWING VERTICAL JOURNEY */}
-      <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:py-16">
         <div ref={stepsContainerRef} className="relative pl-10 sm:pl-14">
           {/* Dashed background guide */}
           <div
             aria-hidden="true"
-            className="absolute bottom-6 left-4 top-6 w-px border-l-2 border-dashed border-[#C82F1B]/25 sm:left-6"
+            className="absolute bottom-6 left-4 top-6 w-px border-l-2 border-dashed border-[#CC2E18]/25 sm:left-6"
           />
           {/* Scroll-animated solid maroon route line */}
           <motion.div
@@ -181,7 +285,7 @@ export const HowWeWorkPage: React.FC = () => {
               scaleY: prefersReduced ? 1 : lineScaleY,
               transformOrigin: 'top',
             }}
-            className="absolute bottom-6 left-[15px] top-6 w-[2.5px] bg-[#C82F1B] sm:left-[23px]"
+            className="absolute bottom-6 left-[15px] top-6 w-[2.5px] bg-[#CC2E18] sm:left-[23px]"
           />
 
           <ol className="space-y-6">
@@ -189,6 +293,7 @@ export const HowWeWorkPage: React.FC = () => {
               const Icon = STEP_ICONS[idx % STEP_ICONS.length];
               const actorChip = actorChipStyle(st.actor);
               const isPaymentStep = st.num === '06' || st.num === '07';
+              const stepPhoto = stepPhotoMap[st.num];
 
               return (
                 <motion.li
@@ -197,7 +302,7 @@ export const HowWeWorkPage: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.42, ease: EASE_EDITORIAL }}
-                  className="relative rounded-2xl border border-[#C82F1B]/14 bg-[#FFFDFB] p-5 shadow-sm sm:p-7"
+                  className="relative rounded-2xl border border-[#CC2E18]/14 bg-[#FFFFFF] p-5 shadow-sm sm:p-7"
                 >
                   {/* Animated milestone node with icon */}
                   <motion.span
@@ -206,17 +311,17 @@ export const HowWeWorkPage: React.FC = () => {
                     whileInView={{ scale: 1 }}
                     viewport={{ once: true, amount: 0.4 }}
                     transition={{ duration: 0.35, ease: EASE_EDITORIAL }}
-                    className="absolute -left-10 top-6 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#C82F1B] bg-[#FFF8F0] text-[#C82F1B] shadow-sm sm:-left-[50px] sm:h-10 sm:w-10"
+                    className="absolute -left-10 top-6 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#CC2E18] bg-[#FAFAFA] text-[#CC2E18] shadow-sm sm:-left-[50px] sm:h-10 sm:w-10"
                   >
                     <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                   </motion.span>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#C82F1B]/10 pb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#CC2E18]/10 pb-4">
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="font-editorial tabular-nums text-lg font-semibold italic text-[#C82F1B]">
+                      <span className="font-editorial tabular-nums text-lg font-semibold italic text-[#CC2E18]">
                         {st.num}
                       </span>
-                      <h2 className="text-xl font-semibold text-[#231917] sm:text-2xl">
+                      <h2 className="text-xl font-semibold text-[#111111] sm:text-2xl">
                         {st.title}
                       </h2>
                     </div>
@@ -233,37 +338,57 @@ export const HowWeWorkPage: React.FC = () => {
                         <span>{actorChip.label}</span>
                       </span>
 
-                      <span className="tabular-nums text-xs font-medium text-[#6B5A55]">
+                      <span className="tabular-nums text-xs font-medium text-[#5A5F66]">
                         {dict.howWeWork.timingLabel}: {st.timing}
                       </span>
                     </div>
                   </div>
 
-                  <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <div className="rounded-xl bg-[#FCE8E0]/55 p-4">
-                      <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C82F1B]">
-                        {dict.howWeWork.whatWeDoLabel}
-                      </span>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#231917]">
-                        {st.whatWeDo}
-                      </p>
+                  <div
+                    className={`mt-4 grid grid-cols-1 gap-4 ${
+                      stepPhoto ? 'lg:grid-cols-12 lg:items-stretch' : 'md:grid-cols-2'
+                    }`}
+                  >
+                    <div
+                      className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${
+                        stepPhoto ? 'lg:col-span-8' : 'md:col-span-2'
+                      }`}
+                    >
+                      <div className="rounded-xl bg-[#F3F4F6]/55 p-4">
+                        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#CC2E18]">
+                          {dict.howWeWork.whatWeDoLabel}
+                        </span>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#111111]">
+                          {st.whatWeDo}
+                        </p>
+                      </div>
+
+                      <div className="rounded-xl border border-[#CC2E18]/10 bg-[#FAFAFA] p-4">
+                        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5A5F66]">
+                          {dict.howWeWork.whatYouDoLabel}
+                        </span>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#111111]">
+                          {st.whatYouDo}
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="rounded-xl border border-[#C82F1B]/10 bg-[#FFF8F0] p-4">
-                      <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6B5A55]">
-                        {dict.howWeWork.whatYouDoLabel}
-                      </span>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#231917]">
-                        {st.whatYouDo}
-                      </p>
-                    </div>
+                    {stepPhoto && (
+                      <div className="overflow-hidden rounded-xl lg:col-span-4">
+                        <ImageWithFallback
+                          src={stepPhoto.src}
+                          alt={stepPhoto.alt[lang]}
+                          aspectClass="aspect-[16/10] lg:h-full lg:aspect-auto"
+                        />
+                      </div>
+                    )}
                   </div>
 
                   {/* Credit card info inside DP step */}
                   {st.num === '06' && (
-                    <div className="mt-4 flex flex-col gap-3 rounded-xl border border-[#C82F1B]/15 bg-[#FFF8F0] p-4 sm:flex-row sm:items-center sm:justify-between">
-                      <div className="text-xs leading-relaxed text-[#6B5A55]">
-                        <p className="font-semibold text-[#231917]">
+                    <div className="mt-4 flex flex-col gap-3 rounded-xl border border-[#CC2E18]/15 bg-[#FAFAFA] p-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="text-xs leading-relaxed text-[#5A5F66]">
+                        <p className="font-semibold text-[#111111]">
                           {dict.payment.howYouPayIntro}
                         </p>
                         <p className="mt-1">{SITE_CONFIG.payment.securityCopy[lang]}</p>
@@ -274,7 +399,7 @@ export const HowWeWorkPage: React.FC = () => {
 
                   {/* Last-minute edge case callout on Final Payment step */}
                   {isPaymentStep && st.num === '07' && (
-                    <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#B7791F]/35 bg-[#FEF8EC] p-3.5 text-xs leading-relaxed text-[#231917]">
+                    <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#B7791F]/35 bg-[#FEF8EC] p-3.5 text-xs leading-relaxed text-[#111111]">
                       <AlertTriangle
                         className="mt-0.5 h-4 w-4 shrink-0 text-[#B7791F]"
                         aria-hidden="true"
@@ -290,13 +415,13 @@ export const HowWeWorkPage: React.FC = () => {
       </section>
 
       {/* 3. PAYMENT TIMELINE BAR & INTERACTIVE PAYMENT DATE CALCULATOR (Rose-100 Band) */}
-      <SectionDivider variant="arch" topColor="#FFF8F0" bottomColor="#FCE8E0" />
-      <section className="bg-[#FCE8E0] py-14 lg:py-20">
+      <SectionDivider variant="arch" topColor="#FAFAFA" bottomColor="#F3F4F6" />
+      <section className="bg-[#F3F4F6] py-14 lg:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           {/* Payment Timeline Milestone Bar */}
-          <div className="rounded-2xl border border-[#C82F1B]/15 bg-[#FFFDFB] p-6 shadow-sm sm:p-8">
+          <div className="rounded-2xl border border-[#CC2E18]/15 bg-[#FFFFFF] p-6 shadow-sm sm:p-8">
             <EyebrowLabel>{dict.payment.stripTitle}</EyebrowLabel>
-            <h2 className="mt-1.5 text-2xl font-semibold text-[#231917]">
+            <h2 className="mt-1.5 text-2xl font-semibold text-[#111111]">
               {dict.howWeWork.timelineTitle}
             </h2>
 
@@ -304,17 +429,17 @@ export const HowWeWorkPage: React.FC = () => {
               {dict.howWeWork.timelineMilestones.map((label, idx) => (
                 <div
                   key={idx}
-                  className="relative flex flex-col justify-between rounded-xl border border-[#C82F1B]/14 bg-[#FFF8F0] p-4"
+                  className="relative flex flex-col justify-between rounded-xl border border-[#CC2E18]/14 bg-[#FAFAFA] p-4"
                 >
-                  <span className="font-editorial tabular-nums text-xs font-semibold italic text-[#C82F1B]">
+                  <span className="font-editorial tabular-nums text-xs font-semibold italic text-[#CC2E18]">
                     0{idx + 1}
                   </span>
-                  <span className="mt-2 text-sm font-semibold text-[#231917]">{label}</span>
+                  <span className="mt-2 text-sm font-semibold text-[#111111]">{label}</span>
                 </div>
               ))}
             </div>
 
-            <div className="mt-6 flex flex-col gap-3 border-t border-[#C82F1B]/12 pt-5 text-xs text-[#6B5A55] sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-6 flex flex-col gap-3 border-t border-[#CC2E18]/12 pt-5 text-xs text-[#5A5F66] sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-1">
                 <p>{SITE_CONFIG.payment.surchargeNote[lang]}</p>
                 <p>{SITE_CONFIG.payment.installmentsNote[lang]}</p>
@@ -325,23 +450,23 @@ export const HowWeWorkPage: React.FC = () => {
           </div>
 
           {/* Interactive Payment Date Calculator */}
-          <div className="mt-8 rounded-2xl border border-[#E5B466]/30 bg-[#2B0B08] p-6 text-[#FFF8F0] shadow-xl sm:p-8">
+          <div className="mt-8 rounded-2xl border border-[#FF8A75]/30 bg-[#121316] p-6 text-[#FAFAFA] shadow-xl sm:p-8">
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <EyebrowLabel tone="champagne">
                   {lang === 'id' ? 'Simulasi Tanggal' : 'Date Planner'}
                 </EyebrowLabel>
-                <h2 className="mt-2 text-2xl font-semibold text-[#FFF8F0]">
+                <h2 className="mt-2 text-2xl font-semibold text-[#FAFAFA]">
                   {dict.howWeWork.calculatorTitle}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#FCE8E0]/80">
+                <p className="mt-2 text-sm leading-relaxed text-[#F3F4F6]/80">
                   {dict.howWeWork.calculatorSubtitle}
                 </p>
 
                 <div className="mt-5">
                   <label
                     htmlFor="calc-departure-date"
-                    className="mb-1.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#E5B466]"
+                    className="mb-1.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#FF8A75]"
                   >
                     <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{dict.howWeWork.calculatorDateLabel}</span>
@@ -351,7 +476,7 @@ export const HowWeWorkPage: React.FC = () => {
                     type="date"
                     value={departureDateStr}
                     onChange={(e) => setDepartureDateStr(e.target.value)}
-                    className="min-h-[48px] w-full rounded-xl border border-[#E5B466]/40 bg-[#7C180D] px-4 text-sm font-semibold text-[#FFF8F0]"
+                    className="min-h-[48px] w-full rounded-xl border border-[#FF8A75]/40 bg-[#1B1E24] px-4 text-sm font-semibold text-[#FAFAFA]"
                   />
                 </div>
               </div>
@@ -360,29 +485,29 @@ export const HowWeWorkPage: React.FC = () => {
                 {calcResult && calcResult.isPast ? (
                   <div
                     role="status"
-                    className="rounded-xl border border-[#B7791F]/50 bg-[#7C180D]/70 p-6 text-sm text-[#FCE8E0]"
+                    className="rounded-xl border border-[#B7791F]/50 bg-[#1B1E24]/70 p-6 text-sm text-[#F3F4F6]"
                   >
                     {dict.howWeWork.calculatorPastMsg}
                   </div>
                 ) : calcResult && calcResult.isUnder30Days ? (
                   <div
                     role="status"
-                    className="space-y-4 rounded-xl border border-[#E5B466]/45 bg-[#7C180D]/75 p-6"
+                    className="space-y-4 rounded-xl border border-[#FF8A75]/45 bg-[#1B1E24]/75 p-6"
                   >
                     <div className="flex items-start gap-3">
                       <AlertTriangle
-                        className="mt-0.5 h-5 w-5 shrink-0 text-[#E5B466]"
+                        className="mt-0.5 h-5 w-5 shrink-0 text-[#FF8A75]"
                         aria-hidden="true"
                       />
-                      <p className="text-sm font-medium leading-relaxed text-[#FFF8F0]">
+                      <p className="text-sm font-medium leading-relaxed text-[#FAFAFA]">
                         {dict.howWeWork.calculatorUrgentMsg}
                       </p>
                     </div>
-                    <div className="border-t border-[#FFF8F0]/15 pt-4">
-                      <span className="block text-xs uppercase tracking-wider text-[#E5B466]">
+                    <div className="border-t border-[#FAFAFA]/15 pt-4">
+                      <span className="block text-xs uppercase tracking-wider text-[#FF8A75]">
                         {dict.howWeWork.calculatorZoomLabel}
                       </span>
-                      <p className="tabular-nums mt-1 text-base font-semibold text-[#FFF8F0]">
+                      <p className="tabular-nums mt-1 text-base font-semibold text-[#FAFAFA]">
                         {lang === 'id'
                           ? 'Segera dijadwalkan sebelum terbang'
                           : 'Scheduled immediately once bookings are confirmed'}
@@ -391,20 +516,20 @@ export const HowWeWorkPage: React.FC = () => {
                   </div>
                 ) : calcResult ? (
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div className="rounded-xl border border-[#E5B466]/30 bg-[#7C180D]/70 p-5">
-                      <span className="block text-xs font-semibold uppercase tracking-wider text-[#E5B466]">
+                    <div className="rounded-xl border border-[#FF8A75]/30 bg-[#1B1E24]/70 p-5">
+                      <span className="block text-xs font-semibold uppercase tracking-wider text-[#FF8A75]">
                         {dict.howWeWork.calculatorPaymentLabel}
                       </span>
-                      <p className="tabular-nums mt-2 font-editorial text-2xl font-semibold text-[#FFF8F0]">
+                      <p className="tabular-nums mt-2 font-editorial text-2xl font-semibold text-[#FAFAFA]">
                         {calcResult.finalPayFormatted}
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-[#E5B466]/30 bg-[#7C180D]/70 p-5">
-                      <span className="block text-xs font-semibold uppercase tracking-wider text-[#E5B466]">
+                    <div className="rounded-xl border border-[#FF8A75]/30 bg-[#1B1E24]/70 p-5">
+                      <span className="block text-xs font-semibold uppercase tracking-wider text-[#FF8A75]">
                         {dict.howWeWork.calculatorZoomLabel}
                       </span>
-                      <p className="tabular-nums mt-2 font-editorial text-lg font-semibold leading-snug text-[#FFF8F0]">
+                      <p className="tabular-nums mt-2 font-editorial text-lg font-semibold leading-snug text-[#FAFAFA]">
                         {calcResult.zoomRangeFormatted}
                       </p>
                     </div>
@@ -422,16 +547,16 @@ export const HowWeWorkPage: React.FC = () => {
                 e.preventDefault();
                 navigate('rancang-trip');
               }}
-              className="inline-flex min-h-[50px] items-center gap-2 rounded-xl bg-[#C82F1B] px-6 py-3 text-base font-semibold text-[#FFF8F0] shadow-md hover:bg-[#7C180D]"
+              className="inline-flex min-h-[50px] items-center gap-2 rounded-xl bg-[#CC2E18] px-6 py-3 text-base font-semibold text-[#FAFAFA] shadow-md hover:bg-[#1B1E24]"
             >
               <span>{dict.common.planMyTrip}</span>
-              <ArrowRight className="h-4 w-4 text-[#E5B466]" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 text-[#FF8A75]" aria-hidden="true" />
             </MagneticButton>
             <a
               href={buildWhatsAppUrl(getTopicWhatsAppMessage(lang, 'tailor'))}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[50px] items-center rounded-xl border border-[#C82F1B] bg-[#FFFDFB] px-6 py-3 text-base font-medium text-[#C82F1B] hover:bg-[#FFF8F0]"
+              className="inline-flex min-h-[50px] items-center rounded-xl border border-[#CC2E18] bg-[#FFFFFF] px-6 py-3 text-base font-medium text-[#CC2E18] hover:bg-[#FAFAFA]"
             >
               {dict.common.chatWithUs}
             </a>

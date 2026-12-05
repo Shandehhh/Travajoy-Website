@@ -72,16 +72,56 @@ export interface TravelPackage {
   medicalMeta?: MedicalMeta;
 }
 
+export interface DestinationQuickFacts {
+  flightTime: LocalizedText;
+  timeDiff: LocalizedText;
+  currency: LocalizedText;
+  plugType: LocalizedText;
+  language: LocalizedText;
+  idealDuration: LocalizedText;
+  bestMonthsSummary: LocalizedText;
+}
+
+export interface DestinationSpot {
+  id: string;
+  name: LocalizedText;
+  areaLabel: LocalizedText;
+  lonLat: [number, number];
+  recommendedNights: LocalizedText;
+  bestFor: LocalizedText;
+  summary: LocalizedText;
+  accessNote: LocalizedText;
+}
+
+export type MonthRating = 'ideal' | 'good' | 'caution';
+
+export interface MonthSuitability {
+  monthIndex: number; // 0..11
+  rating: MonthRating;
+  note: LocalizedText;
+}
+
+export interface DestinationMapBounds {
+  minLon: number;
+  maxLon: number;
+  minLat: number;
+  maxLat: number;
+}
+
 export interface DestinationInfo {
   id: CountryId;
   slug: string;
   name: LocalizedText;
   tagline: LocalizedText;
   intro: LocalizedText;
+  quickFacts: DestinationQuickFacts;
+  mapBounds: DestinationMapBounds;
+  featuredSpots: DestinationSpot[];
   whyGo: {
     title: LocalizedText;
     detail: LocalizedText;
   }[];
+  monthlyCalendar: MonthSuitability[];
   seasons: {
     season: LocalizedText;
     months: LocalizedText;
@@ -92,6 +132,9 @@ export interface DestinationInfo {
     visa: LocalizedText;
     weather: LocalizedText;
     transport: LocalizedText;
+    foodAndHalal: LocalizedText;
+    moneyAndTipping: LocalizedText;
+    bookingAndMistake: LocalizedText;
     drivingOrSeasonNote?: LocalizedText;
   };
   heroImage: string;

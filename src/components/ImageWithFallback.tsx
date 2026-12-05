@@ -32,7 +32,7 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#FCE8E0] ${aspectClass} ${maskClass} ${className}`}
+      className={`relative overflow-hidden bg-[#F3F4F6] ${aspectClass} ${maskClass} ${className}`}
     >
       {!errored ? (
         <img
@@ -48,15 +48,15 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
           } ${imgClassName}`}
         />
       ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#FCE8E0] px-4 text-center text-[#C82F1B]">
+        <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#F3F4F6] px-4 text-center text-[#CC2E18]">
           <Compass className="h-7 w-7 opacity-65" strokeWidth={1.5} />
-          <span className="max-w-xs text-xs font-medium text-[#6B5A55]">{alt}</span>
+          <span className="max-w-xs text-xs font-medium text-[#5A5F66]">{alt}</span>
         </div>
       )}
       {!loaded && !errored && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-br from-[#FCE8E0] via-[#F4CFC2] to-[#FCE8E0]"
+          className="absolute inset-0 bg-gradient-to-br from-[#F3F4F6] via-[#E5E7EB] to-[#F3F4F6]"
         />
       )}
     </div>

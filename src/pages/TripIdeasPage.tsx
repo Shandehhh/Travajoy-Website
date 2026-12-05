@@ -118,28 +118,28 @@ export const TripIdeasPage: React.FC = () => {
       <div className="max-w-2xl">
         <EyebrowLabel>{lang === 'id' ? 'Draf Awal' : 'Quick Sketch'}</EyebrowLabel>
         <h1
-          className="mt-2 font-semibold text-[#231917]"
+          className="mt-2 font-semibold text-[#111111]"
           style={{ fontSize: 'clamp(2.1rem, 3.6vw, 3rem)' }}
         >
           {dict.tripIdeas.title}
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-[#6B5A55]">{dict.tripIdeas.subtitle}</p>
+        <p className="mt-3 text-base leading-relaxed text-[#5A5F66]">{dict.tripIdeas.subtitle}</p>
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <form
           onSubmit={handleGenerate}
-          className="space-y-5 rounded-2xl border border-[#C82F1B]/14 bg-[#FFFDFB] p-6 shadow-sm lg:col-span-5"
+          className="space-y-5 rounded-2xl border border-[#CC2E18]/14 bg-[#FFFFFF] p-6 shadow-sm lg:col-span-5"
         >
           <div>
-            <label htmlFor="idea-dest" className="mb-1.5 block text-sm font-medium text-[#231917]">
+            <label htmlFor="idea-dest" className="mb-1.5 block text-sm font-medium text-[#111111]">
               {dict.tripIdeas.destLabel}
             </label>
             <select
               id="idea-dest"
               value={destination}
               onChange={(e) => setDestination(e.target.value as CountryId)}
-              className="min-h-[48px] w-full rounded-xl border border-[#C82F1B]/15 bg-[#FFF8F0] px-3.5 text-sm"
+              className="min-h-[48px] w-full rounded-xl border border-[#CC2E18]/15 bg-[#FAFAFA] px-3.5 text-sm"
             >
               {DESTINATIONS.map((d) => (
                 <option key={d.id} value={d.id}>
@@ -151,10 +151,10 @@ export const TripIdeasPage: React.FC = () => {
 
           <div>
             <div className="flex items-center justify-between">
-              <label htmlFor="idea-days" className="text-sm font-medium text-[#231917]">
+              <label htmlFor="idea-days" className="text-sm font-medium text-[#111111]">
                 {dict.tripIdeas.daysLabel}
               </label>
-              <span className="tabular-nums text-sm font-semibold text-[#C82F1B]">
+              <span className="tabular-nums text-sm font-semibold text-[#CC2E18]">
                 {days} {dict.common.days}
               </span>
             </div>
@@ -165,19 +165,19 @@ export const TripIdeasPage: React.FC = () => {
               max={12}
               value={days}
               onChange={(e) => setDays(Number(e.target.value))}
-              className="mt-2 h-2 w-full accent-[#C82F1B]"
+              className="mt-2 h-2 w-full accent-[#CC2E18]"
             />
           </div>
 
           <div>
-            <label htmlFor="idea-budget" className="mb-1.5 block text-sm font-medium text-[#231917]">
+            <label htmlFor="idea-budget" className="mb-1.5 block text-sm font-medium text-[#111111]">
               {dict.tripIdeas.budgetLabel}
             </label>
             <select
               id="idea-budget"
               value={budget}
               onChange={(e) => setBudget(e.target.value)}
-              className="min-h-[48px] w-full rounded-xl border border-[#C82F1B]/15 bg-[#FFF8F0] px-3.5 text-sm"
+              className="min-h-[48px] w-full rounded-xl border border-[#CC2E18]/15 bg-[#FAFAFA] px-3.5 text-sm"
             >
               <option value={lang === 'id' ? 'Rp 20 - 30 juta / orang' : 'IDR 20 - 30M / person'}>
                 {lang === 'id' ? 'Rp 20 - 30 juta / orang' : 'IDR 20 - 30M / person'}
@@ -196,14 +196,14 @@ export const TripIdeasPage: React.FC = () => {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="idea-comp" className="mb-1.5 block text-xs font-medium text-[#6B5A55]">
+              <label htmlFor="idea-comp" className="mb-1.5 block text-xs font-medium text-[#5A5F66]">
                 {dict.tripIdeas.companionsLabel}
               </label>
               <select
                 id="idea-comp"
                 value={companions}
                 onChange={(e) => setCompanions(e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-[#C82F1B]/15 bg-[#FFF8F0] px-3 text-sm"
+                className="min-h-[44px] w-full rounded-xl border border-[#CC2E18]/15 bg-[#FAFAFA] px-3 text-sm"
               >
                 <option value={lang === 'id' ? 'Solo' : 'Solo'}>Solo</option>
                 <option value={lang === 'id' ? 'Pasangan' : 'Couple'}>
@@ -218,14 +218,14 @@ export const TripIdeasPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label htmlFor="idea-pace" className="mb-1.5 block text-xs font-medium text-[#6B5A55]">
+              <label htmlFor="idea-pace" className="mb-1.5 block text-xs font-medium text-[#5A5F66]">
                 {dict.tripIdeas.paceLabel}
               </label>
               <select
                 id="idea-pace"
                 value={pace}
                 onChange={(e) => setPace(e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-[#C82F1B]/15 bg-[#FFF8F0] px-3 text-sm"
+                className="min-h-[44px] w-full rounded-xl border border-[#CC2E18]/15 bg-[#FAFAFA] px-3 text-sm"
               >
                 {dict.customForm.paces.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -237,7 +237,7 @@ export const TripIdeasPage: React.FC = () => {
           </div>
 
           <div>
-            <span className="mb-2 block text-xs font-medium text-[#6B5A55]">
+            <span className="mb-2 block text-xs font-medium text-[#5A5F66]">
               {dict.tripIdeas.interestsLabel}
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -250,8 +250,8 @@ export const TripIdeasPage: React.FC = () => {
                     onClick={() => toggleInterest(opt)}
                     className={`min-h-[36px] rounded-lg border px-2.5 py-1 text-xs font-medium ${
                       active
-                        ? 'border-[#C82F1B] bg-[#C82F1B] text-[#FFF8F0]'
-                        : 'border-[#C82F1B]/15 bg-[#FFF8F0] text-[#231917]'
+                        ? 'border-[#CC2E18] bg-[#CC2E18] text-[#FAFAFA]'
+                        : 'border-[#CC2E18]/15 bg-[#FAFAFA] text-[#111111]'
                     }`}
                   >
                     {opt}
@@ -264,7 +264,7 @@ export const TripIdeasPage: React.FC = () => {
           <MagneticButton
             type="submit"
             disabled={loading}
-            className="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#C82F1B] px-5 py-3 text-sm font-medium text-[#FFF8F0] shadow-sm hover:bg-[#7C180D] disabled:opacity-60"
+            className="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#CC2E18] px-5 py-3 text-sm font-medium text-[#FAFAFA] shadow-sm hover:bg-[#1B1E24] disabled:opacity-60"
           >
             {loading ? dict.tripIdeas.generating : dict.tripIdeas.generateBtn}
           </MagneticButton>
@@ -272,22 +272,22 @@ export const TripIdeasPage: React.FC = () => {
 
         <div className="lg:col-span-7">
           {loading && (
-            <div className="space-y-4 rounded-2xl border border-[#C82F1B]/14 bg-[#FFFDFB] p-6">
-              <div className="h-6 w-2/3 rounded bg-[#FCE8E0]" />
-              <div className="h-4 w-full rounded bg-[#FCE8E0]" />
-              <div className="h-4 w-5/6 rounded bg-[#FCE8E0]" />
-              <div className="h-24 w-full rounded bg-[#FCE8E0]" />
+            <div className="space-y-4 rounded-2xl border border-[#CC2E18]/14 bg-[#FFFFFF] p-6">
+              <div className="h-6 w-2/3 rounded bg-[#F3F4F6]" />
+              <div className="h-4 w-full rounded bg-[#F3F4F6]" />
+              <div className="h-4 w-5/6 rounded bg-[#F3F4F6]" />
+              <div className="h-24 w-full rounded bg-[#F3F4F6]" />
             </div>
           )}
 
           {errorMsg && (
-            <div className="rounded-2xl border border-[#C82F1B]/25 bg-[#FFFDFB] p-6">
-              <p className="text-sm font-medium text-[#C82F1B]">{errorMsg}</p>
+            <div className="rounded-2xl border border-[#CC2E18]/25 bg-[#FFFFFF] p-6">
+              <p className="text-sm font-medium text-[#CC2E18]">{errorMsg}</p>
               <a
                 href={buildWhatsAppUrl(waMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-[#C82F1B] px-4 py-2 text-sm font-medium text-[#FFF8F0]"
+                className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-[#CC2E18] px-4 py-2 text-sm font-medium text-[#FAFAFA]"
               >
                 {dict.tripIdeas.talkConsultant}
               </a>
@@ -295,36 +295,36 @@ export const TripIdeasPage: React.FC = () => {
           )}
 
           {!loading && !errorMsg && !idea && (
-            <div className="flex h-full min-h-[280px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#C82F1B]/25 bg-[#FCE8E0]/45 p-8 text-center">
-              <Compass className="h-8 w-8 text-[#C82F1B]/70" strokeWidth={1.5} />
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-[#6B5A55]">
+            <div className="flex h-full min-h-[280px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#CC2E18]/25 bg-[#F3F4F6]/45 p-8 text-center">
+              <Compass className="h-8 w-8 text-[#CC2E18]/70" strokeWidth={1.5} />
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-[#5A5F66]">
                 {dict.tripIdeas.disclaimer}
               </p>
             </div>
           )}
 
           {idea && (
-            <div className="rounded-2xl border border-[#C82F1B]/15 bg-[#FFFDFB] p-6 shadow-sm sm:p-8">
-              <div className="flex items-start gap-2.5 rounded-xl bg-[#FCE8E0] p-3.5 text-xs font-medium text-[#231917]">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#C82F1B]" />
+            <div className="rounded-2xl border border-[#CC2E18]/15 bg-[#FFFFFF] p-6 shadow-sm sm:p-8">
+              <div className="flex items-start gap-2.5 rounded-xl bg-[#F3F4F6] p-3.5 text-xs font-medium text-[#111111]">
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#CC2E18]" />
                 <span>{dict.tripIdeas.disclaimer}</span>
               </div>
 
-              <h2 className="mt-5 text-2xl font-semibold text-[#231917]">{idea.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#6B5A55]">{idea.overview}</p>
+              <h2 className="mt-5 text-2xl font-semibold text-[#111111]">{idea.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#5A5F66]">{idea.overview}</p>
 
-              <div className="mt-4 grid grid-cols-1 gap-3 rounded-xl bg-[#FFF8F0] p-4 text-xs sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-3 rounded-xl bg-[#FAFAFA] p-4 text-xs sm:grid-cols-2">
                 <div>
-                  <span className="font-semibold text-[#C82F1B]">
+                  <span className="font-semibold text-[#CC2E18]">
                     {lang === 'id' ? 'Catatan musim' : 'Seasonal note'}
                   </span>
-                  <p className="mt-1 text-[#6B5A55]">{idea.bestMonthsNote}</p>
+                  <p className="mt-1 text-[#5A5F66]">{idea.bestMonthsNote}</p>
                 </div>
                 <div>
-                  <span className="font-semibold text-[#C82F1B]">
+                  <span className="font-semibold text-[#CC2E18]">
                     {lang === 'id' ? 'Detail praktis' : 'Practical tip'}
                   </span>
-                  <p className="mt-1 text-[#6B5A55]">{idea.practicalTip}</p>
+                  <p className="mt-1 text-[#5A5F66]">{idea.practicalTip}</p>
                 </div>
               </div>
 
@@ -332,33 +332,33 @@ export const TripIdeasPage: React.FC = () => {
                 {idea.days.map((d) => (
                   <li
                     key={d.day}
-                    className="rounded-xl border border-[#C82F1B]/12 bg-[#FFF8F0]/65 p-4"
+                    className="rounded-xl border border-[#CC2E18]/12 bg-[#FAFAFA]/65 p-4"
                   >
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#C82F1B]">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#CC2E18]">
                       <span className="tabular-nums">
                         {dict.common.day} {d.day}
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>{d.location}</span>
                     </div>
-                    <p className="mt-1 text-sm leading-relaxed text-[#231917]">{d.summary}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-[#111111]">{d.summary}</p>
                   </li>
                 ))}
               </ol>
 
-              <div className="mt-6 flex flex-wrap gap-3 border-t border-[#C82F1B]/12 pt-5">
+              <div className="mt-6 flex flex-wrap gap-3 border-t border-[#CC2E18]/12 pt-5">
                 <MagneticButton
                   href={buildWhatsAppUrl(waMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] items-center rounded-xl bg-[#C82F1B] px-5 py-2.5 text-sm font-medium text-[#FFF8F0] hover:bg-[#7C180D]"
+                  className="inline-flex min-h-[46px] items-center rounded-xl bg-[#CC2E18] px-5 py-2.5 text-sm font-medium text-[#FAFAFA] hover:bg-[#1B1E24]"
                 >
                   {dict.tripIdeas.talkConsultant}
                 </MagneticButton>
                 <button
                   type="button"
                   onClick={carryIntoCustomForm}
-                  className="inline-flex min-h-[46px] items-center gap-1.5 rounded-xl border border-[#C82F1B] px-4 py-2.5 text-sm font-medium text-[#C82F1B]"
+                  className="inline-flex min-h-[46px] items-center gap-1.5 rounded-xl border border-[#CC2E18] px-4 py-2.5 text-sm font-medium text-[#CC2E18]"
                 >
                   <span>{dict.tripIdeas.turnIntoCustom}</span>
                   <ArrowRight className="h-4 w-4" />

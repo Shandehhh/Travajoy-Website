@@ -16,17 +16,17 @@ export const OpenTripStatusBadge: React.FC<{
 
   const styles: Record<OpenTripComputedStatus, string> = {
     confirmed: 'border-[#2E7D5B]/30 bg-[#E8F4EE] text-[#2E7D5B]',
-    open: 'border-[#C82F1B]/20 bg-[#FCE8E0] text-[#C82F1B]',
+    open: 'border-[#CC2E18]/25 bg-[#FDECE8] text-[#CC2E18]',
     few_seats: 'border-[#B7791F]/35 bg-[#FDF5E6] text-[#925E12]',
-    full: 'border-[#6B5A55]/30 bg-[#EFEAE7] text-[#4E4441]',
-    coming_soon: 'border-[#231917]/15 bg-[#FFF8F0] text-[#6B5A55]',
+    full: 'border-[#5A5F66]/30 bg-[#EFEAE7] text-[#4E4441]',
+    coming_soon: 'border-[#111111]/15 bg-[#FAFAFA] text-[#5A5F66]',
   };
 
   const dotColors: Record<OpenTripComputedStatus, string> = {
     confirmed: '#2E7D5B',
-    open: '#C82F1B',
+    open: '#CC2E18',
     few_seats: '#B7791F',
-    full: '#6B5A55',
+    full: '#5A5F66',
     coming_soon: '#9CA3AF',
   };
 

@@ -198,7 +198,7 @@ export const WorldMapSection: React.FC = () => {
 
   return (
     <section
-      className="relative overflow-hidden bg-[#2B0B08] py-16 text-[#FFF8F0] lg:py-24"
+      className="relative overflow-hidden bg-[#121316] py-16 text-[#FAFAFA] lg:py-24"
       style={{ backgroundImage: GRADIENTS.darkMesh }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -208,36 +208,36 @@ export const WorldMapSection: React.FC = () => {
               {lang === 'id' ? 'Jangkauan Rute Dari Indonesia' : 'Routes From Jakarta & Bali'}
             </EyebrowLabel>
             <h2
-              className="mt-2 font-semibold text-[#FFF8F0]"
+              className="mt-2 font-semibold text-[#FAFAFA]"
               style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)' }}
             >
               {lang === 'id' ? (
                 <>
-                  Enam wilayah yang kami{' '}
-                  <em className="font-normal italic text-[#E5B466]">pegang langsung</em>
+                  Enam kawasan yang benar-benar kami{' '}
+                  <em className="font-normal italic text-[#FF8A75]">kuasai</em>
                 </>
               ) : (
                 <>
                   Six regions we know{' '}
-                  <em className="font-normal italic text-[#E5B466]">firsthand</em>
+                  <em className="font-normal italic text-[#FF8A75]">inside out</em>
                 </>
               )}
             </h2>
           </div>
-          <p className="max-w-md text-sm text-[#FCE8E0]/80">
+          <p className="max-w-md text-sm text-[#F3F4F6]/80">
             {lang === 'id'
-              ? 'Klik langsung negara di peta atau pilih rute di bawah untuk melihat jarak penerbangan, kode bandara, dan jadwal terdekat.'
-              : 'Click any highlighted region or destination pin to inspect great-circle distance, gateway codes, and upcoming departures.'}
+              ? 'Pilih kawasan di peta untuk cek estimasi jam terbang dari Jakarta/Bali, kode bandara utama, dan rute paling diminati tamu kami.'
+              : 'Select any highlighted region to check flight hours from Indonesia, main gateways, and the routes our guests ask for most.'}
           </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
           {/* Real Natural Earth SVG Atlas */}
-          <div className="relative rounded-2xl border border-[#E5B466]/22 bg-[#1D0604]/75 p-3.5 shadow-[0_24px_50px_-14px_rgba(15,3,2,0.65)] backdrop-blur-sm sm:p-5 lg:col-span-7">
+          <div className="relative rounded-2xl border border-[#FF8A75]/22 bg-[#16191E]/85 p-3.5 shadow-[0_24px_50px_-14px_rgba(10,12,16,0.65)] backdrop-blur-sm sm:p-5 lg:col-span-7">
             {/* Top atlas telemetry strip */}
             <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 px-1">
-              <div className="inline-flex items-center gap-2 text-[11px] font-medium tracking-wide text-[#FCE8E0]/80">
-                <Compass className="h-3.5 w-3.5 text-[#E5B466]" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 text-[11px] font-medium tracking-wide text-[#F3F4F6]/80">
+                <Compass className="h-3.5 w-3.5 text-[#FF8A75]" aria-hidden="true" />
                 <span className="tabular-nums font-mono">
                   CGK → {AIRPORT_CODES[activeRoute.id]} · ~{formatKm(activeRoute.distanceKm)} km ·{' '}
                   {activeRoute.approxHours[lang]}
@@ -247,24 +247,24 @@ export const WorldMapSection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setZoomed((z) => !z)}
-                className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-[#E5B466]/30 bg-[#2B0B08]/90 px-2.5 py-1 text-[11px] font-medium text-[#FEEDD6] transition-colors hover:border-[#E5B466] hover:bg-[#7C180D]"
+                className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-[#FF8A75]/30 bg-[#121316]/90 px-2.5 py-1 text-[11px] font-medium text-[#FFFFFF] transition-colors hover:border-[#FF8A75] hover:bg-[#1B1E24]"
                 aria-pressed={zoomed}
               >
                 {zoomed ? (
                   <>
-                    <ZoomOut className="h-3.5 w-3.5 text-[#E5B466]" aria-hidden="true" />
+                    <ZoomOut className="h-3.5 w-3.5 text-[#FF8A75]" aria-hidden="true" />
                     <span>{lang === 'id' ? 'Lihat Dunia' : 'Full Atlas'}</span>
                   </>
                 ) : (
                   <>
-                    <ZoomIn className="h-3.5 w-3.5 text-[#E5B466]" aria-hidden="true" />
+                    <ZoomIn className="h-3.5 w-3.5 text-[#FF8A75]" aria-hidden="true" />
                     <span>{lang === 'id' ? 'Perbesar Rute' : 'Focus Route'}</span>
                   </>
                 )}
               </button>
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-[#E5B466]/15 bg-[#240806]">
+            <div className="overflow-hidden rounded-xl border border-[#FF8A75]/15 bg-[#0F1115]">
               <svg
                 viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
                 className="block h-auto w-full select-none"
@@ -280,9 +280,9 @@ export const WorldMapSection: React.FC = () => {
                     <path d={cartography.spherePath} />
                   </clipPath>
                   <radialGradient id="travajoy-ocean-grad" cx="46%" cy="50%" r="65%">
-                    <stop offset="0%" stopColor="#4A110B" stopOpacity="0.55" />
-                    <stop offset="65%" stopColor="#2B0B08" stopOpacity="0.88" />
-                    <stop offset="100%" stopColor="#170403" stopOpacity="0.98" />
+                    <stop offset="0%" stopColor="#261412" stopOpacity="0.62" />
+                    <stop offset="65%" stopColor="#121316" stopOpacity="0.90" />
+                    <stop offset="100%" stopColor="#0A0B0E" stopOpacity="0.98" />
                   </radialGradient>
                 </defs>
 
@@ -303,7 +303,7 @@ export const WorldMapSection: React.FC = () => {
                   <path
                     d={cartography.spherePath}
                     fill="url(#travajoy-ocean-grad)"
-                    stroke="rgba(229, 180, 102, 0.25)"
+                    stroke="rgba(255,138,117, 0.25)"
                     strokeWidth="1"
                   />
 
@@ -312,7 +312,7 @@ export const WorldMapSection: React.FC = () => {
                     <path
                       d={cartography.graticulePath}
                       fill="none"
-                      stroke="rgba(229, 180, 102, 0.09)"
+                      stroke="rgba(255,138,117, 0.09)"
                       strokeWidth="0.65"
                       strokeDasharray="2 3"
                     />
@@ -325,25 +325,25 @@ export const WorldMapSection: React.FC = () => {
                         const isSelectedRegion = c.region === selectedId;
                         const isHoveredRegion = c.region === hoveredId;
 
-                        let fill = 'rgba(255, 248, 240, 0.10)';
-                        let stroke = 'rgba(229, 180, 102, 0.16)';
+                        let fill = 'rgba(250,250,250, 0.10)';
+                        let stroke = 'rgba(255,138,117, 0.16)';
                         let strokeWidth = 0.45;
 
                         if (isIndo) {
-                          fill = 'rgba(254, 237, 214, 0.34)';
-                          stroke = 'rgba(229, 180, 102, 0.72)';
+                          fill = 'rgba(255,255,255, 0.34)';
+                          stroke = 'rgba(255,138,117, 0.72)';
                           strokeWidth = 0.85;
                         } else if (isSelectedRegion) {
-                          fill = 'rgba(229, 180, 102, 0.42)';
-                          stroke = '#E5B466';
+                          fill = 'rgba(255,138,117, 0.42)';
+                          stroke = '#FF8A75';
                           strokeWidth = 0.95;
                         } else if (isHoveredRegion) {
-                          fill = 'rgba(226, 61, 38, 0.52)';
-                          stroke = '#FEEDD6';
+                          fill = 'rgba(226,61,38, 0.52)';
+                          stroke = '#FFFFFF';
                           strokeWidth = 0.85;
                         } else if (isRegion) {
-                          fill = 'rgba(226, 61, 38, 0.26)';
-                          stroke = 'rgba(254, 237, 214, 0.34)';
+                          fill = 'rgba(226,61,38, 0.26)';
+                          stroke = 'rgba(255,255,255, 0.34)';
                           strokeWidth = 0.6;
                         }
 
@@ -388,7 +388,7 @@ export const WorldMapSection: React.FC = () => {
                             <path
                               d={route.arcPath}
                               fill="none"
-                              stroke="rgba(226, 61, 38, 0.42)"
+                              stroke="rgba(226,61,38, 0.42)"
                               strokeWidth="5"
                               strokeLinecap="round"
                             />
@@ -397,7 +397,7 @@ export const WorldMapSection: React.FC = () => {
                             d={route.arcPath}
                             fill="none"
                             stroke={
-                              isSelected ? '#E5B466' : 'rgba(254, 237, 214, 0.24)'
+                              isSelected ? '#FF8A75' : 'rgba(255,255,255, 0.24)'
                             }
                             strokeWidth={isSelected ? 2 : 0.95}
                             strokeDasharray={isSelected ? '5 4' : '2.5 4'}
@@ -420,8 +420,8 @@ export const WorldMapSection: React.FC = () => {
                       cx={cartography.originXY[0]}
                       cy={cartography.originXY[1]}
                       r="5.5"
-                      fill="#FEEDD6"
-                      stroke="#E23D26"
+                      fill="#FFFFFF"
+                      stroke="#CC2E18"
                       strokeWidth="2.2"
                     />
                     <g
@@ -434,14 +434,14 @@ export const WorldMapSection: React.FC = () => {
                         height="18"
                         rx="5"
                         fill="rgba(23, 4, 3, 0.86)"
-                        stroke="rgba(229, 180, 102, 0.4)"
+                        stroke="rgba(255,138,117, 0.4)"
                         strokeWidth="0.8"
                       />
                       <text
                         x="-34"
                         y="12.2"
                         textAnchor="middle"
-                        fill="#FEEDD6"
+                        fill="#FFFFFF"
                         fontSize="9.5"
                         fontWeight="700"
                         letterSpacing="0.8"
@@ -491,8 +491,8 @@ export const WorldMapSection: React.FC = () => {
                             r={isSelected ? 13 : 9}
                             fill={
                               isSelected
-                                ? 'rgba(229, 180, 102, 0.32)'
-                                : 'rgba(226, 61, 38, 0.24)'
+                                ? 'rgba(255,138,117, 0.32)'
+                                : 'rgba(226,61,38, 0.24)'
                             }
                             animate={{
                               scale: [1, 1.38, 1],
@@ -509,8 +509,8 @@ export const WorldMapSection: React.FC = () => {
                           cx={pin.x}
                           cy={pin.y}
                           r={isSelected ? 6.5 : 4.8}
-                          fill={isSelected ? '#E5B466' : '#E23D26'}
-                          stroke="#FFF8F0"
+                          fill={isSelected ? '#FF8A75' : '#CC2E18'}
+                          stroke="#FAFAFA"
                           strokeWidth="1.8"
                         />
                         {/* Clean pill label so adjacent pins never collide or get lost on coastlines */}
@@ -522,13 +522,13 @@ export const WorldMapSection: React.FC = () => {
                           rx="5"
                           fill={
                             isSelected
-                              ? '#E5B466'
+                              ? '#FF8A75'
                               : 'rgba(23, 4, 3, 0.88)'
                           }
                           stroke={
                             isSelected
-                              ? '#FFF8F0'
-                              : 'rgba(229, 180, 102, 0.35)'
+                              ? '#FAFAFA'
+                              : 'rgba(255,138,117, 0.35)'
                           }
                           strokeWidth="0.8"
                         />
@@ -536,7 +536,7 @@ export const WorldMapSection: React.FC = () => {
                           x={boxX + labelWidth / 2}
                           y={ly - 0.5}
                           textAnchor="middle"
-                          fill={isSelected ? '#2B0B08' : '#FEEDD6'}
+                          fill={isSelected ? '#121316' : '#FFFFFF'}
                           fontSize="9.5"
                           fontWeight={isSelected ? '700' : '600'}
                         >
@@ -550,7 +550,7 @@ export const WorldMapSection: React.FC = () => {
             </div>
 
             {/* Quick accessible country selector strip underneath map */}
-            <div className="mt-4 flex flex-wrap gap-2 border-t border-[#FFF8F0]/10 pt-4">
+            <div className="mt-4 flex flex-wrap gap-2 border-t border-[#FAFAFA]/10 pt-4">
               {DESTINATIONS.map((d) => {
                 const active = d.id === selectedId;
                 return (
@@ -562,8 +562,8 @@ export const WorldMapSection: React.FC = () => {
                     onMouseLeave={() => setHoveredId(null)}
                     className={`min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                       active
-                        ? 'bg-[#E5B466] text-[#2B0B08]'
-                        : 'border border-[#FFF8F0]/15 bg-[#2B0B08]/70 text-[#FCE8E0] hover:border-[#E5B466]/55'
+                        ? 'bg-[#FF8A75] text-[#121316]'
+                        : 'border border-[#FAFAFA]/15 bg-[#121316]/70 text-[#F3F4F6] hover:border-[#FF8A75]/55'
                     }`}
                   >
                     {d.name[lang]} · {AIRPORT_CODES[d.id]}
@@ -582,33 +582,33 @@ export const WorldMapSection: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.3, ease: EASE_EDITORIAL }}
-                className="relative overflow-hidden rounded-2xl border border-[#E5B466]/25 bg-[#FFF8F0] p-6 text-[#231917] shadow-xl sm:p-7"
+                className="relative overflow-hidden rounded-2xl border border-[#FF8A75]/25 bg-[#FAFAFA] p-6 text-[#111111] shadow-xl sm:p-7"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <RouteCodePill to={AIRPORT_CODES[selectedDest.id] || 'INT'} />
-                      <span className="font-mono text-[11px] font-medium text-[#6B5A55]">
+                      <span className="font-mono text-[11px] font-medium text-[#5A5F66]">
                         ~{formatKm(activeRoute.distanceKm)} km
                       </span>
                     </div>
-                    <h3 className="mt-2 text-2xl font-semibold text-[#231917] sm:text-3xl">
+                    <h3 className="mt-2 text-2xl font-semibold text-[#111111] sm:text-3xl">
                       {selectedDest.name[lang]}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#6B5A55]">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#5A5F66]">
                       {selectedDest.tagline[lang]}
                     </p>
                   </div>
                   <CountryLineArt
                     country={selectedDest.id}
                     active
-                    strokeColor="#C82F1B"
+                    strokeColor="#CC2E18"
                     className="h-16 w-24 shrink-0 opacity-75"
                   />
                 </div>
 
-                <div className="mt-5 border-t border-dashed border-[#C82F1B]/20 pt-4">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C82F1B]">
+                <div className="mt-5 border-t border-dashed border-[#CC2E18]/20 pt-4">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#CC2E18]">
                     {lang === 'id' ? 'Contoh Rute' : 'Sample Trips'}
                   </span>
                   <div className="mt-2.5 space-y-2">
@@ -620,17 +620,17 @@ export const WorldMapSection: React.FC = () => {
                           e.preventDefault();
                           navigate(`paket/${pkg.slug}`);
                         }}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-[#231917]/10 bg-white px-3.5 py-2.5 text-sm transition-colors hover:border-[#C82F1B]/40 hover:bg-[#FCE8E0]/45"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-[#111111]/10 bg-white px-3.5 py-2.5 text-sm transition-colors hover:border-[#CC2E18]/40 hover:bg-[#F3F4F6]/45"
                       >
                         <div className="min-w-0">
-                          <span className="block truncate font-semibold text-[#231917]">
+                          <span className="block truncate font-semibold text-[#111111]">
                             {pkg.title[lang]}
                           </span>
-                          <span className="tabular-nums text-xs text-[#6B5A55]">
+                          <span className="tabular-nums text-xs text-[#5A5F66]">
                             {pkg.durationLabel[lang]} · {pkg.priceStart[lang]}
                           </span>
                         </div>
-                        <ArrowRight className="h-4 w-4 shrink-0 text-[#C82F1B]" />
+                        <ArrowRight className="h-4 w-4 shrink-0 text-[#CC2E18]" />
                       </a>
                     ))}
                   </div>
@@ -643,7 +643,7 @@ export const WorldMapSection: React.FC = () => {
                       e.preventDefault();
                       navigate(`open-trip/${nextOpen.slug}`);
                     }}
-                    className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-[#C82F1B]/20 bg-[#FCE8E0] px-4 py-3 text-xs font-medium text-[#C82F1B] hover:bg-[#F4CFC2]"
+                    className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-[#CC2E18]/20 bg-[#F3F4F6] px-4 py-3 text-xs font-medium text-[#CC2E18] hover:bg-[#E5E7EB]"
                   >
                     <span className="flex items-center gap-2">
                       <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -665,7 +665,7 @@ export const WorldMapSection: React.FC = () => {
                       e.preventDefault();
                       navigate(`destinasi/${selectedDest.slug}`);
                     }}
-                    className="editorial-link text-sm font-semibold text-[#C82F1B]"
+                    className="editorial-link text-sm font-semibold text-[#CC2E18]"
                   >
                     <span>
                       {lang === 'id'
